@@ -102,7 +102,10 @@ function inspect(id,announce=true){
  selected=id;const n=nodes.get(id);if(!n)return;
  for(const g of $('map-canvas').querySelectorAll('[data-node]')){g.classList.toggle('inspected',g.dataset.node===id);g.setAttribute('aria-pressed',g.dataset.node===id?'true':'false');}
  $('map-detail').hidden=false;
- $('map-detail').innerHTML='<div class="row">'+H.badge(n.type==='function'?'Activity':n.type==='event'?'Event':n.type.toUpperCase()+' connector')+'<button class="btn btn-ghost btn-sm" id="close-detail">Close details</button></div><h3>'+e(n.label.replace(/\n/g,' '))+'</h3><p>'+e(n.description||'Control-flow connector in this process.')+'</p>'+(n.type==='function'?H.kv([{label:'Responsible',value:n.role},{label:'Application',value:n.system},{label:'Inputs',value:(n.inputs||[]).join('; ')},{label:'Outputs',value:(n.outputs||[]).join('; ')}]):'')+'<p class="muted small">Inspecting a shape does not change the process.</p>';
+ const allocations=M.satellites?.[id] || [];
+ const allocationDetails=allocations.length ? '<details><summary>Extended elements and responsibilities</summary>'+
+   H.kv(allocations)+'</details>' : '';
+ $('map-detail').innerHTML='<div class="row">'+H.badge(n.type==='function'?'Activity':n.type==='event'?'Event':n.type.toUpperCase()+' connector')+'<button class="btn btn-ghost btn-sm" id="close-detail">Close details</button></div><h3>'+e(n.label.replace(/\n/g,' '))+'</h3><p>'+e(n.description||'Control-flow connector in this process.')+'</p>'+(n.type==='function'?H.kv([{label:'Responsible',value:n.role},{label:'Application',value:n.system},{label:'Inputs',value:(n.inputs||[]).join('; ')},{label:'Outputs',value:(n.outputs||[]).join('; ')}]):'')+allocationDetails+'<p class="muted small">Inspecting a shape does not change the process.</p>';
  $('close-detail').onclick=()=>{selected=null;$('map-detail').hidden=true;renderMap();};
  if(announce)$('live-status').textContent='Selected '+n.label;
 }
