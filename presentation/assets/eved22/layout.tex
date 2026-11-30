@@ -1,0 +1,123 @@
+% The approved artwork uses a 1280 × 720 grid. One grid unit on a 16 cm
+% Beamer page is 0.125 mm; coordinates below are measured from the top left.
+\newdimen\px
+\px=.125mm
+\newcommand{\Type}[2]{\fontsize{#1\px}{#2\px}\selectfont}
+\newcommand{\LabelFont}{\Type{17}{21}\bfseries}
+\newcommand{\BodyFont}{\Type{22}{28}}
+
+\definecolor{Paper}{HTML}{F6F5F0}
+\definecolor{Ink}{HTML}{172E31}
+\definecolor{Muted}{HTML}{4D6262}
+\definecolor{Rule}{HTML}{BFCAC5}
+\definecolor{Night}{HTML}{112E31}
+\definecolor{Lime}{HTML}{C7E69E}
+\definecolor{LightText}{HTML}{D7E3DE}
+\definecolor{Teal}{HTML}{006D63}
+\definecolor{TealWash}{HTML}{DBEDE7}
+\definecolor{Rust}{HTML}{A14D1C}
+\definecolor{Blue}{HTML}{345C9E}
+\definecolor{Stripe}{HTML}{EFF3EF}
+\definecolor{Grid}{HTML}{CBD5CF}
+\definecolor{Slate}{HTML}{385E62}
+% Colours of the supplied decision excerpts.
+\definecolor{EventFill}{HTML}{FCEBF3}
+\definecolor{EventEdge}{HTML}{B24E7C}
+\definecolor{FunctionFill}{HTML}{E7F3E7}
+\definecolor{FunctionEdge}{HTML}{4E885C}
+\definecolor{EpcFlow}{HTML}{58746E}
+\definecolor{Connector}{HTML}{1C3738}
+
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\newenvironment{SlideCanvas}
+  {\begin{tikzpicture}[remember picture,overlay]
+   \begin{scope}[shift={(current page.north west)},x=\px,y=-\px,
+                 inner sep=0pt,outer sep=0pt]}
+  {\end{scope}\end{tikzpicture}}
+
+\newcommand{\Text}[5]{%
+  \node[anchor=north west,align=left,text width=#3\px,font={#4}]
+    at (#1,#2) {#5};}
+\newcommand{\RoadBackdrop}{%
+  \fill[Night] (0,0) rectangle (1280,720);
+  \begin{scope}
+    \clip (620,0) rectangle (1280,720);
+    \node at (950,360) {\includegraphics[height=720\px]{photos/s01-road.jpg}};
+  \end{scope}}
+\newcommand{\Header}[3][Teal]{%
+  \colorlet{Accent}{#1}
+  \fill[Accent] (54,40) rectangle (84,45);
+  \Text{96}{33}{1050}{\LabelFont\color{Accent}}{#2}
+  \node[anchor=north east,font=\Type{18}{22},text=Muted] at (1226,33)
+    {\ifnum\value{framenumber}<10 0\fi\insertframenumber};
+  \Text{53}{80}{1173}{\Type{46}{52}\bfseries}{#3}
+  \draw[Rule,line width=1\px] (54,149) -- (1226,149);}
+\newcommand{\PoneTitle}[1]{%
+  \Header[Teal]{P1\quad /\quad Declaration and advance}{#1}}
+\newcommand{\PtwoTitle}[1]{%
+  \Header[Rust]{P2\quad /\quad Verification and settlement}{#1}}
+\newcommand{\PthreeTitle}[1]{%
+  \Header[Blue]{P3\quad /\quad Management reporting}{#1}}
+
+\newcommand{\Assumption}[3]{%
+  \begin{scope}[shift={(54,#1)}]
+    \draw[Rule,line width=1\px] (0,0) -- (615,0);
+    \Text{0}{19}{615}{\Type{29}{35}\bfseries}{#2}
+    \Text{0}{64}{615}{\BodyFont\color{Muted}}{#3}
+  \end{scope}}
+\newcommand{\AssumptionPhoto}[1]{%
+  \begin{scope}
+    \clip (730,185) rectangle (1224,668);
+    \node at (977,426.5) {\includegraphics[width=494\px]{photos/#1}};
+  \end{scope}}
+
+% A single header line leaves the canvas available for a diagram or a listing.
+\newcommand{\CompactHeader}[4]{% colour, section, title, source or key
+  \colorlet{Accent}{#1}
+  \node[anchor=west] at (18,28) {{\LabelFont\color{Accent}#2}\hspace{15\px}%
+    {\Type{31}{35}\bfseries #3}};
+  \node[anchor=east,font=\Type{16}{19},text=Accent] at (1212,28) {#4};
+  \node[anchor=east,font=\Type{18}{20},text=Muted] at (1263,28)
+    {\ifnum\value{framenumber}<10 0\fi\insertframenumber};
+  \draw[Rule,line width=1\px] (16,54) -- (1264,54);}
+
+\newcommand{\Finding}[6]{% x, y, status, colour, criterion, evidence
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[#4,rounded corners=3\px] (0,1) rectangle (30,31);
+    \node[text=white,font=\Type{21}{24}\bfseries] at (15,16) {#3};
+    \Text{42}{0}{526}{\Type{25}{29}\bfseries}{#5}
+    \Text{0}{38}{565}{\Type{22}{26}}{#6}
+  \end{scope}}
+% Native tables. Fixed columns have widths in grid units; X columns take
+% the remaining width. A final zero-width strut gives each row breathing room.
+\setlength{\tabcolsep}{10\px}
+\setlength{\arrayrulewidth}{.8\px}
+\arrayrulecolor{Grid}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{L}[1]{>{\color{Ink}\raggedright\arraybackslash}m{#1\px}}
+\newcolumntype{N}[1]{>{\color{Ink}\raggedleft\arraybackslash}m{#1\px}}
+\newcolumntype{Y}{>{\color{Ink}\centering\arraybackslash}X}
+\newcolumntype{Z}{>{\color{Ink}\raggedright\arraybackslash}X}
+\newcolumntype{H}{@{}>{\columncolor{Paper}[0pt][0pt]}l@{}}
+\newcommand{\TableHead}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\EndRow}[2]{&\rule[-#2\px]{0pt}{#1\px}\\\hline}
+\newcommand{\NoRole}{{\Type{24}{24}\bfseries\color{Muted}·}}
+\newcommand{\RoleRow}[7]{%
+  \rowcolor{#1}\textbf{#2} & #3 & #4 & #5 & #6 & #7 \EndRow{62}{25}}
+\newcommand{\RasciTable}[1]{%
+  \Text{54}{181}{1172}{\LabelFont\color{Accent}}{Selected activities and role assignments}
+  \node[anchor=north west,font=\Type{19}{22}] at (54,216) {%
+    \begin{tabularx}{1172\px}{|L{246}|Y|Y|Y|Y|Y|H}
+      \rowcolor{Accent}\TableHead{Activity} & \TableHead{R} & \TableHead{A} & \TableHead{S} & \TableHead{C} & \TableHead{I} \EndRow{49}{19}
+      #1
+    \end{tabularx}};
+  \foreach \letter/\roleword/\pos in {R/Responsible/54,A/Accountable/288,
+      S/Supporting/522,C/Consulted/756,I/Informed/990}{
+    \Text{\pos}{606}{34}{\Type{26}{30}\bfseries\color{Accent}}{\letter}
+    \Text{\pos+35}{610}{185}{\Type{20}{25}\color{Muted}}{\roleword}}
+  \Text{54}{655}{1170}{\Type{18}{23}\color{Muted}}{%
+    \NoRole\quad No role is explicitly assigned for this activity and letter.}}

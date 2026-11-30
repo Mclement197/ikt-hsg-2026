@@ -1,15 +1,15 @@
 # Requirements and evidence checklist
 
-This checklist describes the existing six-table English review deck. The database now implements the [13-table ER model](../diagrams/er_diagram/ikt-proposed-er-diagram.drawio); its current checks are in [verification.md](verification.md).
+The [current English deck](eved22_en.pdf) covers the [13-table ER model](../diagrams/er_diagram/ikt-proposed-er-diagram.drawio). Its database checks and presentation build are documented in [verification.md](verification.md).
 
 ## Deliverable and numbering
 
-- **English review draft:** `final_presentation.tex` and included `.tex` files are the master. `export_pptx.py` rebuilds it and exports `final_presentation.pptx`; the ignored PDF is a preview.
-- **19 main slides with English notes + 24 unnarrated appendices = 43 slides.** Appendix **A*n*** is PowerPoint slide **19 + *n*** (A1 = 20, A24 = 43). There is no recorded voice-over.
-- `speaker_notes_en.md` follows the 19 main titles. Its 1,289 words have a **13:15** slide budget. Rehearse the final German script and time the actual recording.
-- **Not the final submission:** German voice-over PowerPoint, personal narration, author-confirmed reflection, the separate HSG AI declaration and separate database upload remain required. See `author_review.md`.
+- [LaTeX master](eved22_en.tex) · [PowerPoint](eved22_en.pptx) · [English notes](eved22_en_notes.md). The 32 main slides have a **13:11** narration budget; the 17 database appendix pages are unnarrated (**A00 = slide 33**, **A16 = slide 49**).
+- Tasks 1–2: scope, assumptions, processes and portals on 2–15. Tasks 3–4: ER model, ANSI-SPARC, database evaluation and five settlements on 16–21; all stored rows in A00–A16. Task 5: the two full queries and their results on 22–24. Task 6: the proposed operating architecture, workload separation, data ownership and least privilege on 25–28.
+- Task 7: AI assistance and the author’s process boundary on 29; revised ownership assumption after coaching on 30; historical diagram-review method and a live three-case XOR walkthrough on 31.
+- The final hand-in requires the German voice-over PowerPoint, personal narration, separate HSG AI-use declaration and separate database upload. See `author_review.md`.
 
-## Mandatory Tasks 1–7
+## Earlier six-table review: Tasks 1–7 (historical slide numbers)
 
 | Requirement | Main slides | Appendix / evidence | Draft status |
 |---|---|---|---|
@@ -36,9 +36,9 @@ This checklist describes the existing six-table English review deck. The databas
 | 7c. Validation and course-specific knowledge | 18 | EPC rules, cardinalities/constraints, database checks, mileage/rounding and payment reconciliation; verification JSON | Agent checks covered; author's own checks need confirmation |
 | 7d. Exclusively personal design decisions and evidence | 18 | Specify the choice, where it is visible, and its evidence (or none); `author_review.md`, 7d | Personal information unresolved |
 
-The content is complete to the extent supported by available evidence. The marked personal statements are deliberately not fabricated and must be resolved before final submission.
+The unresolved items above describe the older deck. The current author-supplied reflection is on slides 29–31.
 
-## Additional presentation evidence
+## Additional evidence from the earlier six-table review
 
 | Topic | Location |
 |---|---|

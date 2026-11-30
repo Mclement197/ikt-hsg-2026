@@ -1,0 +1,3 @@
+billing_year,vehicle_type,vehicles,miles,expected_final_gbp,incomplete_segments
+2028/29,BEV,2,22000,660.0,0
+2028/29,PHEV,2,22000,330.0,0

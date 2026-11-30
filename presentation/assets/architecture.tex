@@ -1,12 +1,76 @@
-\begin{tikzpicture}
-\node[component,text width=2.4cm,draw=muted,fill=mist] (now) at (0,0) {\textbf{Current prototype}\\Python scripts\\Local SQLite\\Two SQL files};
-\node[component,text width=2.55cm] (actors) at (4.1,1) {\textbf{External actors}\\Owners; DVLA;\\authorised centres};
-\node[component,text width=3cm] (ops) at (9,1) {\textbf{Tax authority}\\Declarations, assessments,\\payment records};
-\node[component,text width=2.55cm] (data) at (9,-1.1) {\textbf{Operational data}\\Validated records\\and provenance};
-\node[component,text width=3.1cm] (report) at (3.9,-1.65) {\textbf{Reporting snapshot}\\Aggregates for\\authority management};
-\draw[flow] (actors)--node[relabel,above]{versioned\\interfaces}(ops);
-\draw[flow] (ops)--(data);
-\draw[flow] (data.west)--++(-.75,0)|-node[relabel,pos=.7,below]{controlled extract}(report.east);
-\draw[flow,dashed] (now.east)--node[relabel,above]{evolve}(3,0);
-\node[role,text width=5.4cm] at (8.4,-2.9) {Target-wide: least privilege, secure transfer/storage, access logs and recovery.};
-\end{tikzpicture}
+% Shared styles for the four enterprise architecture frames on the 1280 × 720 canvas.
+\tikzset{
+  ea component/.style={draw=Rule,fill=white,line width=1.6\px,rounded corners=7\px,
+    inner xsep=8\px,inner ysep=4\px,align=center,font=\Type{23}{27}\bfseries},
+  ea store/.style={ea component,draw=Teal,fill=TealWash},
+  ea wire/.style={draw=Slate,line width=2.2\px,line join=round},
+  ea flow/.style={ea wire,arrows={-{Stealth[length=3.55pt,width=3.2pt]}}},
+  ea label/.style={align=center,text=Muted,font=\Type{20}{23}\bfseries}
+}
+
+\newcommand{\EARationale}[2]{%
+  \Text{54}{170}{105}{\BodyFont\bfseries\color{Rust}}{Risk}
+  \Text{166}{170}{1060}{\BodyFont}{#1}
+  \Text{54}{205}{105}{\BodyFont\bfseries\color{Teal}}{Principle}
+  \Text{166}{205}{1060}{\BodyFont}{#2}}
+\newcommand{\EATakeaway}[1]{%
+  \draw[Rule,line width=1\px] (54,635) -- (1226,635);
+  \fill[Teal] (54,653) rectangle (59,682);
+  \Text{75}{654}{1150}{\Type{22}{27}\bfseries}{#1}}
+
+\newcommand{\OperatingArchitecture}{%
+  \filldraw[fill=Stripe,draw=Rule,line width=1\px] (54,174) rectangle (332,600);
+  \filldraw[fill=white,draw=Rule,line width=1\px] (350,174) rectangle (1226,600);
+  \Text{73}{189}{250}{\Type{26}{31}\bfseries}{Current prototype}
+  \Text{371}{189}{828}{\Type{26}{31}\bfseries\color{Teal}}{Proposed operating architecture}
+  % The dashed arrow crosses the design boundary; it does not carry records.
+  \draw[ea flow,dash pattern=on 7\px off 5\px] (189,321) -- (189,264) -- (403,264);
+  \node[ea label] at (223,243) {Proposed transition};
+
+  \filldraw[draw=Slate,fill=white,line width=2\px]
+    (84,337) -- (84,401) .. controls (84,424) and (294,424) .. (294,401)
+    -- (294,337) -- cycle;
+  \filldraw[draw=Slate,fill=Stripe,line width=2\px]
+    (189,337) ellipse[x radius=105\px,y radius=15\px];
+  \node[font=\Type{23}{27}\bfseries] at (189,381) {SQLite · 13 tables};
+  \node[align=center,font=\Type{23}{29}] at (189,473) {Python scripts and\\two SQL queries};
+
+  \node[ea component,minimum width=220\px,minimum height=54\px] (owners) at (480,322) {Owners};
+  \node[ea component,minimum width=220\px,minimum height=54\px] (dvla) at (480,403) {DVLA};
+  \node[ea component,minimum width=220\px,minimum height=68\px] (centres) at (480,492)
+    {Authorised\\inspection centres};
+  \node[ea component,draw=Slate,minimum width=182\px,minimum height=76\px]
+    (authority) at (806,403) {Tax authority};
+  \node[ea store,minimum width=224\px,minimum height=76\px] (records) at (1095,403)
+    {Validated\\operational records};
+  \node[ea component,draw=Blue,minimum width=224\px,minimum height=85\px] (snapshot) at (1095,535)
+    {Reporting snapshot\\{\Type{19}{23}\mdseries for management}};
+  \draw[ea wire] (owners.east) -- (603,322) -- (603,492) -- (centres.east);
+  \draw[ea flow] (dvla.east) -- (authority.west);
+  \node[ea label] at (661,361) {Versioned\\interfaces};
+  \draw[ea flow] (authority.east) -- (records.west);
+  \node[ea label] at (940,382) {Writes};
+  \draw[ea flow] (records.south) -- (snapshot.north);
+  \node[ea label,anchor=east] at (1079,467) {Dated extract};}
+
+% Portal excerpts use the same dark role bar and highlighted metric for all roles.
+\newcommand{\RoleField}[3]{%
+  \node[anchor=west,text=Muted,font=\Type{21}{25}] at (20,#1) {#2};
+  \node[anchor=east,font=\Type{22}{26}\bfseries] at (354,#1) {#3};}
+\newcommand{\RolePanel}[6]{% x, role, view, fields, highlighted label and value
+  \begin{scope}[shift={(#1,300)}]
+    \filldraw[fill=white,draw=Rule,line width=1.2\px,rounded corners=7\px]
+      (0,0) rectangle (374,313);
+    \fill[Night,rounded corners=7\px] (0,0) rectangle (374,48);
+    \fill[Night] (0,34) rectangle (374,48);
+    \node[fill=Lime,rounded corners=4\px,inner xsep=6\px,inner ysep=3\px,
+      font=\Type{16}{19}\bfseries] at (46,24) {eVED};
+    \node[anchor=west,text=white,font=\Type{22}{26}\bfseries] at (84,24) {#2};
+    \Text{20}{64}{336}{\Type{28}{34}\bfseries}{#3}
+    \draw[Grid,line width=1\px] (20,105) -- (354,105);
+    #4
+    \fill[TealWash,rounded corners=4\px] (14,227) rectangle (360,300);
+    \fill[Teal] (14,227) rectangle (18,300);
+    \Text{29}{235}{317}{\Type{19}{22}\bfseries\color{Teal}}{#5}
+    \Text{29}{260}{317}{\Type{30}{34}\bfseries}{#6}
+  \end{scope}}

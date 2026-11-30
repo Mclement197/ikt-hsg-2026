@@ -1,0 +1,6 @@
+stage,activity_id,activity,R,A,S,C,I
+Establish the mileage boundaries,record,Record closing inspection result,Centre examiner,,,,
+Establish the mileage boundaries,handover-verify,"Check seller, buyer, date and reading",Tax case officer,Tax operations lead,Authorised verification centre,,
+Validate the evidence,validate_pair,Validate both boundary readings,Tax case officer,Tax operations lead,Authorised verification centre,Registration specialist if ownership is disputed,
+"Collect, confirm or refund",dueaction,Issue additional invoice,Tax case officer,,,,Vehicle owner
+Reconcile and close the case,reconcile,Reconcile remaining settlement balance,Finance officer,Finance team lead,,,

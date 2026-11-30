@@ -1,0 +1,561 @@
+% Build from presentation/: latexmk -r build/latexmkrc eved22_en.tex
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
+\usepackage{lmodern,fontspec}
+\usefonttheme{professionalfonts}
+\IfFontExistsTF{TeX Gyre Heros}
+  {\setsansfont{TeX Gyre Heros}}
+  {\setsansfont{Latin Modern Sans}}
+\setmonofont{Latin Modern Mono}
+\usepackage{graphicx,tabularx,tikz,fancyvrb}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{assets/eved22/}}
+\input{assets/eved22/layout}
+\input{assets/eved22/diagram-style}
+\input{assets/eved22/readers}
+\input{assets/eved22/model-layouts}
+\input{assets/architecture}
+\title{The UK electric vehicle mileage tax}
+\subtitle{An information-system design}
+\author{Mathis Clément}
+\institute{HSG · IKT · Case A}
+\date{}
+\hypersetup{pdftitle={The UK electric vehicle mileage tax},
+  pdfauthor={Mathis Clément},pdfsubject={HSG IKT Case A – English review},
+  pdfdisplaydoctitle=true,pdfborder={0 0 0}}
+\hyphenpenalty=10000
+
+\begin{document}
+\frenchspacing
+\section{Scope and assumptions}
+
+% 01 · Cover
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \RoadBackdrop
+  \Text{53}{50}{556}{\Type{16}{20}\bfseries\color{LightText}}%
+    {HSG\quad /\quad INFORMATION AND COMMUNICATION TECHNOLOGY}
+  \Text{49}{224}{565}{\Type{57}{68}\bfseries\color{white}}%
+    {The UK electric\\vehicle mileage tax}
+  \fill[Lime] (54,412) rectangle (129,416);
+  \Text{53}{459}{553}{\Type{29}{36}\color{LightText}}{\insertsubtitle}
+  \Text{53}{653}{555}{\Type{19}{25}\color{LightText}}{\insertauthor\quad /\quad\insertinstitute}
+\end{SlideCanvas}
+\end{frame}
+
+% 02 · Scope
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Scope}{The project boundary}
+  \Text{54}{210}{460}{\LabelFont\color{Teal}}{Project objective}
+  \Text{54}{257}{456}{\Type{39}{48}\bfseries}{Design how the authority can assess mileage tax,
+    settle each owner’s liability and report the results.}
+  \draw[Rule,line width=1\px] (553,197) -- (553,651);
+  \foreach \id/\col/\y/\heading/\outcome in {
+    P1/Teal/214/{Declaration and advance}/{Record the advance due and any payment received.},
+    P2/Rust/359/{Verification and settlement}/{Use verified miles to settle each owner’s account.},
+    P3/Blue/504/{Management reporting}/{Give management figures for budgeting and staffing.}}{
+    \Text{590}{\y}{64}{\Type{26}{32}\bfseries\color{\col}}{\id}
+    \Text{670}{\y}{555}{\Type{29}{35}\bfseries}{\heading}
+    \Text{670}{\y+44}{552}{\BodyFont\color{Muted}}{\outcome}}
+  \draw[Rule,line width=1\px] (590,320) -- (1224,320) (590,465) -- (1224,465);
+\end{SlideCanvas}
+\end{frame}
+
+% 03–05 · Modelling assumptions
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Modelling assumptions}{Tax calculation}
+  \Assumption{204}{Annual billing year}{One reporting year for all cases:\\1 April 2028 to 31 March 2029 (2028/29).}
+  \Assumption{350}{Fixed case rates}{Battery electric (BEV): 3p/mile.\\Plug-in hybrid (PHEV): 1.5p/mile.}
+  \Assumption{496}{Advance on estimate}{The owner pays on expected miles. Verified miles determine the final tax.}
+  \AssumptionPhoto{s03-charging-port.jpg}
+\end{SlideCanvas}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Modelling assumptions}{Mileage evidence}
+  \Assumption{204}{Verified readings}{An authorised centre records the opening and closing mileage. Unusable evidence puts the case on hold.}
+  \Assumption{350}{Location privacy}{The authority needs the distance driven. It collects no GPS data or journey history.}
+  \Assumption{496}{Comparable readings}{Both readings come from the same odometer, with no replacement or reset between them.}
+  \AssumptionPhoto{s04-instrument-cluster.jpg}
+\end{SlideCanvas}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Modelling assumptions}{Ownership and liability}
+  \Assumption{204}{Report the transfer}{Identify the seller, buyer, vehicle and date. An authorised centre verifies the handover reading.}
+  \Assumption{350}{One liable owner per period}{The owner owes tax on miles driven during that period, whoever was driving.}
+  \Assumption{496}{No overlap}{One reading closes the seller’s period and opens the buyer’s. The same miles cannot be billed twice.}
+  \AssumptionPhoto{s05-key-handover.jpg}
+\end{SlideCanvas}
+\end{frame}
+
+\section{P1 · Declaration and advance}
+% 06 · Declaration and advance payment, source page 1
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{P1 · Value-added chain}{Declaration and advance payment}{\SourcePage{1}{\ChainPDF}}
+  \ChainOne
+\end{SlideCanvas}
+\end{frame}
+
+% 07 · Every control-flow node and edge from the Process tab
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{P1 · Event-driven process chain}{Declaration and advance payment}%
+    {\SourcePage{1}{assets/eved22/models/p1-extended-epc.pdf}}
+  \Reader{EpcOne}{\EpcOneCount}{Start at A. Hexagons are events, rounded boxes are activities, and XOR takes one outgoing path.}
+\end{SlideCanvas}
+\end{frame}
+
+% 08 · Selected assignments from tables/p1-rasci-slide.csv
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \PoneTitle{RASCI responsibilities}
+  \RasciTable{
+    \RoleRow{white}{Submit estimate}{Vehicle owner}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Validate declaration}{Tax case officer}{Tax operations lead}{\NoRole}{Registration specialist}{\NoRole}
+    \RoleRow{white}{Issue advance request}{Tax case officer}{\NoRole}{\NoRole}{\NoRole}{Vehicle owner}
+    \RoleRow{Stripe}{Reconcile confirmed receipts}{Finance officer}{Finance team lead}{Tax case officer}{\NoRole}{\NoRole}
+    \RoleRow{white}{Notify owner of remaining advance}{Tax case officer}{\NoRole}{\NoRole}{\NoRole}{Vehicle owner}}
+\end{SlideCanvas}
+\end{frame}
+
+\section{P2 · Verification and settlement}
+% 09 · Mileage verification and final settlement, source page 2
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Rust}{P2 · Value-added chain}{Mileage verification and final settlement}{\SourcePage{2}{\ChainPDF}}
+  \ChainTwo
+\end{SlideCanvas}
+\end{frame}
+
+% 10 · Full settlement flow, including evidence, bank and residual-balance paths
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Rust}{P2 · Event-driven process chain}{Mileage verification and final settlement}%
+    {\SourcePage{1}{assets/eved22/models/p2-extended-epc.pdf}}
+  \Reader{EpcTwo}{\EpcTwoCount}{Start at A. Follow the path letters through evidence checks, the settlement decision and bank confirmation.}
+\end{SlideCanvas}
+\end{frame}
+
+% 11 · Selected assignments from tables/p2-rasci-slide.csv
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \PtwoTitle{RASCI responsibilities}
+  \RasciTable{
+    \RoleRow{white}{Record closing inspection}{Centre examiner}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Check seller, buyer, date and reading}{Tax case officer}{Tax operations lead}{Authorised verification centre}{\NoRole}{\NoRole}
+    \RoleRow{white}{Validate boundary readings}{Tax case officer}{Tax operations lead}{Authorised verification centre}{Registration specialist}{\NoRole}
+    \RoleRow{Stripe}{Issue additional invoice}{Tax case officer}{\NoRole}{\NoRole}{\NoRole}{Vehicle owner}
+    \RoleRow{white}{Reconcile remaining balance}{Finance officer}{Finance team lead}{\NoRole}{\NoRole}{\NoRole}}
+\end{SlideCanvas}
+\end{frame}
+
+\section{P3 · Management reporting}
+% 12 · Management reporting and planning, source page 3
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Blue}{P3 · Value-added chain}{Management reporting and planning}{\SourcePage{3}{\ChainPDF}}
+  \ChainThree
+\end{SlideCanvas}
+\end{frame}
+
+% 13 · Full reporting flow; both analyses converge at the AND join
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Blue}{P3 · Event-driven process chain}{Management reporting and planning}%
+    {\SourcePage{1}{assets/eved22/models/p3-extended-epc.pdf}}
+  \Reader{EpcThree}{\EpcThreeCount}{Start at A. XOR takes one path; AND starts both analyses or waits until both have finished.}
+\end{SlideCanvas}
+\end{frame}
+
+% 14 · Selected assignments from tables/p3-rasci-slide.csv
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \PthreeTitle{RASCI responsibilities}
+  \RasciTable{
+    \RoleRow{white}{Extract billing-period records}{Reporting analyst}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Check coverage and quality}{Controlling analyst}{Controlling lead}{Reporting analyst}{Source-data owner}{Authority management}
+    \RoleRow{white}{Forecast final tax by type}{Reporting analyst}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Review management report}{Management reviewer}{Authority management}{\NoRole}{Controlling}{\NoRole}
+    \RoleRow{white}{Plan revenue and settlement capacity}{Authority management}{\NoRole}{Reporting analyst}{\NoRole}{\NoRole}}
+\end{SlideCanvas}
+\end{frame}
+
+\section{Portals and data model}
+% 15 · Local actions resolve from the published PDF beside this file.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Business process demonstrations}{Three interactive portals}
+  \foreach \x/\proc/\col/\heading/\image/\folder in {
+    54/P1/Teal/{Declare mileage}/p1-portal/P1_Declaration_Portal,
+    452/P2/Rust/{Verify and settle}/p2-portal/P2_Settlement_Portal,
+    850/P3/Blue/{Report and plan}/p3-portal/P3_Reporting_Portal}{
+    \begin{scope}[shift={(\x,0)}]
+      \Text{0}{204}{374}{\Type{26}{31}\bfseries\color{\col}}{\proc}
+      \Text{0}{255}{374}{\Type{32}{38}\bfseries}{\heading}
+      \node[anchor=north west] at (0,328) {\includegraphics[width=374\px]{portals/\image.png}};
+      \draw[Rule,line width=1\px] (0,328) rectangle (374,560);
+      \Text{0}{604}{205}{\Type{22}{27}\bfseries\color{\col}}{%
+        \href{run:../diagrams/business_processes/\folder/index.html}{\underline{Open local portal}}}
+      \Text{225}{607}{149}{\Type{19}{24}\color{\col}}{%
+        \href{https://github.com/Mclement197/ikt-hsg-2026/tree/main/diagrams/business_processes/\folder}{\underline{Source files}}}
+    \end{scope}}
+\end{SlideCanvas}
+\end{frame}
+
+% 16 · The full 13-table model, with links attached to their actual columns
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \def\entityPrefix{er}
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \CompactHeader{Teal}{Data modelling}{Entity–relationship model}{%
+    \hyperlink{er-vehicle-owners}{\underline{Zoom \& scroll}}\quad\SourcePage{1}{assets/eved22/models/er-project-model.pdf}}
+  \ProjectedER
+  \EntityRegions
+  \Text{18}{524}{228}{\Type{18}{22}\bfseries\color{Teal}}{13 tables · 21 FKs}
+  \Text{18}{552}{228}{\Type{16.5}{20}}{\textbf{PK} primary key\\\textbf{FK} foreign key\\
+    \textbf{FK*} earlier revision (3 links)\\\textbf{UQ} unique\quad \textbf{?} nullable}
+  \ERScrollIndex{Entity}{Scroll through all fields}{630}
+\end{SlideCanvas}
+\end{frame}
+
+% 17 · Same coordinates and relationships as slide 16; show the source's role badges.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \def\entityPrefix{ansi}
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \CompactHeader{Blue}{ANSI-SPARC}{One odometer reading at three levels}{%
+    \hyperlink{ansi-odometer-readings}{\underline{Zoom \& scroll}}\quad\SourcePage{1}{assets/eved22/models/ansi-sparc.pdf}}
+  \RoleViewstrue
+  \ProjectedER
+  \EntityRegions
+  \Text{18}{514}{222}{\Type{19}{22}\bfseries\color{RoleBadgeInk}}{Role-view legend}
+  \foreach \y/\letters/\roleDescription in {
+      546/O/{Vehicle owner},569/M/{MOT centre},592/{O M}/{Both roles}}{
+    \ViewBadge{39}{\y}{\letters}
+    \node[anchor=west,font=\Type{17.5}{21}] at (66,\y) {\roleDescription};}
+  \ERScrollIndex{Role}{Scroll: levels and fields}{613}
+\end{SlideCanvas}
+\end{frame}
+
+% 18 · Course requirements analysis
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Requirements analysis}{What must the database support?}
+  \draw[Teal,line width=3\px] (54,201) -- (1224,201);
+  \draw[Rule,line width=1\px] (54,350) -- (1224,350) (54,499) -- (1224,499);
+  \foreach \y/\heading/\question/\answer in {
+    231/{Information needs}/{What information do users need?}/
+      {Owners need their balance. Officers need the liable period, readings, rate and advance. Management needs expected revenue and adjustment workload.},
+    380/{Operations and queries}/{How will users use or query the data?}/
+      {Owners submit estimates, centres record readings and officers settle cases. Analysts group tax by year and type, and adjustments by year.},
+    529/{Reports}/{Which reports are needed?}/
+      {An owner’s statement shows the calculation and cash balance. The management report shows expected revenue, additional charges, refunds and data gaps.}}{
+    \Text{54}{\y}{500}{\Type{30}{36}\bfseries}{\heading}
+    \Text{54}{\y+50}{495}{\BodyFont\color{Muted}}{\question}
+    \Text{571}{\y+1}{653}{\Type{23}{29}}{\answer}}
+\end{SlideCanvas}
+\end{frame}
+
+% 19–20 · One evaluation per slide; the notes retain the full evidence.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{Database evaluation}{Codd’s relational rules}%
+    {\textbf{D} Demonstrated\quad \textbf{P} Partial\quad \textbf{N} Not implemented}
+  \draw[Rule,line width=1\px] (640,88) -- (640,685);
+  \Finding{43}{86}{D}{Teal}{01 · Information in tables}{Mileage, assessed tax and cash have named columns.}
+  \Finding{43}{188}{D}{Teal}{02 · Guaranteed access}{Table, reading ID and column identify one mileage value.}
+  \Finding{43}{290}{D}{Teal}{03 · Systematic treatment of NULL}{Missing coverage gives a NULL forecast; zero is known.}
+  \Finding{43}{392}{D}{Teal}{04 · Queryable catalogue}{Query \texttt{sqlite\_schema} to list tables, views and indexes.}
+  \Finding{43}{494}{P}{Rust}{05 · Comprehensive data language}{SQL handles data and transactions; no GRANT or REVOKE.}
+  \Finding{43}{596}{N}{Slate}{06 · Updating eligible views}{No INSTEAD OF trigger allows writes through a view.}
+  \Finding{665}{86}{D}{Teal}{07 · Set-level changes}{One INSERT, UPDATE or DELETE can act on many rows.}
+  \Finding{665}{188}{D}{Teal}{08 · Physical data independence}{An index can change without rewriting a report.}
+  \Finding{665}{290}{P}{Rust}{09 · Logical data independence}{A view hides joins; some reports still name base tables.}
+  \Finding{665}{392}{D}{Teal}{10 · Integrity independence}{Foreign keys reject orphans; triggers reject overlaps.}
+  \Finding{665}{494}{N}{Slate}{11 · Distribution independence}{All tables are local; there is no multi-site abstraction.}
+  \Finding{665}{596}{N}{Slate}{12 · Non-subversion}{A direct writer can disable foreign-key enforcement.}
+\end{SlideCanvas}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{Database evaluation}{Business requirements for the database}%
+    {\textbf{D} Demonstrated\quad \textbf{P} Partial}
+  \Text{44}{79}{1170}{\Type{24}{29}\color{Muted}}{What the five-case prototype demonstrates, and where the evidence ends.}
+  \Finding{44}{151}{P}{Rust}{Logical and physical independence}{Views hide joins and indexes can change. Clients that use base columns may need a migration.}
+  \Finding{44}{286}{D}{Teal}{Integrity}{Every case needs a real ownership period. Two owners cannot hold overlapping periods for a vehicle.}
+  \Finding{44}{421}{P}{Rust}{Speed}{The vehicle/date lookup uses an index. National-scale throughput has not been tested.}
+  \Finding{44}{556}{D}{Teal}{Flexibility}{The same cases support a revenue forecast and a separate count of invoices and refunds.}
+  \draw[Rule,line width=1\px] (640,143) -- (640,680);
+  \Finding{667}{151}{P}{Rust}{Security and recovery}{Reports open read-only. A clean rebuild is tested; recovery from a live backup is untested.}
+  \Finding{667}{307}{P}{Rust}{Privacy and access control}{No journeys or GPS positions are stored. The sample role views do not enforce permissions.}
+  \Finding{667}{463}{D}{Teal}{User-friendliness}{The portals show the current step and tell the owner which fields need correcting.}
+\end{SlideCanvas}
+\end{frame}
+
+\section{SQLite implementation and results}
+% 21 · From tables/five-settlements.csv; the first two rows share DEMO001.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{SQLite implementation}{Five settlements implemented in SQLite}
+  \Text{54}{188}{1172}{\LabelFont\color{Teal}}{One row per Process 2 case · billing year 2028/29}
+  \node[anchor=north west,font=\Type{21}{26}] at (54,230) {%
+    \begin{tabularx}{1172\px}{|L{90}|L{185}|N{163}|N{152}|N{98}|Z|H}
+      \rowcolor{Night}\TableHead{Owner} & \TableHead{Vehicle} & \TableHead{Verified miles driven} & \TableHead{Original advance} & \TableHead{Final tax} & \TableHead{Settlement outcome} \EndRow{60}{24}
+      \rowcolor{TealWash}\textbf{Alice} & DEMO001 · BEV & 6,000 & £300 & £180 & £120 refunded \EndRow{55}{22}
+      \rowcolor{TealWash}\textbf{Ben} & DEMO001 · BEV & 6,000 & £150 & £180 & £30 additional, paid \EndRow{55}{22}
+      \rowcolor{white}\textbf{Clara} & DEMO002 · BEV & 10,000 & £300 & £300 & No adjustment \EndRow{55}{22}
+      \rowcolor{Stripe}\textbf{Daniel} & DEMO003 · PHEV & 10,000 & £120 & £150 & £30 additional, paid \EndRow{55}{22}
+      \rowcolor{white}\textbf{Emma} & DEMO004 · PHEV & 12,000 & £150 & £180 & £30 additional, outstanding \EndRow{55}{22}
+    \end{tabularx}};
+  \draw[Teal,line width=2\px] (51,292) -- (46,292) -- (46,401) -- (51,401);
+  \fill[TealWash] (54,609) rectangle (74,629);
+  \Text{90}{604}{1115}{\Type{23}{29}}{\textbf{Five settlements for four vehicles.}
+    Alice and Ben share the 26,000-mile handover reading.}
+\end{SlideCanvas}
+\end{frame}
+
+% 22–23 · Scroll the complete, comment-free runnable SQL.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{Query 1 · Revenue}{Expected tax by billing year and vehicle type}{\texttt{expected\_revenue.sql}}
+  \SQLReader{Revenue}{expected_revenue}{Use issued tax or an eligible estimate. Withhold the group total if an ownership segment lacks evidence.}
+\end{SlideCanvas}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Blue}{Query 2 · Workload}{Additional charges and refunds by billing year}{\texttt{additional\_tax.sql}}
+  \SQLReader{Adjustments}{additional_tax}{Compare issued tax with the first accepted advance. Count and total additional charges and refunds separately.}
+\end{SlideCanvas}
+\end{frame}
+
+% 24 · Complete outputs from expected_revenue.sql and additional_tax.sql
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Management reporting}{Query results and their planning use}
+  \Text{54}{178}{1172}{\Type{20}{24}\bfseries\color{Teal}}{Expected final tax · snapshot at 4 April 2029}
+  \node[anchor=north west,font=\Type{20}{23}] at (54,214) {%
+    \begin{tabularx}{1172\px}{|L{153}|Z|N{120}|N{145}|N{196}|N{205}|H}
+      \rowcolor{Teal}\TableHead{Billing year} & \TableHead{Vehicle type} & \TableHead{Vehicles} & \TableHead{Miles} & \TableHead{Expected final tax} & \TableHead{Incomplete segments} \EndRow{46}{18}
+      \rowcolor{white}2028/29 & BEV & 2 & 22,000 & £660 & 0 \EndRow{44}{17}
+      \rowcolor{Stripe}2028/29 & PHEV & 2 & 22,000 & £330 & 0 \EndRow{44}{17}
+    \end{tabularx}};
+  \Text{54}{382}{1172}{\Type{20}{24}\bfseries\color{Blue}}{Gross adjustments · billing year 2028/29}
+  \node[anchor=north west,font=\Type{20}{23}] at (54,419) {%
+    \begin{tabularx}{1172\px}{|Z|N{134}|N{179}|N{130}|N{164}|N{101}|N{151}|H}
+      \rowcolor{Blue}\TableHead{Billing year} & \TableHead{Assessed cases} & \TableHead{Additional charge cases} & \TableHead{Refund cases} &
+        \TableHead{Additional charges} & \TableHead{Refunds} & \TableHead{Missing advances} \EndRow{61}{24}
+      \rowcolor{white}2028/29 & 5 & 3 & 1 & £90 & £120 & 0 \EndRow{46}{18}
+    \end{tabularx}};
+  \fill[Night] (54,563) rectangle (1226,661);
+  \Text{75}{598}{275}{\Type{24}{29}\bfseries\color{Lime}}{Management takeaway}
+  \Text{367}{584}{833}{\Type{25}{31}\color{white}}{£990 assessed. Four cases generated £210 in gross adjustments.\\
+    The net adjustment was −£30.}
+\end{SlideCanvas}
+\end{frame}
+
+\section{Enterprise architecture}
+% 25 · How would the prototype evolve?
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Enterprise architecture}{\Type{40}{47}From the prototype to the proposed operating architecture}
+  \OperatingArchitecture
+  \EATakeaway{Agree data responsibilities first, validate operational processing, then separate reporting as demand grows.}
+\end{SlideCanvas}
+\end{frame}
+
+% 26 · Where should the two management queries run?
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Enterprise architecture}{\Type{43}{50}Keep tax processing available during reporting peaks}
+  \EARationale{Annual declaration peaks and heavy reports compete for database capacity.}
+    {Separate reporting workloads from operational processing.}
+  \filldraw[fill=Stripe,draw=Rule,line width=1\px] (54,253) rectangle (1226,372);
+  \filldraw[fill=white,draw=Rule,line width=1\px] (54,436) rectangle (1226,610);
+  \draw[Rule,line width=1\px] (240,268) -- (240,357) (240,455) -- (240,591);
+  \Text{71}{284}{160}{\Type{24}{29}\bfseries}{Operational\\processing}
+  \Text{71}{496}{166}{\Type{24}{29}\bfseries\color{Blue}}{Management\\reporting}
+
+  \node[ea component,minimum width=223\px,minimum height=73\px] (owner) at (389,313)
+    {Owner submits\\declaration};
+  \node[ea component,minimum width=294\px,minimum height=73\px] (posting) at (734,313)
+    {Authority records\\assessment or payment};
+  \node[ea store,minimum width=244\px,minimum height=73\px] (operational) at (1078,313)
+    {Operational database};
+  \draw[ea flow] (owner.east) -- (posting.west);
+  \draw[ea flow] (posting.east) -- (operational.west);
+
+  \node[ea store,minimum width=223\px,minimum height=80\px] (snapshot) at (389,523)
+    {Reporting snapshot};
+  \node[ea component,minimum width=326\px,minimum height=55\px,font=\Type{21}{25}\bfseries]
+    (revenue) at (733,480) {Expected-revenue query};
+  \node[ea component,minimum width=326\px,minimum height=55\px,font=\Type{21}{25}\bfseries]
+    (adjustment) at (733,566) {Settlement-adjustment query};
+  \node[ea component,draw=Blue,minimum width=250\px,minimum height=85\px] (report) at (1078,523)
+    {Management report\\[4\px]{\Type{18.5}{22}\mdseries Figures as of 4 April 2029}};
+  % Only this arrow crosses lanes; both queries read the same copy.
+  \draw[ea flow] (operational.south) -- (1078,407) -- (389,407) -- (snapshot.north);
+  \node[ea label] at (734,390) {Refresh at reporting cutoff};
+  \draw[ea wire] (snapshot.east) -- (539,523) (539,480) -- (539,566);
+  \draw[ea flow] (539,480) -- (revenue.west);
+  \draw[ea flow] (539,566) -- (adjustment.west);
+  \draw[ea wire] (revenue.east) -- (924,480) -- (924,566) -- (adjustment.east);
+  \draw[ea flow] (924,523) -- (report.west);
+  \EATakeaway{The authority can keep processing payments while management analyses a dated copy.}
+\end{SlideCanvas}
+\end{frame}
+
+% 27 · Which organisation is authoritative for each fact?
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Enterprise architecture}{Define who owns each piece of shared data}
+  \EARationale{If registration and inspection evidence arrive at different times, the wrong owner may be charged.}
+    {Agree one authoritative source per fact and use standardised, versioned interfaces.}
+  \foreach \x/\organisation/\fact in {
+      54/{DVLA}/{Registered vehicle and keeper},
+      451/{Authorised inspection centre}/{Dated, verified odometer reading},
+      848/{Tax authority}/{Assessment and settlement decision}}{
+    \draw[Teal,line width=2\px] (\x,260) -- (\x+378,260);
+    \Text{\x}{274}{378}{\Type{25}{30}\bfseries}{\organisation}
+    \Text{\x}{315}{378}{\Type{21}{26}\color{Muted}}{\fact}}
+
+  \Text{54}{382}{880}{\Type{19}{23}\bfseries\color{Teal}}{DEMO001 · Odometer mileage}
+  % Horizontal distance encodes miles: both intervals are 484 grid units.
+  \foreach \x/\miles/\reading in {156/{20,000}/{Opening reading},
+      640/{26,000}/{Verified handover},1124/{32,000}/{Closing reading}}{
+    \node[font=\Type{32}{37}\bfseries] at (\x,438) {\miles\ miles};
+    \node[font=\Type{21}{25},text=Muted] at (\x,473) {\reading};}
+  \draw[Ink,line width=3.2\px] (156,509) -- (1124,509);
+  \draw[Ink,line width=3.2\px] (156,500) -- (156,518) (1124,500) -- (1124,518);
+  \fill[Teal] (640,509) circle[radius=10.5\px];
+  \node[font=\Type{21}{25}\bfseries] at (640,540) {1 Jan 2029};
+  \filldraw[fill=TealWash,draw=Rule,line width=1\px] (156,564) rectangle (640,609);
+  \filldraw[fill=Stripe,draw=Rule,line width=1\px] (640,564) rectangle (1124,609);
+  \node[font=\Type{24}{29}\bfseries] at (398,586.5) {Alice · 6,000 miles};
+  \node[font=\Type{24}{29}\bfseries] at (882,586.5) {Ben · 6,000 miles};
+  \EATakeaway{One verified reading closes Alice’s period and opens Ben’s.}
+\end{SlideCanvas}
+\end{frame}
+
+% 28 · How much information does each role need?
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Enterprise architecture}{Limit access to personal and financial data}
+  \EARationale{More users and partner organisations increase the opportunity for inappropriate access.}
+    {Collect only the data needed and give each role the minimum access its work requires.}
+  \Text{54}{254}{800}{\Type{28}{34}\bfseries}{What each role needs to see}
+  \node[anchor=east,text=Teal,font=\Type{19}{23}\bfseries] at (1226,269) {Proposed role views};
+  \RolePanel{54}{Inspection centre}{Reading record}
+    {\RoleField{140}{Vehicle}{DEMO001}\RoleField{186}{Handover date}{1 Jan 2029}}
+    {Verified odometer}{26,000 miles}
+  \RolePanel{453}{Tax case officer}{Alice’s settlement}
+    {\RoleField{140}{Advance paid}{£300}\RoleField{186}{Final tax}{£180}}
+    {Individual refund}{£120}
+  \RolePanel{852}{Authority management}{2028/29 summary}
+    {\RoleField{128}{Assessed cases}{5}\RoleField{166}{Final tax assessed}{£990}%
+     \RoleField{204}{Additional charges}{£90}}
+    {Aggregate refunds · 1 case}{£120}
+  \EATakeaway{An inspector needs a reading, a case officer needs a settlement, and management needs totals.}
+\end{SlideCanvas}
+\end{frame}
+
+\section{AI use and personal reflection}
+% 29 · Distinguish generating the drawings from setting the process boundaries.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{AI use and personal reflection}{How I used AI and what I designed myself}
+  \draw[Rule,line width=1\px] (640,177) -- (640,491);
+  \Text{54}{177}{554}{\Type{30}{36}\bfseries}{Where I used AI}
+  \Text{670}{177}{557}{\Type{30}{36}\bfseries}{What I decided myself}
+  \foreach \x/\y/\statement in {
+    54/231/{I used AI to understand the case, research the topic and explore assumptions. Most of the initial assumptions came from AI.},
+    54/329/{AI generated all the draw.io files. This saved me time when drawing and revising detailed diagrams.},
+    54/425/{I also used AI to help structure and word the presentation.},
+    670/231/{I went through the lecture slides, selected the models and decided how to apply them to this case.},
+    670/329/{I defined what each business process should cover, where it begins and ends, and which activities belong in it.},
+    670/425/{I wrote down the intended workflow, sometimes as a rough sketch, before asking AI to draw it.}}{
+    \fill[Teal] (\x,\y+8) circle[radius=3.5\px];
+    \Text{\x+17}{\y}{535}{\Type{23}{28}\raggedright}{\statement}}
+  \Text{54}{516}{1160}{\Type{20}{24}\bfseries\color{Muted}}{One boundary I defined}
+  \foreach \x/\code/\col/\description in {
+    54/P1/Teal/{Estimate mileage and collect the advance payment.},
+    655/P2/Rust/{Use verified mileage to establish final tax and settle the difference.}}{
+    \fill[white] (\x,556) rectangle (\x+571,675);
+    \fill[\col] (\x,556) rectangle (\x+6,675);
+    \Text{\x+19}{576}{55}{\Type{28}{34}\bfseries\color{\col}}{\code}
+    \Text{\x+82}{577}{469}{\Type{25}{31}\bfseries}{\description}}
+\end{SlideCanvas}
+\end{frame}
+
+% 30 · One verified boundary on a mileage (not time) axis.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{AI use and personal reflection}{The assumption I changed after coaching}
+  \Text{54}{180}{1168}{\Type{24}{30}}{I replaced “one owner per tax year” with liability for the miles driven during each ownership period.}
+  \Text{54}{248}{1168}{\Type{20}{24}\bfseries\color{Teal}}{DEMO001 · Verified odometer readings}
+  \foreach \x/\miles/\reading in {
+    166/{20,000}/{Alice’s opening reading},
+    640/{26,000}/{Verified handover · Alice to Ben},
+    1114/{32,000}/{Ben’s closing reading}}{
+    \node[font=\Type{34}{40}\bfseries] at (\x,315) {\miles\ miles};
+    \node[font=\Type{21}{26},text=Muted] at (\x,353) {\reading};}
+  \draw[Ink,line width=3\px] (166,397) -- (1114,397);
+  \draw[Ink,line width=3\px] (166,387) -- (166,407) (1114,387) -- (1114,407);
+  \fill[Teal] (640,397) circle[radius=11\px];
+  \node[font=\Type{20}{24}\bfseries] at (640,426) {1 January 2029};
+  \foreach \x/\fillcol/\owner/\advanceAmount/\outcome in {
+    166/TealWash/Alice/{£300}/{£120 refund},
+    640/Stripe/Ben/{£150}/{£30 additional payment}}{
+    \filldraw[fill=\fillcol,draw=Rule,line width=1\px] (\x,461) rectangle (\x+474,519);
+    \node[font=\Type{26}{31}\bfseries] at (\x+237,490) {\owner\ · 6,000 miles};
+    \node[font=\Type{23}{28}] at (\x+237,557) {\advanceAmount\ advance · £180 final tax};
+    \node[font=\Type{29}{34}\bfseries] at (\x+237,611) {\outcome};}
+\end{SlideCanvas}
+\end{frame}
+
+% 31 · Redraw the five named P2 control-flow nodes and their four original edges.
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{AI use and personal reflection}{How I checked the settlement logic}
+  \Text{54}{176}{1163}{\Type{24}{30}}{I compared the generated diagrams with my written outline or rough sketch to check whether the activities were in the right process and in the intended order.}
+  \Text{54}{282}{621}{\Type{21}{26}\bfseries\color{Rust}}{P2 · Settlement decision}
+  \Text{810}{282}{417}{\Type{21}{26}\bfseries\color{Muted}}{Final tax − advance received}
+  \ModelNode{FlowFunction}{54}{462}{263}{99}{25}{Compare final tax\\with advance received}
+  \FlowArrow{317}{341}{462}
+  \ModelNode{FlowGate}{342}{462}{66}{66}{22}{XOR}
+  \draw[EpcFlow,line width=1.55\px] (408,462) -- (446,462) (446,360) -- (446,564);
+  \foreach \y/\event/\example in {
+    360/{Additional amount due}/{Ben: £180 − £150 = +£30},
+    462/{No adjustment required}/{Clara: £300 − £300 = £0},
+    564/{Overpayment established}/{Alice: £180 − £300 = −£120}}{
+    \FlowArrow{446}{485}{\y}
+    \ModelNode{FlowEvent}{485}{\y}{298}{74}{23}{\event}
+    \node[anchor=west,font=\Type{26}{31}\bfseries] at (810,\y) {\example};}
+  \EATakeaway{Each balance is measured at the decision, before any additional payment or refund.}
+\end{SlideCanvas}
+\end{frame}
+
+\section{Closing}
+% 32 · Thank you
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \RoadBackdrop
+  \Text{53}{271}{554}{\Type{64}{74}\bfseries\color{white}}{Thank you}
+  \fill[Lime] (54,369) rectangle (129,373);
+  \Text{53}{408}{553}{\Type{27}{33}\color{LightText}}{\inserttitle}
+  \Text{53}{653}{555}{\Type{19}{25}\color{LightText}}{\insertauthor\quad /\quad\insertinstitute}
+\end{SlideCanvas}
+\end{frame}
+
+\renewcommand{\appendixname}{Appendix}
+\hypersetup{pdfview=Fit}
+\appendix
+\section{Appendix: full database mock data}
+\input{appendix/mock-data}
+\end{document}

@@ -1,4 +1,6 @@
-# English speaker notes
+# English speaker notes · original six-table presentation
+
+The current [eVED speaker notes](eved22_en_notes.md) include the revised enterprise architecture section on slides 25–28. This earlier narration is retained as its source.
 
 Mathis Clément · HSG · Information and Communication Technology · HS2026
 

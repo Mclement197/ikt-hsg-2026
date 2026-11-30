@@ -1,0 +1,16 @@
+stage,activity_id,activity,R,A,S,C,I
+Capture the declaration,p1_submit,Submit estimated period mileage,Vehicle owner,,,,
+Validate the declaration,p1_validate,Validate declaration,Tax case officer,Tax operations lead,,Registration specialist for disputed ownership,
+Validate the declaration,p1_request_correction,Request declaration corrections,Tax case officer,,,,Vehicle owner
+Validate the declaration,p1_correct,Correct and resubmit declaration,Vehicle owner,,,,
+Assess and notify the advance,p1_calculate,Calculate advance amount due,Tax case officer,,,,
+Assess and notify the advance,p1_store_declaration,Record declaration and advance due,Tax case officer,,,,
+Assess and notify the advance,p1_check_requirement,Check advance-payment requirement,Tax case officer,,,,
+Assess and notify the advance,p1_confirm_zero,Issue no-advance confirmation,Tax case officer,,,,Vehicle owner
+Assess and notify the advance,p1_issue_request,Issue advance payment request,Tax case officer,,,,Vehicle owner
+Reconcile advance receipts,p1_reconcile,Reconcile and record confirmed advance receipts,Finance officer,Finance team lead,Tax case officer for unmatched references,,
+Reconcile advance receipts,p1_compare_coverage,Compare confirmed receipts with advance due,Finance officer,,,,
+Confirm payment or follow up,p1_confirm_paid,Confirm recorded advance payment,Tax case officer,,,,Vehicle owner
+Confirm payment or follow up,p1_notify_partial,Notify owner of remaining advance,Tax case officer,,,,Vehicle owner
+Confirm payment or follow up,p1_notify_missing,Notify owner of unconfirmed payment,Tax case officer,,,,Vehicle owner
+Confirm payment or follow up,p1_record_followup,Record unresolved advance follow-up,Tax case officer,,,,

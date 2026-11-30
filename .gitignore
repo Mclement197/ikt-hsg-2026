@@ -32,5 +32,4 @@ Thumbs.db
 /presentation/build/*
 !/presentation/build/latexmkrc
 !/presentation/build/demo.bib
-/presentation/final_presentation.pdf
 /presentation/~$*.pptx
