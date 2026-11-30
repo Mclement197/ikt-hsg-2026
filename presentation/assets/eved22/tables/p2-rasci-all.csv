@@ -1,0 +1,23 @@
+stage,activity_id,activity,R,A,S,C,I
+Establish the mileage boundaries,record,Record closing inspection result,Centre examiner,,,,
+Establish the mileage boundaries,handover-verify,"Check seller, buyer, date and reading",Tax case officer,Tax operations lead,Authorised verification centre,,
+Establish the mileage boundaries,handover-review,Request correction / manual review,Tax case officer,,,,
+Establish the mileage boundaries,handover-close,Close outgoing period and update registration,Tax case officer,,,,Seller and incoming buyer
+Validate the evidence,validate_pair,Validate both boundary readings,Tax case officer,Tax operations lead,Authorised verification centre,Registration specialist if ownership is disputed,
+Validate the evidence,request_clarification,Request reading clarification,Tax case officer,,,,Centre examiner
+Validate the evidence,resolve_issue,Review and correct inspection evidence,Centre examiner,,,,
+Validate the evidence,hold,Document assessment hold,Tax case officer,,,,
+Assess the final tax,calculate,Calculate miles and record final liability,Tax case officer,,,,
+Assess the final tax,compare,Compare final tax with advance received,Finance officer,,,,
+"Collect, confirm or refund",dueaction,Issue additional invoice,Tax case officer,,,,Vehicle owner
+"Collect, confirm or refund",check_payment,Check additional payment confirmation,Finance officer,,,,
+"Collect, confirm or refund",duepay,Record confirmed additional payment,Finance officer,,,,
+"Collect, confirm or refund",document_payment_pending,Document payment outstanding,Tax case officer,,,,
+"Collect, confirm or refund",zeroaction,Issue zero-balance confirmation,Tax case officer,,,,Vehicle owner
+"Collect, confirm or refund",refundaction,Approve refund,Refund approver,,,,
+"Collect, confirm or refund",refundpay,Execute refund transfer,Payments officer,,,,
+"Collect, confirm or refund",record_refund,Record confirmed refund,Finance officer,,,,
+"Collect, confirm or refund",document_refund_pending,Document refund pending,Payments officer,,,,
+Reconcile and close the case,reconcile,Reconcile remaining settlement balance,Finance officer,Finance team lead,,,
+Reconcile and close the case,close,Close settlement and notify owner,Tax case officer,,,,Vehicle owner
+Reconcile and close the case,document_residual,Document unresolved settlement balance,Tax case officer,,,,

@@ -1,6 +1,6 @@
 # Editable presentation assets
 
-All presentation diagrams are native TikZ, included by `../final_presentation.tex`; the fresh PDF has vector shapes and selectable text. PowerPoint uses rendered slide images plus editable speaker notes. Edit labels in the `.tex` files before exporting a later German version.
+The [English master](../eved22_en.tex) uses the [process and ER layouts](eved22/model-layouts.tex), [scrollable PDF panels](eved22/readers.tex) and [editable enterprise architecture diagrams](architecture.tex). Slides 16 and 17 share the same ER layout. Slide 17 adds the field badges and legend from the [ANSI-SPARC source drawing](../../diagrams/er_diagram/EV-Tax-ER-ANSI-SPARC.drawio); **Original diagram** opens its [full vector sheet](eved22/models/ansi-sparc.pdf). The [supplied database appendix](../appendix/eVED_full_database_appendix.pdf) is included page for page, with its table index. PowerPoint uses rendered slides and editable notes; its reader links open the companion PDF.
 
 ## Model sources (six-table review deck)
 
@@ -10,7 +10,6 @@ All presentation diagrams are native TikZ, included by `../final_presentation.te
 - `p2_assessment.tex` / `p2_branches.tex`: settlement on A4–A5; `p2_handover.tex` covers the handover decision and buyer interface on A24.
 - `p3_quality.tex` / `p3_release.tex`: complete Process 3 across A6–A7.
 - `er_conceptual.tex`: six-entity conceptual model, condensed on slide 7 and full attributes on A8. `\erdetail` selects the attribute view. The dictionary maps the model to exact schema identifiers.
-- `architecture.tex`: current local prototype and explicitly proposed target on slide 12.
 - `appendix.tex`: A1–A24, including the complete models, dictionary, schema evidence, cases, SQL and real sources.
 
 ## Notation and presentation-specific corrections
@@ -37,16 +36,16 @@ python presentation/assets/verify_database.py
 
 This read-only check compares all rows and the schema with a fresh temporary build. It checks the January forecast, pending seller refund after registration, shared mileage, half-up arithmetic and invalid inputs on disposable fixtures. Results are in `database_verification.json`.
 
-`outstanding_validation.sql` reconciles the current database by tax case, using signed allocations. `six_table_listings.txt` preserves the earlier SQL examples printed in the English review deck, so rebuilding those slides does not mix two different schemas. The executable reports for the new model are listed in the [README](../../README.md).
+`outstanding_validation.sql` reconciles the current database by tax case, using signed allocations. `six_table_listings.txt` preserves the earlier schema examples for reference. The executable reports for the current model are listed in the [README](../../README.md).
 
 The build command remains:
 
 ```sh
 cd presentation
-latexmk -r build/latexmkrc final_presentation.tex
+latexmk -r build/latexmkrc eved22_en.tex
 ```
 
-The generated preview is `final_presentation.pdf`; `build/` holds intermediates. From the repo root, `uv run presentation/export_pptx.py` forces a new build before exporting every slide. See the [README](../../README.md) for recording and hand-in. `build/demo.bib` is a preserved support file; references are on A22–A23.
+The published PDF is `eved22_en.pdf`; `build/` holds intermediates. From the repo root, `uv run presentation/export_pptx.py` forces a fresh build before exporting every slide. [Speaker notes and sources](../eved22_en_notes.md) · [Recording and hand-in](../../README.md).
 
 For repeatable page rendering and script/slide checks (temporary dependencies, without changing project dependencies):
 
@@ -54,4 +53,4 @@ For repeatable page rendering and script/slide checks (temporary dependencies, w
 uv run --no-project --with pymupdf==1.26.7 --with pillow python presentation/assets/review_pdf.py
 ```
 
-Run this from the repository root after building. It renders all 43 pages, makes contact sheets and `pdf_review.json` in ignored `presentation/build/review/`, checks text bounds/collisions, notes and timing, and checks all six appendix listing ranges against the complete CREATE statements. Inspect shapes, arrows and spacing visually as well.
+Run this from the repository root after building. It renders all pages at 1280 × 720 and writes contact sheets and `pdf_review.json` in ignored `presentation/build/review/`. It checks text bounds and potential collisions, note order and timing, both SQL listings, and every appendix page against its source. Inspect shapes, arrows and spacing visually as well.

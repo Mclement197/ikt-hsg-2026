@@ -1,0 +1,6 @@
+stage,activity_id,activity,R,A,S,C,I
+Define the reporting population,p3_extract,Extract billing-period records,Reporting analyst,,,,
+Validate coverage and repair gaps,p3_check,Check forecast coverage and data quality,Controlling analyst,Controlling lead,Reporting analyst,Source-data owner,Authority management
+Run both planning analyses,p3_advance_query,Forecast final tax by vehicle type,Reporting analyst,,,,
+Compile and approve the report,p3_review,Review management report,Management reviewer,Authority management,,Controlling,
+Release the report and plan,p3_plan,Plan revenue and settlement capacity,Authority management,,Reporting analyst,,

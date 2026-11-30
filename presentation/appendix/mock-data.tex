@@ -1,0 +1,22 @@
+% Reuse the supplied widescreen PDF at full page size, including its A00–A16 labels.
+% Imported page graphics omit annotations, so restore the original table index and footers.
+\newcommand{\DBLinkArea}[2]{\XeTeXLinkBox{\phantom{\rule{#1\px}{#2\px}}}}
+\newcommand{\DBAppendixPage}[1]{%
+  \begin{frame}[plain,noframenumbering,label=mock-data-#1]
+  \begin{SlideCanvas}
+    \node[anchor=north west] at (0,0) {\includegraphics[page=#1,width=\paperwidth,height=\paperheight]%
+      {appendix/eVED_full_database_appendix.pdf}};
+    \setlength{\XeTeXLinkMargin}{0pt}
+    \ifnum#1=1
+      \foreach \x/\y/\target in {
+        55/262/2,55/288/3,55/314/4,55/340/5,655/262/6,655/288/7,655/314/8,655/340/9,
+        55/443/11,55/469/12,55/495/14,655/443/16,655/469/17}{
+        \node[anchor=north west] at (\x,\y) {\hyperlink{mock-data-\target}{\DBLinkArea{560}{24}}};}
+    \fi
+    \node[anchor=north west] at (1131,660) {\hyperlink{mock-data-1}{\DBLinkArea{94}{42}}};
+    \node[anchor=north west] at (55,663) {%
+      \href{https://github.com/Mclement197/ikt-hsg-2026/blob/605cbeda667203568e21ff7c326a8a371bffa172/database/electromobility.db}%
+        {\DBLinkArea{357}{28}}};
+  \end{SlideCanvas}
+  \end{frame}}
+\foreach \dbpage in {1,...,17}{\DBAppendixPage{\dbpage}}

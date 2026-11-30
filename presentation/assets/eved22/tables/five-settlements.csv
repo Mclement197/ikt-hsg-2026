@@ -1,0 +1,6 @@
+case_id,vehicle,type,owner,period_start,period_end_exclusive,opening_miles,closing_miles,driven_miles,original_advance_gbp,final_tax_gbp,adjustment_gbp,net_cash_gbp,outstanding_gbp
+1,DEMO001,BEV,Alice Example,2028-04-01,2029-01-01,20000,26000,6000,300.0,180.0,-120.0,180.0,0.0
+2,DEMO001,BEV,Ben Example,2029-01-01,2029-04-01,26000,32000,6000,150.0,180.0,30.0,180.0,0.0
+3,DEMO002,BEV,Clara Example,2028-04-01,2029-04-01,15000,25000,10000,300.0,300.0,0.0,300.0,0.0
+4,DEMO003,PHEV,Daniel Example,2028-04-01,2029-04-01,30000,40000,10000,120.0,150.0,30.0,150.0,0.0
+5,DEMO004,PHEV,Emma Example,2028-04-01,2029-04-01,10000,22000,12000,150.0,180.0,30.0,150.0,30.0

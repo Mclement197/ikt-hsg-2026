@@ -1,0 +1,1180 @@
+% Editable diagram layouts; regenerate from the draw.io models with make_model_layouts.py.
+\newcommand{\ChainOne}{%
+  \ModelNode{ChainStage}{16}{97}{249}{63}{22}{1 Capture the\\declaration}
+  \ModelNode{ChainStage}{266}{97}{249}{63}{22}{2 Validate the\\declaration}
+  \ModelNode{ChainStage}{516}{97}{249}{63}{22}{3 Assess and notify\\the advance}
+  \ModelNode{ChainStage}{766}{97}{249}{63}{22}{4 Reconcile advance\\receipts}
+  \ModelNode{ChainStage}{1016}{97}{249}{63}{22}{5 Confirm payment\\or follow up}
+  \ChainGroup{1}{144}{55.80}
+  \ChainCondition{171.90}{20}{Annual or new\\owner}
+  \ModelNode{ChainTask}{221.00}{171.90}{346.33}{50.80}{21}{Identify the vehicle and liable\\period}
+  \ModelNode{ChainTask}{569.33}{171.90}{346.33}{50.80}{21}{Estimate miles for that period}
+  \ModelNode{ChainTask}{917.67}{171.90}{346.33}{50.80}{21}{Submit the mileage declaration}
+  \ChainGroup{2}{199.80}{111.60}
+  \ChainCondition{227.70}{20}{Every\\submission}
+  \ModelNode{ChainTask}{221.00}{227.70}{346.33}{50.80}{21}{Match owner and vehicle\\registration}
+  \ModelNode{ChainTask}{569.33}{227.70}{346.33}{50.80}{21}{Check dates, vehicle type and\\mileage}
+  \ModelNode{ChainTask}{917.67}{227.70}{346.33}{50.80}{21}{Accept a valid declaration}
+  \ChainCondition{283.50}{20}{If a check fails}
+  \ModelNode{ChainTask}{221.00}{283.50}{346.33}{50.80}{21}{Identify the fields requiring\\correction}
+  \ModelNode{ChainTask}{569.33}{283.50}{346.33}{50.80}{21}{Ask the owner to correct and\\resubmit}
+  \ModelNode{ChainTask}{917.67}{283.50}{346.33}{50.80}{21}{Repeat the validation checks}
+  \ChainGroup{3}{311.40}{167.40}
+  \ChainCondition{339.30}{20}{Accepted\\estimate}
+  \ModelNode{ChainTask}{221.00}{339.30}{346.33}{50.80}{21}{Apply the vehicle’s mileage rate}
+  \ModelNode{ChainTask}{569.33}{339.30}{346.33}{50.80}{21}{Record declaration and advance\\due}
+  \ModelNode{ChainTask}{917.67}{339.30}{346.33}{50.80}{21}{Determine whether payment is\\due}
+  \ChainCondition{395.10}{20}{Positive\\demand}
+  \ModelNode{ChainTask}{221.00}{395.10}{520.50}{50.80}{21}{Issue payment request with case reference}
+  \ModelNode{ChainTask}{743.50}{395.10}{520.50}{50.80}{21}{Continue to receipt reconciliation}
+  \ChainCondition{450.90}{20}{Zero demand}
+  \ModelNode{ChainTask}{221.00}{450.90}{520.50}{50.80}{21}{Send no-advance confirmation}
+  \ModelNode{ChainTask}{743.50}{450.90}{520.50}{50.80}{21}{Finish without recording a payment}
+  \ChainGroup{4}{478.80}{55.80}
+  \ChainCondition{506.70}{20}{Positive\\demand}
+  \ModelNode{ChainTask}{221.00}{506.70}{346.33}{50.80}{21}{Inspect bank confirmation\\evidence}
+  \ModelNode{ChainTask}{569.33}{506.70}{346.33}{50.80}{21}{Match the case and check for\\duplicates}
+  \ModelNode{ChainTask}{917.67}{506.70}{346.33}{50.80}{21}{Post confirmed receipts and\\compare with demand}
+  \ChainGroup{5}{534.60}{167.40}
+  \ChainCondition{562.50}{20}{Fully covered}
+  \ModelNode{ChainTask}{221.00}{562.50}{520.50}{50.80}{21}{Confirm the amount received}
+  \ModelNode{ChainTask}{743.50}{562.50}{520.50}{50.80}{21}{Complete the advance-payment process}
+  \ChainCondition{618.30}{20}{Partially\\covered}
+  \ModelNode{ChainTask}{221.00}{618.30}{520.50}{50.80}{21}{Notify owner of the remaining advance}
+  \ModelNode{ChainTask}{743.50}{618.30}{520.50}{50.80}{21}{Record the open amount for follow-up}
+  \ChainCondition{674.10}{20}{No confirmed\\receipt}
+  \ModelNode{ChainTask}{221.00}{674.10}{520.50}{50.80}{21}{Ask the owner for payment or evidence}
+  \ModelNode{ChainTask}{743.50}{674.10}{520.50}{50.80}{21}{Keep the advance open for follow-up}
+}
+\ReaderCount{EpcOne}{5}
+\ReaderText{EpcOne}{%
+  \ReadLine{Path A}
+  \ReadLine{Event: Declaration period opened}
+  \ReadLine{Function: Submit estimated period mileage}
+  \ReadLine{Event: Declaration submitted}
+  \ReadLine{Next: B}
+  \ReadLine{}
+  \ReadLine{Path B}
+  \ReadLine{XOR}
+  \ReadLine{Function: Validate declaration}
+  \ReadLine{XOR}
+  \ReadLine{Next: C / D}
+  \ReadLine{}
+  \ReadLine{Path C}
+  \ReadLine{Event: Corrections required}
+  \ReadLine{Function: Request declaration corrections}
+  \ReadLine{Event: Correction requested}
+  \ReadLine{Function: Correct and resubmit declaration}
+  \ReadLine{Event: Corrected declaration submitted}
+  \ReadLine{Next: B}
+  \ReadLine{}
+  \ReadLine{Path D}
+  \ReadLine{Event: Declaration accepted}
+  \ReadLine{Function: Calculate advance amount due}
+  \ReadLine{Event: Advance amount determined}
+  \ReadLine{Function: Record declaration and advance due}
+  \ReadLine{Event: Declaration and advance due recorded}
+  \ReadLine{Function: Check advance-payment requirement}
+  \ReadLine{XOR}
+  \ReadLine{Next: E / F}
+  \ReadLine{}
+  \ReadLine{Path E}
+  \ReadLine{Event: No advance payment required}
+  \ReadLine{Function: Issue no-advance confirmation}
+  \ReadLine{Event: No-advance requirement confirmed}
+  \ReadLine{End of path}
+  \ReadLine{}
+  \ReadLine{Path F}
+  \ReadLine{Event: Positive advance amount due}
+  \ReadLine{Function: Issue advance payment request}
+  \ReadLine{Event: Advance payment requested}
+  \ReadLine{Function: Reconcile and record confirmed advance receipts}
+  \ReadLine{Event: Advance receipt position established}
+  \ReadLine{Function: Compare confirmed receipts with advance due}
+  \ReadLine{XOR}
+  \ReadLine{Next: G / H / I}
+  \ReadLine{}
+  \ReadLine{Path G}
+  \ReadLine{Event: Advance fully covered}
+  \ReadLine{Function: Confirm recorded advance payment}
+  \ReadLine{Event: Advance payment recorded and confirmed}
+  \ReadLine{End of path}
+  \ReadLine{}
+  \ReadLine{Path H}
+  \ReadLine{Event: Advance partly covered}
+  \ReadLine{Function: Notify owner of remaining advance}
+  \ReadLine{Event: Remaining advance communicated}
+  \ReadLine{Next: J}
+  \ReadLine{}
+  \ReadLine{Path I}
+  \ReadLine{Event: No advance receipt confirmed}
+  \ReadLine{Function: Notify owner of unconfirmed payment}
+  \ReadLine{Event: Payment follow-up communicated}
+  \ReadLine{Next: J}
+  \ReadLine{}
+  \ReadLine{Path J}
+  \ReadLine{XOR}
+  \ReadLine{Function: Record unresolved advance follow-up}
+  \ReadLine{Event: Advance follow-up open}
+  \ReadLine{End of path}
+}
+\ReaderPart{EpcOne}{1}{%
+  \ReaderHeading{Paths A–C}
+  \ReaderRowTitle{86}{Path A}{Next: B}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{Declaration period\\opened}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Submit estimated\\period mileage}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{Declaration submitted}
+  \ReaderRowTitle{219}{Path B}{Next: C / D}
+  \ModelNode{FlowGate}{22}{291}{62}{62}{23}{XOR}
+  \FlowArrow{86}{109}{291}
+  \ModelNode{FlowFunction}{111}{291}{395}{85}{30}{Validate declaration}
+  \FlowArrow{508}{531}{291}
+  \ModelNode{FlowGate}{533}{291}{62}{62}{23}{XOR}
+  \ReaderRowTitle{352}{Path C}{Continue on C}
+  \ModelNode{FlowEvent}{22}{424}{334.00}{85}{30}{Corrections required}
+  \FlowArrow{358.00}{381.00}{424}
+  \ModelNode{FlowFunction}{383.00}{424}{334.00}{85}{30}{Request declaration\\corrections}
+  \FlowArrow{719.00}{742.00}{424}
+  \ModelNode{FlowEvent}{744.00}{424}{334.00}{85}{30}{Correction requested}
+}
+\ReaderPart{EpcOne}{2}{%
+  \ReaderHeading{Paths C–D}
+  \ReaderRowTitle{86}{Path C · continued}{Next: B}
+  \ModelNode{FlowFunction}{22}{158}{395}{85}{30}{Correct and resubmit\\declaration}
+  \FlowArrow{419}{442}{158}
+  \ModelNode{FlowEvent}{444}{158}{395}{85}{30}{Corrected declaration\\submitted}
+  \ReaderRowTitle{219}{Path D}{Continue on D}
+  \ModelNode{FlowEvent}{22}{291}{243.75}{85}{30}{Declaration\\accepted}
+  \FlowArrow{267.75}{290.75}{291}
+  \ModelNode{FlowFunction}{292.75}{291}{243.75}{85}{27.00}{Calculate advance\\amount due}
+  \FlowArrow{538.50}{561.50}{291}
+  \ModelNode{FlowEvent}{563.50}{291}{243.75}{85}{29.50}{Advance amount\\determined}
+  \FlowArrow{809.25}{832.25}{291}
+  \ModelNode{FlowFunction}{834.25}{291}{243.75}{85}{26.50}{Record declaration\\and advance due}
+  \ReaderRowTitle{352}{Path D · continued}{Next: E / F}
+  \ModelNode{FlowEvent}{22}{424}{395}{85}{30}{Declaration and advance\\due recorded}
+  \FlowArrow{419}{442}{424}
+  \ModelNode{FlowFunction}{444}{424}{395}{85}{30}{Check advance-payment\\requirement}
+  \FlowArrow{841}{864}{424}
+  \ModelNode{FlowGate}{866}{424}{62}{62}{23}{XOR}
+}
+\ReaderPart{EpcOne}{3}{%
+  \ReaderHeading{Paths E–F}
+  \ReaderRowTitle{86}{Path E}{End of path}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{No advance payment\\required}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Issue no-advance\\confirmation}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{No-advance\\requirement confirmed}
+  \ReaderRowTitle{219}{Path F}{Continue on F}
+  \ModelNode{FlowEvent}{22}{291}{243.75}{85}{29.50}{Positive advance\\amount due}
+  \FlowArrow{267.75}{290.75}{291}
+  \ModelNode{FlowFunction}{292.75}{291}{243.75}{85}{30}{Issue advance\\payment request}
+  \FlowArrow{538.50}{561.50}{291}
+  \ModelNode{FlowEvent}{563.50}{291}{243.75}{85}{27.50}{Advance payment\\requested}
+  \FlowArrow{809.25}{832.25}{291}
+  \ModelNode{FlowFunction}{834.25}{291}{243.75}{85}{26.00}{Reconcile and\\record confirmed\\advance receipts}
+  \ReaderRowTitle{352}{Path F · continued}{Next: G / H / I}
+  \ModelNode{FlowEvent}{22}{424}{395}{85}{30}{Advance receipt position\\established}
+  \FlowArrow{419}{442}{424}
+  \ModelNode{FlowFunction}{444}{424}{395}{85}{30}{Compare confirmed\\receipts with advance due}
+  \FlowArrow{841}{864}{424}
+  \ModelNode{FlowGate}{866}{424}{62}{62}{23}{XOR}
+}
+\ReaderPart{EpcOne}{4}{%
+  \ReaderHeading{Paths G–I}
+  \ReaderRowTitle{86}{Path G}{End of path}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{Advance fully covered}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Confirm recorded\\advance payment}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{29.50}{Advance payment\\recorded and confirmed}
+  \ReaderRowTitle{219}{Path H}{Next: J}
+  \ModelNode{FlowEvent}{22}{291}{334.00}{85}{30}{Advance partly covered}
+  \FlowArrow{358.00}{381.00}{291}
+  \ModelNode{FlowFunction}{383.00}{291}{334.00}{85}{30}{Notify owner of\\remaining advance}
+  \FlowArrow{719.00}{742.00}{291}
+  \ModelNode{FlowEvent}{744.00}{291}{334.00}{85}{30}{Remaining advance\\communicated}
+  \ReaderRowTitle{352}{Path I}{Next: J}
+  \ModelNode{FlowEvent}{22}{424}{334.00}{85}{30}{No advance receipt\\confirmed}
+  \FlowArrow{358.00}{381.00}{424}
+  \ModelNode{FlowFunction}{383.00}{424}{334.00}{85}{30}{Notify owner of\\unconfirmed payment}
+  \FlowArrow{719.00}{742.00}{424}
+  \ModelNode{FlowEvent}{744.00}{424}{334.00}{85}{30}{Payment follow-up\\communicated}
+}
+\ReaderPart{EpcOne}{5}{%
+  \ReaderHeading{Path J}
+  \ReaderRowTitle{86}{Path J}{End of path}
+  \ModelNode{FlowGate}{22}{158}{62}{62}{23}{XOR}
+  \FlowArrow{86}{109}{158}
+  \ModelNode{FlowFunction}{111}{158}{395}{85}{30}{Record unresolved advance\\follow-up}
+  \FlowArrow{508}{531}{158}
+  \ModelNode{FlowEvent}{533}{158}{395}{85}{30}{Advance follow-up open}
+}
+\newcommand{\ChainTwo}{%
+  \ModelNode{ChainStage}{16}{97}{249}{63}{22}{1 Establish the\\mileage boundaries}
+  \ModelNode{ChainStage}{266}{97}{249}{63}{22}{2 Validate the\\evidence}
+  \ModelNode{ChainStage}{516}{97}{249}{63}{22}{3 Assess the final\\tax}
+  \ModelNode{ChainStage}{766}{97}{249}{63}{22}{4 Collect, confirm or\\refund}
+  \ModelNode{ChainStage}{1016}{97}{249}{63}{22}{5 Reconcile and\\close the case}
+  \ChainGroup{1}{144}{128.77}
+  \ChainCondition{165.46}{18.50}{Annual boundary}
+  \ModelNode{ChainTask}{221.00}{165.46}{520.50}{37.92}{18.50}{Identify the vehicle and billing period}
+  \ModelNode{ChainTask}{743.50}{165.46}{520.50}{37.92}{18.50}{Record closing MOT reading or missing evidence}
+  \ChainCondition{208.38}{17.50}{Ownership\\transfer}
+  \ModelNode{ChainTask}{221.00}{208.38}{346.33}{37.92}{16.50}{Verify seller, buyer, registration, date and\\reading}
+  \ModelNode{ChainTask}{569.33}{208.38}{346.33}{37.92}{16.50}{Close seller period and open buyer period\\at one reading}
+  \ModelNode{ChainTask}{917.67}{208.38}{346.33}{37.92}{16.50}{Start seller settlement and buyer\\declaration independently}
+  \ChainCondition{251.31}{17.50}{Transfer evidence\\conflicts}
+  \ModelNode{ChainTask}{221.00}{251.31}{520.50}{37.92}{18.50}{Request correction or manual review}
+  \ModelNode{ChainTask}{743.50}{251.31}{520.50}{37.92}{18.50}{Hold the transfer pending acceptable evidence}
+  \ChainGroup{2}{272.77}{128.77}
+  \ChainCondition{294.23}{20}{Reading checks}
+  \ModelNode{ChainTask}{221.00}{294.23}{346.33}{37.92}{17.50}{Match vehicle and exact boundary dates}
+  \ModelNode{ChainTask}{569.33}{294.23}{346.33}{37.92}{18.00}{Check both readings and mileage order}
+  \ModelNode{ChainTask}{917.67}{294.23}{346.33}{37.92}{18.50}{Accept a valid pair}
+  \ChainCondition{337.15}{17.50}{Evidence disputed}
+  \ModelNode{ChainTask}{221.00}{337.15}{346.33}{37.92}{18.50}{Request clarification from the centre}
+  \ModelNode{ChainTask}{569.33}{337.15}{346.33}{37.92}{17.50}{Review and correct the source evidence}
+  \ModelNode{ChainTask}{917.67}{337.15}{346.33}{37.92}{18.50}{Revalidate the reading pair}
+  \ChainCondition{380.08}{17.50}{Evidence\\unavailable}
+  \ModelNode{ChainTask}{221.00}{380.08}{520.50}{37.92}{18.50}{Document the assessment hold}
+  \ModelNode{ChainTask}{743.50}{380.08}{520.50}{37.92}{18.50}{Keep the case open pending evidence}
+  \ChainGroup{3}{401.54}{42.92}
+  \ChainCondition{423.00}{17.50}{Accepted\\readings}
+  \ModelNode{ChainTask}{221.00}{423.00}{259.25}{37.92}{16.50}{Subtract opening from closing\\mileage}
+  \ModelNode{ChainTask}{482.25}{423.00}{259.25}{37.92}{17.00}{Apply the rate and round once}
+  \ModelNode{ChainTask}{743.50}{423.00}{259.25}{37.92}{18.50}{Issue the assessment}
+  \ModelNode{ChainTask}{1004.75}{423.00}{259.25}{37.92}{16.50}{Compare with advance\\received}
+  \ChainGroup{4}{444.46}{128.77}
+  \ChainCondition{465.92}{17.50}{Additional tax due}
+  \ModelNode{ChainTask}{221.00}{465.92}{346.33}{37.92}{18.50}{Issue additional invoice}
+  \ModelNode{ChainTask}{569.33}{465.92}{346.33}{37.92}{18.50}{Check payment confirmation}
+  \ModelNode{ChainTask}{917.67}{465.92}{346.33}{37.92}{16.50}{Post actual receipt or record amount\\outstanding}
+  \ChainCondition{508.85}{18.50}{Already balanced}
+  \ModelNode{ChainTask}{221.00}{508.85}{520.50}{37.92}{18.50}{Send zero-balance confirmation}
+  \ModelNode{ChainTask}{743.50}{508.85}{520.50}{37.92}{18.50}{Continue to final reconciliation}
+  \ChainCondition{551.77}{20}{Refund due}
+  \ModelNode{ChainTask}{221.00}{551.77}{346.33}{37.92}{18.50}{Authorise the refund}
+  \ModelNode{ChainTask}{569.33}{551.77}{346.33}{37.92}{16.50}{Execute the transfer and check\\confirmation}
+  \ModelNode{ChainTask}{917.67}{551.77}{346.33}{37.92}{16.50}{Post confirmed refund or record pending\\transfer}
+  \ChainGroup{5}{573.23}{128.77}
+  \ChainCondition{594.69}{20}{After posting}
+  \ModelNode{ChainTask}{221.00}{594.69}{520.50}{37.92}{18.50}{Total advance and additional receipts less refunds}
+  \ModelNode{ChainTask}{743.50}{594.69}{520.50}{37.92}{18.50}{Compare net cash with assessed tax}
+  \ChainCondition{637.62}{17.50}{Remaining\\balance zero}
+  \ModelNode{ChainTask}{221.00}{637.62}{520.50}{37.92}{18.50}{Close the settlement}
+  \ModelNode{ChainTask}{743.50}{637.62}{520.50}{37.92}{18.50}{Send the final statement to the liable owner}
+  \ChainCondition{680.54}{18.50}{Residual balance}
+  \ModelNode{ChainTask}{221.00}{680.54}{520.50}{37.92}{18.50}{Identify the unpaid or overpaid amount}
+  \ModelNode{ChainTask}{743.50}{680.54}{520.50}{37.92}{18.50}{Record follow-up and keep the case open}
+}
+\ReaderCount{EpcTwo}{7}
+\ReaderText{EpcTwo}{%
+  \ReadLine{Path A}
+  \ReadLine{Event: Billing period ended}
+  \ReadLine{Function: Record closing inspection result}
+  \ReadLine{Event: Closing inspection result recorded}
+  \ReadLine{Next: B}
+  \ReadLine{}
+  \ReadLine{Path B}
+  \ReadLine{XOR}
+  \ReadLine{Function: Validate both boundary readings}
+  \ReadLine{XOR}
+  \ReadLine{Next: C / F}
+  \ReadLine{}
+  \ReadLine{Path C}
+  \ReadLine{Event: Reading clarification required}
+  \ReadLine{Function: Request reading clarification}
+  \ReadLine{Event: Reading clarification requested}
+  \ReadLine{Function: Review and correct inspection evidence}
+  \ReadLine{XOR}
+  \ReadLine{Next: D / E}
+  \ReadLine{}
+  \ReadLine{Path D}
+  \ReadLine{Event: Clarified reading evidence supplied}
+  \ReadLine{Next: B}
+  \ReadLine{}
+  \ReadLine{Path E}
+  \ReadLine{Event: Required reading evidence unavailable}
+  \ReadLine{Function: Document assessment hold}
+  \ReadLine{Event: Assessment withheld; case open}
+  \ReadLine{End of path}
+  \ReadLine{}
+  \ReadLine{Path F}
+  \ReadLine{Event: Reading pair accepted}
+  \ReadLine{Function: Calculate miles and record final liability}
+  \ReadLine{Event: Final liability recorded}
+  \ReadLine{Function: Compare final tax with advance received}
+  \ReadLine{XOR}
+  \ReadLine{Next: G / J / K}
+  \ReadLine{}
+  \ReadLine{Path G}
+  \ReadLine{Event: Additional amount due}
+  \ReadLine{Function: Issue additional invoice}
+  \ReadLine{Event: Additional invoice issued}
+  \ReadLine{Function: Check additional payment confirmation}
+  \ReadLine{XOR}
+  \ReadLine{Next: H / I}
+  \ReadLine{}
+  \ReadLine{Path H}
+  \ReadLine{Event: Additional receipt confirmed}
+  \ReadLine{Function: Record confirmed additional payment}
+  \ReadLine{Event: Additional payment recorded}
+  \ReadLine{Next: N}
+  \ReadLine{}
+  \ReadLine{Path I}
+  \ReadLine{Event: Additional receipt not confirmed}
+  \ReadLine{Function: Document payment outstanding}
+  \ReadLine{Event: Payment outstanding; case open}
+  \ReadLine{End of path}
+  \ReadLine{}
+  \ReadLine{Path J}
+  \ReadLine{Event: No adjustment required}
+  \ReadLine{Function: Issue zero-balance confirmation}
+  \ReadLine{Event: Account balanced}
+  \ReadLine{Next: N}
+  \ReadLine{}
+  \ReadLine{Path K}
+  \ReadLine{Event: Overpayment established}
+  \ReadLine{Function: Approve refund}
+  \ReadLine{Event: Refund authorised}
+  \ReadLine{Function: Execute refund transfer}
+  \ReadLine{XOR}
+  \ReadLine{Next: L / M}
+  \ReadLine{}
+  \ReadLine{Path L}
+  \ReadLine{Event: Refund transfer confirmed}
+  \ReadLine{Function: Record confirmed refund}
+  \ReadLine{Event: Refund recorded}
+  \ReadLine{Next: N}
+  \ReadLine{}
+  \ReadLine{Path M}
+  \ReadLine{Event: Refund transfer unconfirmed}
+  \ReadLine{Function: Document refund pending}
+  \ReadLine{Event: Refund pending; case open}
+  \ReadLine{End of path}
+  \ReadLine{}
+  \ReadLine{Path N}
+  \ReadLine{XOR}
+  \ReadLine{Function: Reconcile remaining settlement balance}
+  \ReadLine{XOR}
+  \ReadLine{Next: O / P}
+  \ReadLine{}
+  \ReadLine{Path O}
+  \ReadLine{Event: Settlement balance cleared}
+  \ReadLine{Function: Close settlement and notify owner}
+  \ReadLine{Event: Settlement closed; owner notified}
+  \ReadLine{End of path}
+  \ReadLine{}
+  \ReadLine{Path P}
+  \ReadLine{Event: Non-zero settlement balance remains}
+  \ReadLine{Function: Document unresolved settlement balance}
+  \ReadLine{Event: Settlement balance unresolved; case open}
+  \ReadLine{End of path}
+}
+\ReaderPart{EpcTwo}{1}{%
+  \ReaderHeading{Paths A–C}
+  \ReaderRowTitle{86}{Path A}{Next: B}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{Billing period ended}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Record closing\\inspection result}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{Closing inspection\\result recorded}
+  \ReaderRowTitle{219}{Path B}{Next: C / F}
+  \ModelNode{FlowGate}{22}{291}{62}{62}{23}{XOR}
+  \FlowArrow{86}{109}{291}
+  \ModelNode{FlowFunction}{111}{291}{395}{85}{30}{Validate both boundary\\readings}
+  \FlowArrow{508}{531}{291}
+  \ModelNode{FlowGate}{533}{291}{62}{62}{23}{XOR}
+  \ReaderRowTitle{352}{Path C}{Continue on C}
+  \ModelNode{FlowEvent}{22}{424}{334.00}{85}{30}{Reading clarification\\required}
+  \FlowArrow{358.00}{381.00}{424}
+  \ModelNode{FlowFunction}{383.00}{424}{334.00}{85}{30}{Request reading\\clarification}
+  \FlowArrow{719.00}{742.00}{424}
+  \ModelNode{FlowEvent}{744.00}{424}{334.00}{85}{30}{Reading clarification\\requested}
+}
+\ReaderPart{EpcTwo}{2}{%
+  \ReaderHeading{Paths C–E}
+  \ReaderRowTitle{86}{Path C · continued}{Next: D / E}
+  \ModelNode{FlowFunction}{22}{158}{395}{85}{30}{Review and correct\\inspection evidence}
+  \FlowArrow{419}{442}{158}
+  \ModelNode{FlowGate}{444}{158}{62}{62}{23}{XOR}
+  \ReaderRowTitle{219}{Path D}{Next: B}
+  \ModelNode{FlowEvent}{22}{291}{395}{85}{30}{Clarified reading evidence\\supplied}
+  \ReaderRowTitle{352}{Path E}{End of path}
+  \ModelNode{FlowEvent}{22}{424}{334.00}{85}{30}{Required reading\\evidence unavailable}
+  \FlowArrow{358.00}{381.00}{424}
+  \ModelNode{FlowFunction}{383.00}{424}{334.00}{85}{30}{Document assessment\\hold}
+  \FlowArrow{719.00}{742.00}{424}
+  \ModelNode{FlowEvent}{744.00}{424}{334.00}{85}{30}{Assessment withheld;\\case open}
+}
+\ReaderPart{EpcTwo}{3}{%
+  \ReaderHeading{Paths F–G}
+  \ReaderRowTitle{86}{Path F}{Continue on F}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{Reading pair accepted}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Calculate miles and\\record final liability}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{Final liability recorded}
+  \ReaderRowTitle{219}{Path F · continued}{Next: G / J / K}
+  \ModelNode{FlowFunction}{22}{291}{395}{85}{30}{Compare final tax with\\advance received}
+  \FlowArrow{419}{442}{291}
+  \ModelNode{FlowGate}{444}{291}{62}{62}{23}{XOR}
+  \ReaderRowTitle{352}{Path G}{Continue on G}
+  \ModelNode{FlowEvent}{22}{424}{334.00}{85}{30}{Additional amount due}
+  \FlowArrow{358.00}{381.00}{424}
+  \ModelNode{FlowFunction}{383.00}{424}{334.00}{85}{30}{Issue additional invoice}
+  \FlowArrow{719.00}{742.00}{424}
+  \ModelNode{FlowEvent}{744.00}{424}{334.00}{85}{30}{Additional invoice\\issued}
+}
+\ReaderPart{EpcTwo}{4}{%
+  \ReaderHeading{Paths G–I}
+  \ReaderRowTitle{86}{Path G · continued}{Next: H / I}
+  \ModelNode{FlowFunction}{22}{158}{395}{85}{30}{Check additional payment\\confirmation}
+  \FlowArrow{419}{442}{158}
+  \ModelNode{FlowGate}{444}{158}{62}{62}{23}{XOR}
+  \ReaderRowTitle{219}{Path H}{Next: N}
+  \ModelNode{FlowEvent}{22}{291}{334.00}{85}{30}{Additional receipt\\confirmed}
+  \FlowArrow{358.00}{381.00}{291}
+  \ModelNode{FlowFunction}{383.00}{291}{334.00}{85}{30}{Record confirmed\\additional payment}
+  \FlowArrow{719.00}{742.00}{291}
+  \ModelNode{FlowEvent}{744.00}{291}{334.00}{85}{30}{Additional payment\\recorded}
+  \ReaderRowTitle{352}{Path I}{End of path}
+  \ModelNode{FlowEvent}{22}{424}{334.00}{85}{30}{Additional receipt not\\confirmed}
+  \FlowArrow{358.00}{381.00}{424}
+  \ModelNode{FlowFunction}{383.00}{424}{334.00}{85}{30}{Document payment\\outstanding}
+  \FlowArrow{719.00}{742.00}{424}
+  \ModelNode{FlowEvent}{744.00}{424}{334.00}{85}{30}{Payment outstanding;\\case open}
+}
+\ReaderPart{EpcTwo}{5}{%
+  \ReaderHeading{Paths J–K}
+  \ReaderRowTitle{86}{Path J}{Next: N}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{No adjustment required}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Issue zero-balance\\confirmation}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{Account balanced}
+  \ReaderRowTitle{219}{Path K}{Continue on K}
+  \ModelNode{FlowEvent}{22}{291}{334.00}{85}{30}{Overpayment\\established}
+  \FlowArrow{358.00}{381.00}{291}
+  \ModelNode{FlowFunction}{383.00}{291}{334.00}{85}{30}{Approve refund}
+  \FlowArrow{719.00}{742.00}{291}
+  \ModelNode{FlowEvent}{744.00}{291}{334.00}{85}{30}{Refund authorised}
+  \ReaderRowTitle{352}{Path K · continued}{Next: L / M}
+  \ModelNode{FlowFunction}{22}{424}{395}{85}{30}{Execute refund transfer}
+  \FlowArrow{419}{442}{424}
+  \ModelNode{FlowGate}{444}{424}{62}{62}{23}{XOR}
+}
+\ReaderPart{EpcTwo}{6}{%
+  \ReaderHeading{Paths L–N}
+  \ReaderRowTitle{86}{Path L}{Next: N}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{Refund transfer\\confirmed}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Record confirmed\\refund}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{Refund recorded}
+  \ReaderRowTitle{219}{Path M}{End of path}
+  \ModelNode{FlowEvent}{22}{291}{334.00}{85}{30}{Refund transfer\\unconfirmed}
+  \FlowArrow{358.00}{381.00}{291}
+  \ModelNode{FlowFunction}{383.00}{291}{334.00}{85}{30}{Document refund\\pending}
+  \FlowArrow{719.00}{742.00}{291}
+  \ModelNode{FlowEvent}{744.00}{291}{334.00}{85}{30}{Refund pending; case\\open}
+  \ReaderRowTitle{352}{Path N}{Next: O / P}
+  \ModelNode{FlowGate}{22}{424}{62}{62}{23}{XOR}
+  \FlowArrow{86}{109}{424}
+  \ModelNode{FlowFunction}{111}{424}{395}{85}{30}{Reconcile remaining\\settlement balance}
+  \FlowArrow{508}{531}{424}
+  \ModelNode{FlowGate}{533}{424}{62}{62}{23}{XOR}
+}
+\ReaderPart{EpcTwo}{7}{%
+  \ReaderHeading{Paths O–P}
+  \ReaderRowTitle{86}{Path O}{End of path}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{Settlement balance\\cleared}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Close settlement and\\notify owner}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{Settlement closed;\\owner notified}
+  \ReaderRowTitle{219}{Path P}{End of path}
+  \ModelNode{FlowEvent}{22}{291}{334.00}{85}{30}{Non-zero settlement\\balance remains}
+  \FlowArrow{358.00}{381.00}{291}
+  \ModelNode{FlowFunction}{383.00}{291}{334.00}{85}{30}{Document unresolved\\settlement balance}
+  \FlowArrow{719.00}{742.00}{291}
+  \ModelNode{FlowEvent}{744.00}{291}{334.00}{85}{30}{Settlement balance\\unresolved; case open}
+}
+\newcommand{\ChainThree}{%
+  \ModelNode{ChainStage}{16}{97}{249}{63}{22}{1 Define the\\reporting population}
+  \ModelNode{ChainStage}{266}{97}{249}{63}{22}{2 Validate coverage\\and repair gaps}
+  \ModelNode{ChainStage}{516}{97}{249}{63}{22}{3 Run both planning\\analyses}
+  \ModelNode{ChainStage}{766}{97}{249}{63}{22}{4 Compile and\\approve the report}
+  \ModelNode{ChainStage}{1016}{97}{249}{63}{22}{5 Release the report\\and plan}
+  \ChainGroup{1}{144}{62.00}
+  \ChainCondition{175.00}{20}{Every report}
+  \ModelNode{ChainTask}{221.00}{175.00}{346.33}{57.00}{21}{Select the April–March billing\\year and cutoff}
+  \ModelNode{ChainTask}{569.33}{175.00}{346.33}{57.00}{21}{Intersect ownership periods with\\the tax year}
+  \ModelNode{ChainTask}{917.67}{175.00}{346.33}{57.00}{21}{Extract each period with its\\vehicle and case evidence}
+  \ChainGroup{2}{206.00}{124.00}
+  \ChainCondition{237.00}{20}{Coverage check}
+  \ModelNode{ChainTask}{221.00}{237.00}{346.33}{57.00}{21}{Test each period for usable\\evidence}
+  \ModelNode{ChainTask}{569.33}{237.00}{346.33}{57.00}{21}{Count incomplete periods by\\vehicle type}
+  \ModelNode{ChainTask}{917.67}{237.00}{346.33}{57.00}{21}{Accept complete reporting data}
+  \ChainCondition{299.00}{20}{Missing or\\unusable data}
+  \ModelNode{ChainTask}{221.00}{299.00}{346.33}{57.00}{21}{Withhold affected miles, tax and\\grand total}
+  \ModelNode{ChainTask}{569.33}{299.00}{346.33}{57.00}{21}{Log the defect and correct the\\source}
+  \ModelNode{ChainTask}{917.67}{299.00}{346.33}{57.00}{21}{Extract a fresh snapshot and\\revalidate}
+  \ChainGroup{3}{330.00}{124.00}
+  \ChainCondition{361.00}{20}{Parallel A ·\\Revenue}
+  \ModelNode{ChainTask}{221.00}{361.00}{346.33}{57.00}{21}{Select assessment or eligible\\estimate per period}
+  \ModelNode{ChainTask}{569.33}{361.00}{346.33}{57.00}{21}{Group miles and expected tax by\\year and vehicle type}
+  \ModelNode{ChainTask}{917.67}{361.00}{346.33}{57.00}{21}{Report distinct vehicles and\\incomplete periods}
+  \ChainCondition{423.00}{20}{Parallel B ·\\Workload}
+  \ModelNode{ChainTask}{221.00}{423.00}{346.33}{57.00}{21}{Compare issued tax with the first\\accepted advance due}
+  \ModelNode{ChainTask}{569.33}{423.00}{346.33}{57.00}{21}{Separate additional-tax cases\\from refund cases}
+  \ModelNode{ChainTask}{917.67}{423.00}{346.33}{57.00}{21}{Count cases and sum each gross\\amount}
+  \ChainGroup{4}{454.00}{186.00}
+  \ChainCondition{485.00}{20}{Standard review}
+  \ModelNode{ChainTask}{221.00}{485.00}{346.33}{57.00}{21}{Combine both results with\\coverage and cutoff}
+  \ModelNode{ChainTask}{569.33}{485.00}{346.33}{57.00}{21}{Submit the draft to management}
+  \ModelNode{ChainTask}{917.67}{485.00}{346.33}{57.00}{21}{Approve complete, consistent\\figures}
+  \ChainCondition{547.00}{20}{Wording\\revision}
+  \ModelNode{ChainTask}{221.00}{547.00}{520.50}{57.00}{21}{Revise the explanation or presentation}
+  \ModelNode{ChainTask}{743.50}{547.00}{520.50}{57.00}{21}{Return the draft to management review}
+  \ChainCondition{609.00}{20}{Source defect}
+  \ModelNode{ChainTask}{221.00}{609.00}{346.33}{57.00}{21}{Withhold release and correct\\source records}
+  \ModelNode{ChainTask}{569.33}{609.00}{346.33}{57.00}{21}{Repeat extraction, validation and\\both analyses}
+  \ModelNode{ChainTask}{917.67}{609.00}{346.33}{57.00}{21}{Resubmit the corrected report}
+  \ChainGroup{5}{640.00}{62.00}
+  \ChainCondition{671.00}{20}{After approval}
+  \ModelNode{ChainTask}{221.00}{671.00}{346.33}{57.00}{21}{Publish the dated, approved\\report}
+  \ModelNode{ChainTask}{569.33}{671.00}{346.33}{57.00}{21}{Set revenue expectations by\\vehicle type}
+  \ModelNode{ChainTask}{917.67}{671.00}{346.33}{57.00}{21}{Plan settlement staffing and\\record decisions}
+}
+\ReaderCount{EpcThree}{5}
+\ReaderText{EpcThree}{%
+  \ReadLine{Path A}
+  \ReadLine{Event: Reporting date reached}
+  \ReadLine{Next: B}
+  \ReadLine{}
+  \ReadLine{Path B}
+  \ReadLine{XOR}
+  \ReadLine{Function: Extract billing-period records}
+  \ReadLine{Event: Reporting dataset available}
+  \ReadLine{Function: Check forecast coverage and data quality}
+  \ReadLine{XOR}
+  \ReadLine{Next: C / E}
+  \ReadLine{}
+  \ReadLine{Path C}
+  \ReadLine{Event: Coverage or data issue detected}
+  \ReadLine{Next: D}
+  \ReadLine{}
+  \ReadLine{Path D}
+  \ReadLine{XOR}
+  \ReadLine{Function: Log issues and request correction}
+  \ReadLine{Event: Report withheld; correction requested}
+  \ReadLine{Function: Correct source records}
+  \ReadLine{Event: Source records corrected}
+  \ReadLine{Next: B}
+  \ReadLine{}
+  \ReadLine{Path E}
+  \ReadLine{Event: Reporting data accepted}
+  \ReadLine{AND}
+  \ReadLine{Next: F + G}
+  \ReadLine{}
+  \ReadLine{Path F}
+  \ReadLine{Function: Forecast final tax by vehicle type}
+  \ReadLine{Event: Forecast and coverage results available}
+  \ReadLine{Next: H}
+  \ReadLine{}
+  \ReadLine{Path G}
+  \ReadLine{Function: Aggregate gross assessed adjustments}
+  \ReadLine{Event: Assessed-adjustment indicators ready}
+  \ReadLine{Next: H}
+  \ReadLine{}
+  \ReadLine{Path H}
+  \ReadLine{AND}
+  \ReadLine{Function: Compile management report}
+  \ReadLine{Event: Management report compiled}
+  \ReadLine{Next: I}
+  \ReadLine{}
+  \ReadLine{Path I}
+  \ReadLine{XOR}
+  \ReadLine{Function: Review management report}
+  \ReadLine{XOR}
+  \ReadLine{Next: J / K / L}
+  \ReadLine{}
+  \ReadLine{Path J}
+  \ReadLine{Event: Source-data defect identified}
+  \ReadLine{Next: D}
+  \ReadLine{}
+  \ReadLine{Path K}
+  \ReadLine{Event: Report revision required}
+  \ReadLine{Function: Revise report and interpretation}
+  \ReadLine{Event: Management report revised}
+  \ReadLine{Next: I}
+  \ReadLine{}
+  \ReadLine{Path L}
+  \ReadLine{Event: Management report approved}
+  \ReadLine{Function: Release approved management report}
+  \ReadLine{Event: Management report released}
+  \ReadLine{Function: Plan revenue and settlement capacity}
+  \ReadLine{Event: Planning decision documented}
+  \ReadLine{End of path}
+}
+\ReaderPart{EpcThree}{1}{%
+  \ReaderHeading{Paths A–B}
+  \ReaderRowTitle{86}{Path A}{Next: B}
+  \ModelNode{FlowEvent}{22}{158}{395}{85}{30}{Reporting date reached}
+  \ReaderRowTitle{219}{Path B}{Continue on B}
+  \ModelNode{FlowGate}{22}{291}{62}{62}{23}{XOR}
+  \FlowArrow{86}{109}{291}
+  \ModelNode{FlowFunction}{111}{291}{395}{85}{30}{Extract billing-period\\records}
+  \FlowArrow{508}{531}{291}
+  \ModelNode{FlowEvent}{533}{291}{395}{85}{30}{Reporting dataset available}
+  \ReaderRowTitle{352}{Path B · continued}{Next: C / E}
+  \ModelNode{FlowFunction}{22}{424}{395}{85}{30}{Check forecast coverage\\and data quality}
+  \FlowArrow{419}{442}{424}
+  \ModelNode{FlowGate}{444}{424}{62}{62}{23}{XOR}
+}
+\ReaderPart{EpcThree}{2}{%
+  \ReaderHeading{Paths C–D}
+  \ReaderRowTitle{86}{Path C}{Next: D}
+  \ModelNode{FlowEvent}{22}{158}{395}{85}{30}{Coverage or data issue\\detected}
+  \ReaderRowTitle{219}{Path D}{Continue on D}
+  \ModelNode{FlowGate}{22}{291}{62}{62}{23}{XOR}
+  \FlowArrow{86}{109}{291}
+  \ModelNode{FlowFunction}{111}{291}{395}{85}{30}{Log issues and request\\correction}
+  \FlowArrow{508}{531}{291}
+  \ModelNode{FlowEvent}{533}{291}{395}{85}{30}{Report withheld; correction\\requested}
+  \ReaderRowTitle{352}{Path D · continued}{Next: B}
+  \ModelNode{FlowFunction}{22}{424}{395}{85}{30}{Correct source records}
+  \FlowArrow{419}{442}{424}
+  \ModelNode{FlowEvent}{444}{424}{395}{85}{30}{Source records corrected}
+}
+\ReaderPart{EpcThree}{3}{%
+  \ReaderHeading{Paths E–G}
+  \ReaderRowTitle{86}{Path E}{Next: F + G}
+  \ModelNode{FlowEvent}{22}{158}{395}{85}{30}{Reporting data accepted}
+  \FlowArrow{419}{442}{158}
+  \ModelNode{FlowGate}{444}{158}{62}{62}{23}{AND}
+  \ReaderRowTitle{219}{Path F}{Next: H}
+  \ModelNode{FlowFunction}{22}{291}{395}{85}{30}{Forecast final tax by vehicle\\type}
+  \FlowArrow{419}{442}{291}
+  \ModelNode{FlowEvent}{444}{291}{395}{85}{30}{Forecast and coverage\\results available}
+  \ReaderRowTitle{352}{Path G}{Next: H}
+  \ModelNode{FlowFunction}{22}{424}{395}{85}{30}{Aggregate gross assessed\\adjustments}
+  \FlowArrow{419}{442}{424}
+  \ModelNode{FlowEvent}{444}{424}{395}{85}{30}{Assessed-adjustment\\indicators ready}
+}
+\ReaderPart{EpcThree}{4}{%
+  \ReaderHeading{Paths H–J}
+  \ReaderRowTitle{86}{Path H}{Next: I}
+  \ModelNode{FlowGate}{22}{158}{62}{62}{23}{AND}
+  \FlowArrow{86}{109}{158}
+  \ModelNode{FlowFunction}{111}{158}{395}{85}{30}{Compile management\\report}
+  \FlowArrow{508}{531}{158}
+  \ModelNode{FlowEvent}{533}{158}{395}{85}{30}{Management report\\compiled}
+  \ReaderRowTitle{219}{Path I}{Next: J / K / L}
+  \ModelNode{FlowGate}{22}{291}{62}{62}{23}{XOR}
+  \FlowArrow{86}{109}{291}
+  \ModelNode{FlowFunction}{111}{291}{395}{85}{30}{Review management report}
+  \FlowArrow{508}{531}{291}
+  \ModelNode{FlowGate}{533}{291}{62}{62}{23}{XOR}
+  \ReaderRowTitle{352}{Path J}{Next: D}
+  \ModelNode{FlowEvent}{22}{424}{395}{85}{30}{Source-data defect\\identified}
+}
+\ReaderPart{EpcThree}{5}{%
+  \ReaderHeading{Paths K–L}
+  \ReaderRowTitle{86}{Path K}{Next: I}
+  \ModelNode{FlowEvent}{22}{158}{334.00}{85}{30}{Report revision\\required}
+  \FlowArrow{358.00}{381.00}{158}
+  \ModelNode{FlowFunction}{383.00}{158}{334.00}{85}{30}{Revise report and\\interpretation}
+  \FlowArrow{719.00}{742.00}{158}
+  \ModelNode{FlowEvent}{744.00}{158}{334.00}{85}{30}{Management report\\revised}
+  \ReaderRowTitle{219}{Path L}{Continue on L}
+  \ModelNode{FlowEvent}{22}{291}{334.00}{85}{30}{Management report\\approved}
+  \FlowArrow{358.00}{381.00}{291}
+  \ModelNode{FlowFunction}{383.00}{291}{334.00}{85}{30}{Release approved\\management report}
+  \FlowArrow{719.00}{742.00}{291}
+  \ModelNode{FlowEvent}{744.00}{291}{334.00}{85}{30}{Management report\\released}
+  \ReaderRowTitle{352}{Path L · continued}{End of path}
+  \ModelNode{FlowFunction}{22}{424}{395}{85}{30}{Plan revenue and\\settlement capacity}
+  \FlowArrow{419}{442}{424}
+  \ModelNode{FlowEvent}{444}{424}{395}{85}{30}{Planning decision\\documented}
+}
+\newcommand{\ProjectedER}{%
+  \EntityLink{EROwnership}{(242,455.25) -- (269,455.25) -- (269,313.25) -- (242,313.25)}
+  \EntityLink{EROwnership}{(242,109.25) -- (284,109.25) -- (284,146.25) -- (307,146.25)}
+  \EntityLink{EROwnership}{(242,276.25) -- (277,276.25) -- (277,127.75) -- (307,127.75)}
+  \EntityLink{ERTax}{(242,455.25) -- (262,455.25) -- (262,357) -- (581,357) -- (581,292.75) -- (649,292.75)}
+  \EntityLink{ERTax}{(649,109.25) -- (609,109.25) -- (609,311.25) -- (649,311.25)}
+  \EntityLink{EREvidence}{(242,276.25) -- (248,276.25) -- (248,211) -- (940,211) -- (940,244.75) -- (973,244.75)}
+  \EntityLink{EREvidence}{(1228,109.25) -- (1266,109.25) -- (1266,263.25) -- (1228,263.25)}
+  \EntityLink{ERTax}{(545,109.25) -- (555,109.25) -- (555,292.75) -- (545,292.75)}
+  \EntityLink{ERTax}{(649,109.25) -- (568,109.25) -- (568,311.25) -- (545,311.25)}
+  \EntityLink{ERTax}{(545,274.25) -- (626,274.25) -- (626,468.75) -- (649,468.75)}
+  \EntityLink{ERTax}{(898,274.25) -- (910,274.25) -- (910,561.25) -- (898,561.25)}
+  \EntityLink{ERTax}{(545,274.25) -- (595,274.25) -- (595,675) -- (956,675) -- (956,490.75) -- (973,490.75)}
+  \EntityLink{ERTax}{(898,274.25) -- (924,274.25) -- (924,564.75) -- (973,564.75)}
+  \EntityLink{ERTax}{(1228,226.25) -- (1240,226.25) -- (1240,527.75) -- (1228,527.75)}
+  \EntityLink{ERTax}{(1228,226.25) -- (1253,226.25) -- (1253,546.25) -- (1228,546.25)}
+  \EntityLink{ERCash}{(242,109.25) -- (255,109.25) -- (255,435.75) -- (307,435.75)}
+  \EntityLink{ERCash}{(307,417.25) -- (292,417.25) -- (292,624.75) -- (307,624.75)}
+  \EntityLink{ERCash}{(307,274.25) -- (299,274.25) -- (299,643.25) -- (307,643.25)}
+  \EntityHead{18}{72}{224}{EROwnership}{vehicle\_owners}
+  \EntityField{18}{100.00}{224}{white}{PK}{16.50}{owner\_id}
+  \EntityViewField{18}{118.50}{224}{Stripe}{}{16.50}{full\_name}{16.50}{O}
+  \EntityViewField{18}{137.00}{224}{white}{}{16.50}{postal\_address}{16.50}{O}
+  \EntityBorder{18}{72}{224}{83.50}
+  \EntityHead{18}{239}{224}{EROwnership}{vehicles}
+  \EntityField{18}{267.00}{224}{white}{PK}{16.50}{vehicle\_id}
+  \EntityViewField{18}{285.50}{224}{Stripe}{UQ}{16.50}{registration\_number}{15.63}{O M}
+  \EntityField{18}{304.00}{224}{white}{FK}{16.50}{vehicle\_type\_id}
+  \EntityBorder{18}{239}{224}{83.50}
+  \EntityHead{18}{418}{224}{EROwnership}{vehicle\_types}
+  \EntityField{18}{446.00}{224}{white}{PK}{16.50}{vehicle\_type\_id}
+  \EntityViewField{18}{464.50}{224}{Stripe}{UQ}{16.50}{code}{16.50}{O}
+  \EntityField{18}{483.00}{224}{white}{}{16.50}{description}
+  \EntityBorder{18}{418}{224}{83.50}
+  \EntityHead{307}{72}{238}{EROwnership}{ownership\_periods}
+  \EntityField{307}{100.00}{238}{white}{PK}{16.50}{ownership\_id}
+  \EntityField{307}{118.50}{238}{Stripe}{FK}{16.50}{vehicle\_id}
+  \EntityField{307}{137.00}{238}{white}{FK}{16.50}{owner\_id}
+  \EntityViewField{307}{155.50}{238}{Stripe}{}{16.50}{valid\_from\_at}{16.50}{O}
+  \EntityViewField{307}{174.00}{238}{white}{}{16.50}{valid\_to\_at ?}{16.50}{O}
+  \EntityBorder{307}{72}{238}{120.50}
+  \EntityHead{307}{237}{238}{ERTax}{tax\_cases}
+  \EntityField{307}{265.00}{238}{white}{PK}{16.50}{case\_id}
+  \EntityField{307}{283.50}{238}{Stripe}{FK}{16.50}{ownership\_id}
+  \EntityField{307}{302.00}{238}{white}{FK}{16.50}{tax\_year\_id}
+  \EntityField{307}{320.50}{238}{Stripe}{}{16.50}{created\_at}
+  \EntityBorder{307}{237}{238}{102.00}
+  \EntityHead{307}{380}{238}{ERCash}{payments}
+  \EntityField{307}{408.00}{238}{white}{PK}{16.50}{payment\_id}
+  \EntityField{307}{426.50}{238}{Stripe}{FK}{16.50}{owner\_id}
+  \EntityViewField{307}{445.00}{238}{white}{}{16.50}{direction}{16.50}{O}
+  \EntityViewField{307}{463.50}{238}{Stripe}{}{16.50}{amount\_pence}{16.50}{O}
+  \EntityViewField{307}{482.00}{238}{white}{}{16.50}{paid\_at}{16.50}{O}
+  \EntityField{307}{500.50}{238}{Stripe}{}{16.50}{source\_system}
+  \EntityField{307}{519.00}{238}{white}{}{16.50}{external\_reference}
+  \EntityBorder{307}{380}{238}{157.50}
+  \EntityHead{307}{569}{238}{ERCash}{payment\_allocations}
+  \EntityField{307}{597.00}{238}{white}{PK}{16.50}{allocation\_id}
+  \EntityField{307}{615.50}{238}{Stripe}{FK}{16.50}{payment\_id}
+  \EntityField{307}{634.00}{238}{white}{FK}{16.50}{case\_id}
+  \EntityField{307}{652.50}{238}{Stripe}{}{16.50}{allocated\_pence}
+  \EntityField{307}{671.00}{238}{white}{UQ}{16.50}{allocation\_reference}
+  \EntityBorder{307}{569}{238}{120.50}
+  \EntityHead{649}{72}{249}{ERTax}{tax\_years}
+  \EntityField{649}{100.00}{249}{white}{PK}{16.50}{tax\_year\_id}
+  \EntityViewField{649}{118.50}{249}{Stripe}{UQ}{16.50}{label}{16.50}{O}
+  \EntityField{649}{137.00}{249}{white}{}{16.50}{starts\_at}
+  \EntityField{649}{155.50}{249}{Stripe}{}{16.50}{ends\_at}
+  \EntityBorder{649}{72}{249}{102.00}
+  \EntityHead{649}{237}{249}{ERTax}{tax\_rates}
+  \EntityField{649}{265.00}{249}{white}{PK}{16.50}{tax\_rate\_id}
+  \EntityField{649}{283.50}{249}{Stripe}{FK}{16.50}{vehicle\_type\_id}
+  \EntityField{649}{302.00}{249}{white}{FK}{16.50}{tax\_year\_id}
+  \EntityViewField{649}{320.50}{249}{Stripe}{}{16.50}{half\_pence\_per\_mile}{16.50}{O}
+  \EntityBorder{649}{237}{249}{102.00}
+  \EntityHead{649}{413}{249}{ERTax}{declarations}
+  \EntityField{649}{441.00}{249}{white}{PK}{16.50}{declaration\_id}
+  \EntityField{649}{459.50}{249}{Stripe}{FK}{16.50}{case\_id}
+  \EntityField{649}{478.00}{249}{white}{}{16.50}{revision\_no}
+  \EntityViewField{649}{496.50}{249}{Stripe}{}{16.50}{coverage\_start\_at}{16.50}{O}
+  \EntityViewField{649}{515.00}{249}{white}{}{16.50}{coverage\_end\_at}{16.50}{O}
+  \EntityViewField{649}{533.50}{249}{Stripe}{}{16.50}{estimated\_miles}{16.50}{O}
+  \EntityField{649}{552.00}{249}{white}{FK}{16.50}{tax\_rate\_id}
+  \EntityViewField{649}{570.50}{249}{Stripe}{}{16.50}{advance\_due\_pence}{16.50}{O}
+  \EntityViewField{649}{589.00}{249}{white}{}{16.50}{submitted\_at}{16.50}{O}
+  \EntityViewField{649}{607.50}{249}{Stripe}{}{16.50}{status}{16.50}{O}
+  \EntityField{649}{626.00}{249}{white}{FK*}{15.96}{supersedes\_declaration\_id ?}
+  \EntityBorder{649}{413}{249}{231.50}
+  \EntityHead{973}{72}{255}{EREvidence}{mot\_centres}
+  \EntityField{973}{100.00}{255}{white}{PK}{16.50}{mot\_centre\_id}
+  \EntityViewField{973}{118.50}{255}{Stripe}{UQ}{16.50}{centre\_ref}{16.50}{M}
+  \EntityViewField{973}{137.00}{255}{white}{}{16.50}{name}{16.50}{M}
+  \EntityField{973}{155.50}{255}{Stripe}{}{16.50}{postal\_address}
+  \EntityBorder{973}{72}{255}{102.00}
+  \EntityHead{973}{189}{255}{EREvidence}{odometer\_readings}
+  \EntityField{973}{217.00}{255}{white}{PK}{16.50}{reading\_id}
+  \EntityField{973}{235.50}{255}{Stripe}{FK}{16.50}{vehicle\_id}
+  \EntityField{973}{254.00}{255}{white}{FK}{16.50}{mot\_centre\_id ?}
+  \EntityViewField{973}{272.50}{255}{Stripe}{}{16.50}{observed\_at}{16.50}{O M}
+  \EntityViewField{973}{291.00}{255}{white}{}{16.50}{odometer\_miles}{16.50}{O M}
+  \EntityViewField{973}{309.50}{255}{Stripe}{}{16.50}{reading\_kind}{16.50}{M}
+  \EntityViewField{973}{328.00}{255}{white}{}{16.50}{verification\_status}{16.50}{M}
+  \EntityViewField{973}{346.50}{255}{Stripe}{}{16.50}{evidence\_ref}{16.50}{M}
+  \EntityField{973}{365.00}{255}{white}{}{16.50}{recorded\_at}
+  \EntityField{973}{383.50}{255}{Stripe}{}{16.50}{verified\_at ?}
+  \EntityField{973}{402.00}{255}{white}{FK*}{16.50}{supersedes\_reading\_id ?}
+  \EntityBorder{973}{189}{255}{231.50}
+  \EntityHead{973}{435}{255}{ERTax}{tax\_assessments}
+  \EntityField{973}{463.00}{255}{white}{PK}{16.50}{assessment\_id}
+  \EntityField{973}{481.50}{255}{Stripe}{FK}{16.50}{case\_id}
+  \EntityField{973}{500.00}{255}{white}{}{16.50}{revision\_no}
+  \EntityField{973}{518.50}{255}{Stripe}{FK}{16.50}{opening\_reading\_id}
+  \EntityField{973}{537.00}{255}{white}{FK}{16.50}{closing\_reading\_id}
+  \EntityField{973}{555.50}{255}{Stripe}{FK}{16.50}{tax\_rate\_id}
+  \EntityViewField{973}{574.00}{255}{white}{}{16.50}{period\_start\_at}{16.50}{O}
+  \EntityViewField{973}{592.50}{255}{Stripe}{}{16.50}{period\_end\_at}{16.50}{O}
+  \EntityViewField{973}{611.00}{255}{white}{}{16.50}{final\_tax\_pence}{16.50}{O}
+  \EntityViewField{973}{629.50}{255}{Stripe}{}{16.50}{assessed\_at}{16.50}{O}
+  \EntityViewField{973}{648.00}{255}{white}{}{16.50}{status}{16.50}{O}
+  \EntityField{973}{666.50}{255}{Stripe}{FK*}{15.88}{supersedes\_assessment\_id ?}
+  \EntityBorder{973}{435}{255}{250.00}
+  \EntityPort{EROwnership}{242}{455.25}
+  \EntityPort{EROwnership}{242}{313.25}
+  \EntityPort{EROwnership}{242}{109.25}
+  \EntityPort{EROwnership}{307}{146.25}
+  \EntityPort{EROwnership}{242}{276.25}
+  \EntityPort{EROwnership}{307}{127.75}
+  \EntityPort{ERTax}{242}{455.25}
+  \EntityPort{ERTax}{649}{292.75}
+  \EntityPort{ERTax}{649}{109.25}
+  \EntityPort{ERTax}{649}{311.25}
+  \EntityPort{EREvidence}{242}{276.25}
+  \EntityPort{EREvidence}{973}{244.75}
+  \EntityPort{EREvidence}{1228}{109.25}
+  \EntityPort{EREvidence}{1228}{263.25}
+  \EntityPort{ERTax}{545}{109.25}
+  \EntityPort{ERTax}{545}{292.75}
+  \EntityPort{ERTax}{649}{109.25}
+  \EntityPort{ERTax}{545}{311.25}
+  \EntityPort{ERTax}{545}{274.25}
+  \EntityPort{ERTax}{649}{468.75}
+  \EntityPort{ERTax}{898}{274.25}
+  \EntityPort{ERTax}{898}{561.25}
+  \EntityPort{ERTax}{545}{274.25}
+  \EntityPort{ERTax}{973}{490.75}
+  \EntityPort{ERTax}{898}{274.25}
+  \EntityPort{ERTax}{973}{564.75}
+  \EntityPort{ERTax}{1228}{226.25}
+  \EntityPort{ERTax}{1228}{527.75}
+  \EntityPort{ERTax}{1228}{226.25}
+  \EntityPort{ERTax}{1228}{546.25}
+  \EntityPort{ERCash}{242}{109.25}
+  \EntityPort{ERCash}{307}{435.75}
+  \EntityPort{ERCash}{307}{417.25}
+  \EntityPort{ERCash}{307}{624.75}
+  \EntityPort{ERCash}{307}{274.25}
+  \EntityPort{ERCash}{307}{643.25}
+}
+\newcommand{\EntityRegions}{%
+  \EntityZoom{vehicle-owners}{18}{72}{224}{83.50}
+  \EntityZoom{vehicles}{18}{239}{224}{83.50}
+  \EntityZoom{vehicle-types}{18}{418}{224}{83.50}
+  \EntityZoom{ownership-periods}{307}{72}{238}{120.50}
+  \EntityZoom{tax-cases}{307}{237}{238}{102.00}
+  \EntityZoom{payments}{307}{380}{238}{157.50}
+  \EntityZoom{payment-allocations}{307}{569}{238}{120.50}
+  \EntityZoom{tax-years}{649}{72}{249}{102.00}
+  \EntityZoom{tax-rates}{649}{237}{249}{102.00}
+  \EntityZoom{declarations}{649}{413}{249}{231.50}
+  \EntityZoom{mot-centres}{973}{72}{255}{102.00}
+  \EntityZoom{odometer-readings}{973}{189}{255}{231.50}
+  \EntityZoom{tax-assessments}{973}{435}{255}{250.00}
+}
+\ReaderText{Entity}{%
+  \ReadLine{vehicle_owners}
+  \ReadLine{owner_id · PK}
+  \ReadLine{full_name}
+  \ReadLine{postal_address}
+  \ReadLine{}
+  \ReadLine{vehicles}
+  \ReadLine{vehicle_id · PK}
+  \ReadLine{registration_number · UQ}
+  \ReadLine{vehicle_type_id · FK}
+  \ReadLine{}
+  \ReadLine{vehicle_types}
+  \ReadLine{vehicle_type_id · PK}
+  \ReadLine{code · UQ}
+  \ReadLine{description}
+  \ReadLine{}
+  \ReadLine{ownership_periods}
+  \ReadLine{ownership_id · PK}
+  \ReadLine{vehicle_id · FK}
+  \ReadLine{owner_id · FK}
+  \ReadLine{valid_from_at}
+  \ReadLine{valid_to_at ?}
+  \ReadLine{}
+  \ReadLine{tax_cases}
+  \ReadLine{case_id · PK}
+  \ReadLine{ownership_id · FK}
+  \ReadLine{tax_year_id · FK}
+  \ReadLine{created_at}
+  \ReadLine{}
+  \ReadLine{payments}
+  \ReadLine{payment_id · PK}
+  \ReadLine{owner_id · FK}
+  \ReadLine{direction}
+  \ReadLine{amount_pence}
+  \ReadLine{paid_at}
+  \ReadLine{source_system}
+  \ReadLine{external_reference}
+  \ReadLine{}
+  \ReadLine{payment_allocations}
+  \ReadLine{allocation_id · PK}
+  \ReadLine{payment_id · FK}
+  \ReadLine{case_id · FK}
+  \ReadLine{allocated_pence}
+  \ReadLine{allocation_reference · UQ}
+  \ReadLine{}
+  \ReadLine{tax_years}
+  \ReadLine{tax_year_id · PK}
+  \ReadLine{label · UQ}
+  \ReadLine{starts_at}
+  \ReadLine{ends_at}
+  \ReadLine{}
+  \ReadLine{tax_rates}
+  \ReadLine{tax_rate_id · PK}
+  \ReadLine{vehicle_type_id · FK}
+  \ReadLine{tax_year_id · FK}
+  \ReadLine{half_pence_per_mile}
+  \ReadLine{}
+  \ReadLine{declarations}
+  \ReadLine{declaration_id · PK}
+  \ReadLine{case_id · FK}
+  \ReadLine{revision_no}
+  \ReadLine{coverage_start_at}
+  \ReadLine{coverage_end_at}
+  \ReadLine{estimated_miles}
+  \ReadLine{tax_rate_id · FK}
+  \ReadLine{advance_due_pence}
+  \ReadLine{submitted_at}
+  \ReadLine{status}
+  \ReadLine{supersedes_declaration_id ?}
+  \ReadLine{· FK*}
+  \ReadLine{}
+  \ReadLine{mot_centres}
+  \ReadLine{mot_centre_id · PK}
+  \ReadLine{centre_ref · UQ}
+  \ReadLine{name}
+  \ReadLine{postal_address}
+  \ReadLine{}
+  \ReadLine{odometer_readings}
+  \ReadLine{reading_id · PK}
+  \ReadLine{vehicle_id · FK}
+  \ReadLine{mot_centre_id ? · FK}
+  \ReadLine{observed_at}
+  \ReadLine{odometer_miles}
+  \ReadLine{reading_kind}
+  \ReadLine{verification_status}
+  \ReadLine{evidence_ref}
+  \ReadLine{recorded_at}
+  \ReadLine{verified_at ?}
+  \ReadLine{supersedes_reading_id ? ·}
+  \ReadLine{FK*}
+  \ReadLine{}
+  \ReadLine{tax_assessments}
+  \ReadLine{assessment_id · PK}
+  \ReadLine{case_id · FK}
+  \ReadLine{revision_no}
+  \ReadLine{opening_reading_id · FK}
+  \ReadLine{closing_reading_id · FK}
+  \ReadLine{tax_rate_id · FK}
+  \ReadLine{period_start_at}
+  \ReadLine{period_end_at}
+  \ReadLine{final_tax_pence}
+  \ReadLine{assessed_at}
+  \ReadLine{status}
+  \ReadLine{supersedes_assessment_id}
+  \ReadLine{? · FK*}
+}
+\ReaderText{Role}{%
+  \ReadLine{External: role views}
+  \ReadLine{Conceptual: tables and links}
+  \ReadLine{Internal: vehicle/date index}
+  \ReadLine{}
+  \ReadLine{External level}
+  \ReadLine{Red field badges mark two}
+  \ReadLine{example views.}
+  \ReadLine{O = vehicle owner’s portal. M}
+  \ReadLine{= MOT centre’s screen.}
+  \ReadLine{O M = both roles see that}
+  \ReadLine{field for records relevant to}
+  \ReadLine{them.}
+  \ReadLine{}
+  \ReadLine{Conceptual level}
+  \ReadLine{Entity headers and links}
+  \ReadLine{show shared business facts.}
+  \ReadLine{A vehicle can have several}
+  \ReadLine{dated odometer readings.}
+  \ReadLine{Table names and the PK, FK}
+  \ReadLine{and UQ labels show the}
+  \ReadLine{logical design.}
+  \ReadLine{}
+  \ReadLine{Internal level}
+  \ReadLine{SQLite stores records on}
+  \ReadLine{pages in the database file.}
+  \ReadLine{Example index on}
+  \ReadLine{odometer_readings(vehicle_id,}
+  \ReadLine{observed_at)}
+  \ReadLine{helps locate readings for a}
+  \ReadLine{vehicle and date. This index}
+  \ReadLine{is illustrative.}
+  \ReadLine{}
+  \ReadLine{Keys and link ends}
+  \ReadLine{PK Primary key}
+  \ReadLine{FK Foreign key}
+  \ReadLine{UQ Unique value /}
+  \ReadLine{combination}
+  \ReadLine{? Nullable or conditional}
+  \ReadLine{1 = Exactly one}
+  \ReadLine{0..N = Zero or many}
+  \ReadLine{0..1* = Optional while}
+  \ReadLine{pending}
+  \ReadLine{Accepted mileage evidence}
+  \ReadLine{must have one verifying}
+  \ReadLine{centre.}
+  \ReadLine{FK* references this table's}
+  \ReadLine{primary key: at most one}
+  \ReadLine{earlier record.}
+  \ReadLine{}
+  \ReadLine{A tax case links one}
+  \ReadLine{ownership period with one}
+  \ReadLine{tax year. Estimates, issued}
+  \ReadLine{decisions and cash remain}
+  \ReadLine{distinct.}
+  \ReadLine{Assessment links describe}
+  \ReadLine{issued decisions.}
+  \ReadLine{Supersession, non-overlap}
+  \ReadLine{and allocation limits require}
+  \ReadLine{explicit integrity rules.}
+  \ReadLine{}
+  \ReadLine{vehicle_owners}
+  \ReadLine{owner_id · PK · link end 1}
+  \ReadLine{full_name · O}
+  \ReadLine{postal_address · O}
+  \ReadLine{}
+  \ReadLine{vehicles}
+  \ReadLine{vehicle_id · PK · link end 1}
+  \ReadLine{registration_number · UQ · O}
+  \ReadLine{M}
+  \ReadLine{vehicle_type_id · FK · link}
+  \ReadLine{end 0..N}
+  \ReadLine{}
+  \ReadLine{vehicle_types}
+  \ReadLine{vehicle_type_id · PK · link}
+  \ReadLine{end 1}
+  \ReadLine{code · UQ · O}
+  \ReadLine{description}
+  \ReadLine{}
+  \ReadLine{ownership_periods}
+  \ReadLine{ownership_id · PK · link end}
+  \ReadLine{1}
+  \ReadLine{vehicle_id · FK · link end 0..N}
+  \ReadLine{owner_id · FK · link end 0..N}
+  \ReadLine{valid_from_at · O}
+  \ReadLine{valid_to_at ? · O}
+  \ReadLine{No overlapping periods per}
+  \ReadLine{vehicle}
+  \ReadLine{}
+  \ReadLine{tax_cases}
+  \ReadLine{case_id · PK · link end 1}
+  \ReadLine{ownership_id · FK · link end}
+  \ReadLine{0..N}
+  \ReadLine{tax_year_id · FK · link end}
+  \ReadLine{0..N}
+  \ReadLine{created_at}
+  \ReadLine{UQ: ownership period + tax}
+  \ReadLine{year}
+  \ReadLine{}
+  \ReadLine{payments}
+  \ReadLine{payment_id · PK · link end 1}
+  \ReadLine{owner_id · FK · link end 0..N}
+  \ReadLine{direction · O}
+  \ReadLine{amount_pence · O}
+  \ReadLine{paid_at · O}
+  \ReadLine{source_system}
+  \ReadLine{external_reference}
+  \ReadLine{UQ: source + external}
+  \ReadLine{reference}
+  \ReadLine{}
+  \ReadLine{payment_allocations}
+  \ReadLine{allocation_id · PK}
+  \ReadLine{payment_id · FK · link end}
+  \ReadLine{0..N}
+  \ReadLine{case_id · FK · link end 0..N}
+  \ReadLine{allocated_pence}
+  \ReadLine{allocation_reference · UQ}
+  \ReadLine{Repeated payment/case}
+  \ReadLine{pairs allowed}
+  \ReadLine{}
+  \ReadLine{tax_years}
+  \ReadLine{tax_year_id · PK · link end 1}
+  \ReadLine{label · UQ · O}
+  \ReadLine{starts_at}
+  \ReadLine{ends_at}
+  \ReadLine{}
+  \ReadLine{tax_rates}
+  \ReadLine{tax_rate_id · PK · link end 1}
+  \ReadLine{vehicle_type_id · FK · link}
+  \ReadLine{end 0..N}
+  \ReadLine{tax_year_id · FK · link end}
+  \ReadLine{0..N}
+  \ReadLine{half_pence_per_mile · O}
+  \ReadLine{UQ: vehicle type + tax year}
+  \ReadLine{}
+  \ReadLine{declarations}
+  \ReadLine{declaration_id · PK}
+  \ReadLine{case_id · FK · link end 0..N}
+  \ReadLine{revision_no}
+  \ReadLine{coverage_start_at · O}
+  \ReadLine{coverage_end_at · O}
+  \ReadLine{estimated_miles · O}
+  \ReadLine{tax_rate_id · FK · link end}
+  \ReadLine{0..N}
+  \ReadLine{advance_due_pence · O}
+  \ReadLine{submitted_at · O}
+  \ReadLine{status · O}
+  \ReadLine{supersedes_declaration_id ?}
+  \ReadLine{· FK*}
+  \ReadLine{At most one current}
+  \ReadLine{accepted revision}
+  \ReadLine{}
+  \ReadLine{mot_centres}
+  \ReadLine{mot_centre_id · PK · link end}
+  \ReadLine{0..1*}
+  \ReadLine{centre_ref · UQ · M}
+  \ReadLine{name · M}
+  \ReadLine{postal_address}
+  \ReadLine{}
+  \ReadLine{odometer_readings}
+  \ReadLine{reading_id · PK · link end 1}
+  \ReadLine{vehicle_id · FK · link end 0..N}
+  \ReadLine{mot_centre_id ? · FK · link}
+  \ReadLine{end 0..N}
+  \ReadLine{observed_at · O M}
+  \ReadLine{odometer_miles · O M}
+  \ReadLine{reading_kind · M}
+  \ReadLine{verification_status · M}
+  \ReadLine{evidence_ref · M}
+  \ReadLine{recorded_at}
+  \ReadLine{verified_at ?}
+  \ReadLine{supersedes_reading_id ? ·}
+  \ReadLine{FK*}
+  \ReadLine{Centre required for accepted}
+  \ReadLine{evidence}
+  \ReadLine{}
+  \ReadLine{tax_assessments}
+  \ReadLine{assessment_id · PK}
+  \ReadLine{case_id · FK · link end 0..N}
+  \ReadLine{revision_no}
+  \ReadLine{opening_reading_id · FK ·}
+  \ReadLine{link end 0..N}
+  \ReadLine{closing_reading_id · FK · link}
+  \ReadLine{end 0..N}
+  \ReadLine{tax_rate_id · FK · link end}
+  \ReadLine{0..N}
+  \ReadLine{period_start_at · O}
+  \ReadLine{period_end_at · O}
+  \ReadLine{final_tax_pence · O}
+  \ReadLine{assessed_at · O}
+  \ReadLine{status · O}
+  \ReadLine{supersedes_assessment_id}
+  \ReadLine{? · FK*}
+  \ReadLine{At most one current issued}
+  \ReadLine{revision}
+}
