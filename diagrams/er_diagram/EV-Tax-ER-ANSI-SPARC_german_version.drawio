@@ -1,0 +1,1225 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="ev-tax-er" name="Elektrofahrzeugsteuer · ANSI-SPARC">
+    <mxGraphModel dx="2200" dy="2140" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="2140" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="top_accent" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="2200" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="eyebrow" value="IKT / FALL A / ANSI-SPARC" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="80" y="43" width="850" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="Steuer auf Elektrofahrzeuge" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=37;fontColor=#172E4D;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="1000" height="47" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Drei Datenbankebenen der Elektrofahrzeugsteuer" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=25;fontColor=#637A9B;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="1000" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="table_count" value="13 TABELLEN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=17;fontColor=#172E4D;fontStyle=1;align=right;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="48" width="480" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="link_count" value="18 tabellenübergreifende Beziehungen + 3 Revisionsbezüge" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#637A9B;fontStyle=0;align=right;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="80" width="550" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="proposal_caption" value="Grundlage: erweiterter Modellentwurf" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#637A9B;fontStyle=0;align=right;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="108" width="550" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="header_rule" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#D6E1EF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="378" width="2040" height="1" as="geometry"/>
+        </mxCell>
+        <object id="table_vehicle_owners" label="" kind="table" entity="vehicle_owners" group="Ownership" tooltip="Bezeichnet die steuerpflichtige Person. Name und Kontaktdaten werden hier zentral geführt.&#10;Eine Person kann mehrere Halterperioden haben.&#10;Aktuelle Kontaktdaten belegen keine frühere Adresse. Eine Versandadresse zum Stichtag wäre erst bei einer Erweiterung um Zustellungen nötig.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="80" y="410" width="320" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_vehicle_owners" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_vehicle_owners">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_vehicle_owners" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_vehicle_owners">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_vehicle_owners" value="vehicle_owners" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_vehicle_owners">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicle_owners_owner_id" label="owner_id" kind="field" entity="vehicle_owners" column="owner_id" key="PK" nullable="false" source_spec="owner_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicle_owners">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_vehicle_owners_owner_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_vehicle_owners_owner_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicle_owners_full_name" label="full_name" kind="field" entity="vehicle_owners" column="full_name" key="" nullable="false" source_spec="full_name" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicle_owners">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_vehicle_owners_postal_address" label="postal_address" kind="field" entity="vehicle_owners" column="postal_address" key="" nullable="false" source_spec="postal_address" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicle_owners">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="table_vehicles" label="" kind="table" entity="vehicles" group="Ownership" tooltip="Bezeichnet das Fahrzeug unabhängig vom jeweiligen Halter.&#10;Der aktuelle Halter ergibt sich aus ownership_periods.&#10;Für die Beispieldaten gelten Zulassung und Fahrzeugtyp als stabil.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="80" y="820" width="320" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_vehicles" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_vehicles">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_vehicles" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_vehicles">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_vehicles" value="vehicles" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_vehicles">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicles_vehicle_id" label="vehicle_id" kind="field" entity="vehicles" column="vehicle_id" key="PK" nullable="false" source_spec="vehicle_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicles">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_vehicles_vehicle_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_vehicles_vehicle_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicles_registration_number" label="registration_number" kind="field" entity="vehicles" column="registration_number" key="UQ" nullable="false" source_spec="registration_number UNIQUE" example_views="Fahrzeughalter, MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicles">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_vehicles_registration_number" value="UQ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_vehicles_registration_number">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicles_vehicle_type_id" label="vehicle_type_id" kind="field" entity="vehicles" column="vehicle_type_id" key="FK" nullable="false" source_spec="vehicle_type_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicles">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_vehicles_vehicle_type_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_vehicles_vehicle_type_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="table_vehicle_types" label="" kind="table" entity="vehicle_types" group="Ownership" tooltip="Definiert die unterstützten Kategorien BEV und PHEV.&#10;Zulässig sind die Codes BEV und PHEV.&#10;Ohne weitere Klassifikationsattribute wäre eine CHECK-Bedingung auf vehicles eine einfachere Alternative.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="80" y="1230" width="320" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_vehicle_types" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_vehicle_types">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_vehicle_types" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_vehicle_types">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_vehicle_types" value="vehicle_types" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_vehicle_types">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicle_types_vehicle_type_id" label="vehicle_type_id" kind="field" entity="vehicle_types" column="vehicle_type_id" key="PK" nullable="false" source_spec="vehicle_type_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicle_types">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_vehicle_types_vehicle_type_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_vehicle_types_vehicle_type_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicle_types_code" label="code" kind="field" entity="vehicle_types" column="code" key="UQ" nullable="false" source_spec="code UNIQUE" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicle_types">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_vehicle_types_code" value="UQ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_vehicle_types_code">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_vehicle_types_description" label="description" kind="field" entity="vehicle_types" column="description" key="" nullable="false" source_spec="description">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_vehicle_types">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="table_ownership_periods" label="" kind="table" entity="ownership_periods" group="Ownership" tooltip="Hält fest, wer innerhalb eines Zeitintervalls für ein Fahrzeug steuerpflichtig ist.&#10;Intervalle umfassen den Beginn und schliessen das Ende aus. NULL als Endwert bezeichnet eine offene Periode.&#10;Die Halterperioden eines Fahrzeugs dürfen sich nicht überschneiden.&#10;Nach der Festsetzung dürfen zugehörige Halterschaft und massgebliche Grenzen nicht nachträglich überschrieben werden.&#10;Ein späterer Verkauf darf eine offene Halterperiode beenden, sofern alle bereits festgesetzten Fallzeiträume gleich bleiben. Der mehrjährige Halterdatensatz bleibt entsprechend fortführbar.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="600" y="410" width="320" height="246" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_ownership_periods" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_ownership_periods">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_ownership_periods" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_ownership_periods">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_ownership_periods" value="ownership_periods" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_ownership_periods">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_ownership_periods_ownership_id" label="ownership_id" kind="field" entity="ownership_periods" column="ownership_id" key="PK" nullable="false" source_spec="ownership_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_ownership_periods">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_ownership_periods_ownership_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_ownership_periods_ownership_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_ownership_periods_vehicle_id" label="vehicle_id" kind="field" entity="ownership_periods" column="vehicle_id" key="FK" nullable="false" source_spec="vehicle_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_ownership_periods">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_ownership_periods_vehicle_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_ownership_periods_vehicle_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_ownership_periods_owner_id" label="owner_id" kind="field" entity="ownership_periods" column="owner_id" key="FK" nullable="false" source_spec="owner_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_ownership_periods">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_ownership_periods_owner_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_ownership_periods_owner_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_ownership_periods_valid_from_at" label="valid_from_at" kind="field" entity="ownership_periods" column="valid_from_at" key="" nullable="false" source_spec="valid_from_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_ownership_periods">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_ownership_periods_valid_to_at" label="valid_to_at ?" kind="field" entity="ownership_periods" column="valid_to_at" key="" nullable="true" source_spec="valid_to_at NULL" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_ownership_periods">
+            <mxGeometry x="0" y="166" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="note_bg_ownership_periods" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_ownership_periods">
+          <mxGeometry x="1" y="206" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_ownership_periods" value="Keine überlappenden Halterperioden je Fahrzeug" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_ownership_periods">
+          <mxGeometry x="12" y="209" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="table_tax_cases" label="" kind="table" entity="tax_cases" group="Tax" tooltip="Führt einen beständigen Steuerfall je Halterperiode und Steuerjahr.&#10;UNIQUE(ownership_id, tax_year_id).&#10;Für den Fall zählt die nicht leere Schnittmenge von Halterperiode und Steuerjahr.&#10;Halter und Fahrzeug ergeben sich aus ownership_id. Separate Spalten würden die Angaben verdoppeln.&#10;Nach Periodenende kann ein Fall noch einen offenen Saldo haben.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="600" y="820" width="320" height="218" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_tax_cases" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_cases">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_tax_cases" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_cases">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_tax_cases" value="tax_cases" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_tax_cases">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_cases_case_id" label="case_id" kind="field" entity="tax_cases" column="case_id" key="PK" nullable="false" source_spec="case_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_cases">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_cases_case_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_cases_case_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_cases_ownership_id" label="ownership_id" kind="field" entity="tax_cases" column="ownership_id" key="FK" nullable="false" source_spec="ownership_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_cases">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_cases_ownership_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_cases_ownership_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_cases_tax_year_id" label="tax_year_id" kind="field" entity="tax_cases" column="tax_year_id" key="FK" nullable="false" source_spec="tax_year_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_cases">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_cases_tax_year_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_cases_tax_year_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_cases_created_at" label="created_at" kind="field" entity="tax_cases" column="created_at" key="" nullable="false" source_spec="created_at">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_cases">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="note_bg_tax_cases" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_tax_cases">
+          <mxGeometry x="1" y="178" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_tax_cases" value="UQ: Halterperiode + Steuerjahr" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_tax_cases">
+          <mxGeometry x="12" y="181" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="table_payments" label="" kind="table" entity="payments" group="Cash" tooltip="Erfasst tatsächliche Eingänge und ausgeführte Erstattungen getrennt von Schätzungen und Entscheiden.&#10;Richtung: IN oder OUT. Es gilt amount_pence &gt; 0.&#10;UNIQUE(source_system, external_reference) verhindert den mehrfachen Import desselben Bankvorgangs.&#10;Nur gebuchte Zahlungen erfassen. Die blosse Freigabe einer Erstattung löst keine Buchung aus.&#10;Gebuchte Zahlungen bleiben unverändert erhalten. Erstattungen und Rückbelastungen benötigen eigene Bankbelege. Für Erfassungsfehler wäre ein protokollierter Berichtigungsprozess ausserhalb des Prototyps nötig.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="600" y="1230" width="320" height="302" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_payments" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_payments">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_payments" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_payments">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_payments" value="payments" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_payments">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_payments_payment_id" label="payment_id" kind="field" entity="payments" column="payment_id" key="PK" nullable="false" source_spec="payment_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payments">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_payments_payment_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_payments_payment_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_payments_owner_id" label="owner_id" kind="field" entity="payments" column="owner_id" key="FK" nullable="false" source_spec="owner_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payments">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_payments_owner_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_payments_owner_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_payments_direction" label="direction" kind="field" entity="payments" column="direction" key="" nullable="false" source_spec="direction" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payments">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_payments_amount_pence" label="amount_pence" kind="field" entity="payments" column="amount_pence" key="" nullable="false" source_spec="amount_pence" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payments">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_payments_paid_at" label="paid_at" kind="field" entity="payments" column="paid_at" key="" nullable="false" source_spec="paid_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payments">
+            <mxGeometry x="0" y="166" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_payments_source_system" label="source_system" kind="field" entity="payments" column="source_system" key="" nullable="false" source_spec="source_system">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payments">
+            <mxGeometry x="0" y="194" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_payments_external_reference" label="external_reference" kind="field" entity="payments" column="external_reference" key="" nullable="false" source_spec="external_reference">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payments">
+            <mxGeometry x="0" y="222" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="note_bg_payments" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_payments">
+          <mxGeometry x="1" y="262" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_payments" value="UQ: Quelle + externe Referenz" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_payments">
+          <mxGeometry x="12" y="265" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="table_payment_allocations" label="" kind="table" entity="payment_allocations" group="Cash" tooltip="Ordnet eine Banktransaktion ganz oder teilweise einem oder mehreren Steuerfällen zu.&#10;Jede Zuordnung ist ein unveränderliches zusätzliches Ereignis mit eigener ID und eindeutiger Vorgangsreferenz. Mehrere Zuordnungen derselben Zahlung zum selben Fall sind zulässig. Es gilt allocated_pence &gt; 0.&#10;Die Summe der Zuordnungen darf den Zahlungsbetrag nicht überschreiten.&#10;Die Zahlung darf im Modell ausschliesslich Fällen des zugehörigen Halters zugeordnet werden.&#10;Nicht zugeordnete Beträge bleiben separat sichtbar.&#10;Eine Überweisung kann mehrere Fälle decken. Ein Fall kann mehrere Teilzahlungen erhalten.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="600" y="1690" width="320" height="246" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_payment_allocations" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_payment_allocations">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_payment_allocations" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_payment_allocations">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_payment_allocations" value="payment_allocations" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_payment_allocations">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_payment_allocations_allocation_id" label="allocation_id" kind="field" entity="payment_allocations" column="allocation_id" key="PK" nullable="false" source_spec="allocation_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payment_allocations">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_payment_allocations_allocation_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_payment_allocations_allocation_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_payment_allocations_payment_id" label="payment_id" kind="field" entity="payment_allocations" column="payment_id" key="FK" nullable="false" source_spec="payment_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payment_allocations">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_payment_allocations_payment_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_payment_allocations_payment_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_payment_allocations_case_id" label="case_id" kind="field" entity="payment_allocations" column="case_id" key="FK" nullable="false" source_spec="case_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payment_allocations">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_payment_allocations_case_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_payment_allocations_case_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_payment_allocations_allocated_pence" label="allocated_pence" kind="field" entity="payment_allocations" column="allocated_pence" key="" nullable="false" source_spec="allocated_pence">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payment_allocations">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_payment_allocations_allocation_reference" label="allocation_reference" kind="field" entity="payment_allocations" column="allocation_reference" key="UQ" nullable="false" source_spec="allocation_reference UNIQUE">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_payment_allocations">
+            <mxGeometry x="0" y="166" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_payment_allocations_allocation_reference" value="UQ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_payment_allocations_allocation_reference">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_bg_payment_allocations" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_payment_allocations">
+          <mxGeometry x="1" y="206" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_payment_allocations" value="Wiederholte Paare aus Zahlung und Fall zulässig" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_payment_allocations">
+          <mxGeometry x="12" y="209" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="table_tax_years" label="" kind="table" entity="tax_years" group="Tax" tooltip="Definiert das Abrechnungsjahr unabhängig vom Kalenderjahr.&#10;Das Jahresende ist als exklusive Grenze gespeichert.&#10;Jahresintervalle müssen gültig und überschneidungsfrei sein.&#10;Sobald Fälle oder erteilte Bescheide von den Jahresgrenzen abhängen, sind diese geschützt. Änderungen erfordern eine kontrollierte Berichtigung oder Migration.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="1120" y="410" width="320" height="178" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_tax_years" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_years">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_tax_years" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_years">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_tax_years" value="tax_years" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_tax_years">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_years_tax_year_id" label="tax_year_id" kind="field" entity="tax_years" column="tax_year_id" key="PK" nullable="false" source_spec="tax_year_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_years">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_years_tax_year_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_years_tax_year_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_years_label" label="label" kind="field" entity="tax_years" column="label" key="UQ" nullable="false" source_spec="label UNIQUE" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_years">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_years_label" value="UQ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_years_label">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_years_starts_at" label="starts_at" kind="field" entity="tax_years" column="starts_at" key="" nullable="false" source_spec="starts_at">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_years">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_tax_years_ends_at" label="ends_at" kind="field" entity="tax_years" column="ends_at" key="" nullable="false" source_spec="ends_at">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_years">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="table_tax_rates" label="" kind="table" entity="tax_rates" group="Tax" tooltip="Speichert den genauen Steuersatz je Fahrzeugtyp und Steuerjahr.&#10;UNIQUE(vehicle_type_id, tax_year_id).&#10;BEV = 6 halbe Pence je Meile, PHEV = 3.&#10;Der Satz ist innerhalb eines Jahres fest und nach Verwendung unveränderlich.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="1120" y="820" width="320" height="218" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_tax_rates" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_rates">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_tax_rates" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_rates">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_tax_rates" value="tax_rates" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_tax_rates">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_rates_tax_rate_id" label="tax_rate_id" kind="field" entity="tax_rates" column="tax_rate_id" key="PK" nullable="false" source_spec="tax_rate_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_rates">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_rates_tax_rate_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_rates_tax_rate_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_rates_vehicle_type_id" label="vehicle_type_id" kind="field" entity="tax_rates" column="vehicle_type_id" key="FK" nullable="false" source_spec="vehicle_type_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_rates">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_rates_vehicle_type_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_rates_vehicle_type_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_rates_tax_year_id" label="tax_year_id" kind="field" entity="tax_rates" column="tax_year_id" key="FK" nullable="false" source_spec="tax_year_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_rates">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_rates_tax_year_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_rates_tax_year_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_rates_half_pence_per_mile" label="half_pence_per_mile" kind="field" entity="tax_rates" column="half_pence_per_mile" key="" nullable="false" source_spec="half_pence_per_mile" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_rates">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="note_bg_tax_rates" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_tax_rates">
+          <mxGeometry x="1" y="178" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_tax_rates" value="UQ: Fahrzeugtyp + Steuerjahr" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_tax_rates">
+          <mxGeometry x="12" y="181" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="table_declarations" label="" kind="table" entity="declarations" group="Tax" tooltip="Erhält die eingereichten Fahrleistungsschätzungen mit ihren ursprünglichen Zeiträumen und späteren Fassungen.&#10;UNIQUE(case_id, revision_no). Höchstens eine aktuelle angenommene Fassung.&#10;Statuswerte: DRAFT, ACCEPTED, REJECTED, SUPERSEDED.&#10;Die ursprüngliche Jahresschätzung des Verkäufers bleibt auch bei vorzeitigem Halterwechsel erhalten.&#10;Der deklarierte Zeitraum war bei Annahme gültig. Ein späterer Halterwechsel wird gesondert abgebildet.&#10;Passt eine frühere Schätzung bei einem noch offenen Steuerbescheid zeitlich nicht mehr zum Fall, entfällt sie für die vollständige Prognose und wird zur Überarbeitung gekennzeichnet.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="1120" y="1230" width="320" height="414" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_declarations" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_declarations">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_declarations" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_declarations">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_declarations" value="declarations" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_declarations">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_declarations_declaration_id" label="declaration_id" kind="field" entity="declarations" column="declaration_id" key="PK" nullable="false" source_spec="declaration_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_declarations_declaration_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_declarations_declaration_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_declarations_case_id" label="case_id" kind="field" entity="declarations" column="case_id" key="FK" nullable="false" source_spec="case_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_declarations_case_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_declarations_case_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_declarations_revision_no" label="revision_no" kind="field" entity="declarations" column="revision_no" key="" nullable="false" source_spec="revision_no">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_declarations_coverage_start_at" label="coverage_start_at" kind="field" entity="declarations" column="coverage_start_at" key="" nullable="false" source_spec="coverage_start_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_declarations_coverage_end_at" label="coverage_end_at" kind="field" entity="declarations" column="coverage_end_at" key="" nullable="false" source_spec="coverage_end_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="166" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_declarations_estimated_miles" label="estimated_miles" kind="field" entity="declarations" column="estimated_miles" key="" nullable="false" source_spec="estimated_miles" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="194" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_declarations_tax_rate_id" label="tax_rate_id" kind="field" entity="declarations" column="tax_rate_id" key="FK" nullable="false" source_spec="tax_rate_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="222" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_declarations_tax_rate_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_declarations_tax_rate_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_declarations_advance_due_pence" label="advance_due_pence" kind="field" entity="declarations" column="advance_due_pence" key="" nullable="false" source_spec="advance_due_pence" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="250" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_declarations_submitted_at" label="submitted_at" kind="field" entity="declarations" column="submitted_at" key="" nullable="false" source_spec="submitted_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="278" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_declarations_status" label="status" kind="field" entity="declarations" column="status" key="" nullable="false" source_spec="status" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="306" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_declarations_supersedes_declaration_id" label="supersedes_declaration_id ?" kind="field" entity="declarations" column="supersedes_declaration_id" key="FK↺" nullable="true" source_spec="supersedes_declaration_id FK NULL" references="declarations" references_column="declaration_id" cardinality="0..1 predecessor">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_declarations">
+            <mxGeometry x="0" y="334" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_declarations_supersedes_declaration_id" value="FK↺" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_declarations_supersedes_declaration_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_bg_declarations" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_declarations">
+          <mxGeometry x="1" y="374" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_declarations" value="Höchstens eine aktuelle angenommene Fassung" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_declarations">
+          <mxGeometry x="12" y="377" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="table_mot_centres" label="" kind="table" entity="mot_centres" group="Evidence" tooltip="Bezeichnet die Stelle, die eine Ablesung prüft.&#10;Fremdschlüssel verweisen auf die Prüfstelle. Wiederholte Freitextangaben entfallen.&#10;Angenommene Ablesungen erfordern eine zugelassene Prüfstelle.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="1640" y="410" width="320" height="178" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_mot_centres" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_mot_centres">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_mot_centres" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_mot_centres">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_mot_centres" value="mot_centres" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_mot_centres">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_mot_centres_mot_centre_id" label="mot_centre_id" kind="field" entity="mot_centres" column="mot_centre_id" key="PK" nullable="false" source_spec="mot_centre_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_mot_centres">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_mot_centres_mot_centre_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_mot_centres_mot_centre_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_mot_centres_centre_ref" label="centre_ref" kind="field" entity="mot_centres" column="centre_ref" key="UQ" nullable="false" source_spec="centre_ref UNIQUE" example_views="MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_mot_centres">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_mot_centres_centre_ref" value="UQ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_mot_centres_centre_ref">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_mot_centres_name" label="name" kind="field" entity="mot_centres" column="name" key="" nullable="false" source_spec="name" example_views="MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_mot_centres">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_mot_centres_postal_address" label="postal_address" kind="field" entity="mot_centres" column="postal_address" key="" nullable="false" source_spec="postal_address">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_mot_centres">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="table_odometer_readings" label="" kind="table" entity="odometer_readings" group="Evidence" tooltip="Speichert Zählerstände aus MOT-Prüfung, Fahrzeugübergabe oder der Abgrenzung einer Steuerperiode.&#10;Arten der Ablesung: MOT, HANDOVER, PERIOD_BOUNDARY.&#10;Angenommene Werte bleiben erhalten. Berichtigungen erzeugen Nachfolgedatensätze.&#10;Ein Übergabestand kann die Abrechnung des Verkäufers beenden und die des Käufers eröffnen.&#10;Ein unbekannter oder ungeprüfter Stand gilt nicht als Nachweis für null Meilen.&#10;Neue Festsetzungen verwenden aktuelle, angenommene Nachweise. Eine Berichtigung ersetzt die frühere Ablesung innerhalb derselben Fahrzeughistorie. Bereits erteilte Festsetzungen behalten ihre ursprünglichen Referenzen.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="1640" y="820" width="320" height="414" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_odometer_readings" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_odometer_readings">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_odometer_readings" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_odometer_readings">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_odometer_readings" value="odometer_readings" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_odometer_readings">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_odometer_readings_reading_id" label="reading_id" kind="field" entity="odometer_readings" column="reading_id" key="PK" nullable="false" source_spec="reading_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_odometer_readings_reading_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_odometer_readings_reading_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_odometer_readings_vehicle_id" label="vehicle_id" kind="field" entity="odometer_readings" column="vehicle_id" key="FK" nullable="false" source_spec="vehicle_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_odometer_readings_vehicle_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_odometer_readings_vehicle_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_odometer_readings_mot_centre_id" label="mot_centre_id ?" kind="field" entity="odometer_readings" column="mot_centre_id" key="FK" nullable="true" source_spec="mot_centre_id FK, nullable while pending" tooltip="Während der Prüfung optional. Für einen angenommenen Nachweis ist genau ein Prüfzentrum erforderlich.">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_odometer_readings_mot_centre_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_odometer_readings_mot_centre_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_odometer_readings_observed_at" label="observed_at" kind="field" entity="odometer_readings" column="observed_at" key="" nullable="false" source_spec="observed_at" example_views="Fahrzeughalter, MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_odometer_readings_odometer_miles" label="odometer_miles" kind="field" entity="odometer_readings" column="odometer_miles" key="" nullable="false" source_spec="odometer_miles" example_views="Fahrzeughalter, MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="166" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_odometer_readings_reading_kind" label="reading_kind" kind="field" entity="odometer_readings" column="reading_kind" key="" nullable="false" source_spec="reading_kind" example_views="MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="194" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_odometer_readings_verification_status" label="verification_status" kind="field" entity="odometer_readings" column="verification_status" key="" nullable="false" source_spec="verification_status" example_views="MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="222" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_odometer_readings_evidence_ref" label="evidence_ref" kind="field" entity="odometer_readings" column="evidence_ref" key="" nullable="false" source_spec="evidence_ref" example_views="MOT-Prüfzentrum">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="250" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_odometer_readings_recorded_at" label="recorded_at" kind="field" entity="odometer_readings" column="recorded_at" key="" nullable="false" source_spec="recorded_at">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="278" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_odometer_readings_verified_at" label="verified_at ?" kind="field" entity="odometer_readings" column="verified_at" key="" nullable="true" source_spec="verified_at NULL">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="306" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_odometer_readings_supersedes_reading_id" label="supersedes_reading_id ?" kind="field" entity="odometer_readings" column="supersedes_reading_id" key="FK↺" nullable="true" source_spec="supersedes_reading_id FK NULL" references="odometer_readings" references_column="reading_id" cardinality="0..1 predecessor">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_odometer_readings">
+            <mxGeometry x="0" y="334" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_odometer_readings_supersedes_reading_id" value="FK↺" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_odometer_readings_supersedes_reading_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_bg_odometer_readings" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_odometer_readings">
+          <mxGeometry x="1" y="374" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_odometer_readings" value="Angenommener Nachweis erfordert Prüfzentrum" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_odometer_readings">
+          <mxGeometry x="12" y="377" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="table_tax_assessments" label="" kind="table" entity="tax_assessments" group="Tax" tooltip="Speichert einen erteilten Steuerbescheid mit den genauen Berechnungsnachweisen.&#10;Je Fall höchstens eine aktuelle erteilte Festsetzung. Entwürfe ersetzen keine erteilten Bescheide.&#10;Beide aktuellen, angenommenen Stände müssen zu Fahrzeug und Stichtagen des Falls passen.&#10;Beträge und Nachweise bleiben nach Erteilung unveränderlich. Neue Fassungen ersetzen frühere ausdrücklich.&#10;Ablesereferenzen sind nicht global eindeutig. Neue Fassungen und benachbarte Fälle dürfen dieselben Nachweise verwenden.&#10;Festsetzungen und Deklarationen gehören zum selben beständigen Fall. Für die endgültige Steuer zählen die tatsächlichen Nachweise unabhängig von veränderlichen Schätzungen.">
+          <mxCell style="rounded=1;absoluteArcSize=1;arcSize=11;html=0;fillColor=#FFFFFF;strokeColor=#D6E1EF;strokeWidth=1;shadow=1;container=1;collapsible=0;recursiveResize=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="1640" y="1400" width="320" height="442" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="head_tax_assessments" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_assessments">
+          <mxGeometry x="0" y="0" width="320" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="head_square_tax_assessments" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#204B85;" vertex="1" parent="table_tax_assessments">
+          <mxGeometry x="0" y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="name_tax_assessments" value="tax_assessments" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="table_tax_assessments">
+          <mxGeometry x="16" y="8" width="292" height="38" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_assessments_assessment_id" label="assessment_id" kind="field" entity="tax_assessments" column="assessment_id" key="PK" nullable="false" source_spec="assessment_id PK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="54" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_assessments_assessment_id" value="PK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_assessments_assessment_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_assessments_case_id" label="case_id" kind="field" entity="tax_assessments" column="case_id" key="FK" nullable="false" source_spec="case_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="82" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_assessments_case_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_assessments_case_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_assessments_revision_no" label="revision_no" kind="field" entity="tax_assessments" column="revision_no" key="" nullable="false" source_spec="revision_no">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="110" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_tax_assessments_opening_reading_id" label="opening_reading_id" kind="field" entity="tax_assessments" column="opening_reading_id" key="FK" nullable="false" source_spec="opening_reading_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="138" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_assessments_opening_reading_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_assessments_opening_reading_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_assessments_closing_reading_id" label="closing_reading_id" kind="field" entity="tax_assessments" column="closing_reading_id" key="FK" nullable="false" source_spec="closing_reading_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="166" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_assessments_closing_reading_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_assessments_closing_reading_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_assessments_tax_rate_id" label="tax_rate_id" kind="field" entity="tax_assessments" column="tax_rate_id" key="FK" nullable="false" source_spec="tax_rate_id FK">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="194" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_assessments_tax_rate_id" value="FK" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_assessments_tax_rate_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <object id="field_tax_assessments_period_start_at" label="period_start_at" kind="field" entity="tax_assessments" column="period_start_at" key="" nullable="false" source_spec="period_start_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="222" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_tax_assessments_period_end_at" label="period_end_at" kind="field" entity="tax_assessments" column="period_end_at" key="" nullable="false" source_spec="period_end_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="250" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_tax_assessments_final_tax_pence" label="final_tax_pence" kind="field" entity="tax_assessments" column="final_tax_pence" key="" nullable="false" source_spec="final_tax_pence" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="278" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_tax_assessments_assessed_at" label="assessed_at" kind="field" entity="tax_assessments" column="assessed_at" key="" nullable="false" source_spec="assessed_at" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="306" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_tax_assessments_status" label="status" kind="field" entity="tax_assessments" column="status" key="" nullable="false" source_spec="status" example_views="Fahrzeughalter">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="334" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="field_tax_assessments_supersedes_assessment_id" label="supersedes_assessment_id ?" kind="field" entity="tax_assessments" column="supersedes_assessment_id" key="FK↺" nullable="true" source_spec="supersedes_assessment_id FK NULL" references="tax_assessments" references_column="assessment_id" cardinality="0..1 predecessor">
+          <mxCell style="rounded=0;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#F8FAFD;fontFamily=Courier New;fontSize=14;align=left;verticalAlign=middle;spacingLeft=57;spacingRight=5;fontColor=#253A56;" vertex="1" parent="table_tax_assessments">
+            <mxGeometry x="0" y="362" width="320" height="28" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="key_tax_assessments_supersedes_assessment_id" value="FK↺" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="field_tax_assessments_supersedes_assessment_id">
+          <mxGeometry x="12" y="0" width="38" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_bg_tax_assessments" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;strokeColor=none;strokeWidth=1;fillColor=#EAF2FA;" vertex="1" parent="table_tax_assessments">
+          <mxGeometry x="1" y="402" width="318" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_tax_assessments" value="Höchstens eine aktuelle erteilte Fassung" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11.5;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="table_tax_assessments">
+          <mxGeometry x="12" y="405" width="296" height="31" as="geometry"/>
+        </mxCell>
+        <object id="rel_vehicles_vehicle_type_id" label="" kind="relationship" parent_entity="vehicle_types" child_entity="vehicles" foreign_key="vehicle_type_id" parent_key="vehicle_type_id" parent_cardinality="1" child_cardinality="0..N" tooltip="vehicle_types.vehicle_type_id → vehicles.vehicle_type_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_vehicle_types_vehicle_type_id" target="field_vehicles_vehicle_type_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="490" y="1298"/>
+                <mxPoint x="490" y="944"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_1" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_vehicle_types_vehicle_type_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_2" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_vehicles_vehicle_type_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_ownership_periods_owner_id" label="" kind="relationship" parent_entity="vehicle_owners" child_entity="ownership_periods" foreign_key="owner_id" parent_key="owner_id" parent_cardinality="1" child_cardinality="0..N" tooltip="vehicle_owners.owner_id → ownership_periods.owner_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_vehicle_owners_owner_id" target="field_ownership_periods_owner_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="545" y="478"/>
+                <mxPoint x="545" y="534"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_3" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_vehicle_owners_owner_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_4" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_ownership_periods_owner_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_ownership_periods_vehicle_id" label="" kind="relationship" parent_entity="vehicles" child_entity="ownership_periods" foreign_key="vehicle_id" parent_key="vehicle_id" parent_cardinality="1" child_cardinality="0..N" tooltip="vehicles.vehicle_id → ownership_periods.vehicle_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_vehicles_vehicle_id" target="field_ownership_periods_vehicle_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="520" y="888"/>
+                <mxPoint x="520" y="506"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_5" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_vehicles_vehicle_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_6" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_ownership_periods_vehicle_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_rates_vehicle_type_id" label="" kind="relationship" parent_entity="vehicle_types" child_entity="tax_rates" foreign_key="vehicle_type_id" parent_key="vehicle_type_id" parent_cardinality="1" child_cardinality="0..N" tooltip="vehicle_types.vehicle_type_id → tax_rates.vehicle_type_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_vehicle_types_vehicle_type_id" target="field_tax_rates_vehicle_type_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="465" y="1298"/>
+                <mxPoint x="465" y="1140"/>
+                <mxPoint x="1010" y="1140"/>
+                <mxPoint x="1010" y="916"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_7" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_rates_vehicle_type_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_rates_tax_year_id" label="" kind="relationship" parent_entity="tax_years" child_entity="tax_rates" foreign_key="tax_year_id" parent_key="tax_year_id" parent_cardinality="1" child_cardinality="0..N" tooltip="tax_years.tax_year_id → tax_rates.tax_year_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_tax_years_tax_year_id" target="field_tax_rates_tax_year_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1045" y="478"/>
+                <mxPoint x="1045" y="944"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_8" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_years_tax_year_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_9" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_rates_tax_year_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_odometer_readings_vehicle_id" label="" kind="relationship" parent_entity="vehicles" child_entity="odometer_readings" foreign_key="vehicle_id" parent_key="vehicle_id" parent_cardinality="1" child_cardinality="0..N" tooltip="vehicles.vehicle_id → odometer_readings.vehicle_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_vehicles_vehicle_id" target="field_odometer_readings_vehicle_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="435" y="888"/>
+                <mxPoint x="435" y="720"/>
+                <mxPoint x="1530" y="720"/>
+                <mxPoint x="1530" y="916"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_10" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_odometer_readings_vehicle_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_odometer_readings_mot_centre_id" label="" kind="relationship" parent_entity="mot_centres" child_entity="odometer_readings" foreign_key="mot_centre_id" parent_key="mot_centre_id" parent_cardinality="0..1*" child_cardinality="0..N" tooltip="mot_centres.mot_centre_id → odometer_readings.mot_centre_id · 0..1* übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_mot_centres_mot_centre_id" target="field_odometer_readings_mot_centre_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2100" y="478"/>
+                <mxPoint x="2100" y="944"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_11" value="0..1*" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_mot_centres_mot_centre_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_12" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_odometer_readings_mot_centre_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_cases_ownership_id" label="" kind="relationship" parent_entity="ownership_periods" child_entity="tax_cases" foreign_key="ownership_id" parent_key="ownership_id" parent_cardinality="1" child_cardinality="0..N" tooltip="ownership_periods.ownership_id → tax_cases.ownership_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_ownership_periods_ownership_id" target="field_tax_cases_ownership_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="960" y="478"/>
+                <mxPoint x="960" y="916"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_13" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_ownership_periods_ownership_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_14" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_cases_ownership_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_cases_tax_year_id" label="" kind="relationship" parent_entity="tax_years" child_entity="tax_cases" foreign_key="tax_year_id" parent_key="tax_year_id" parent_cardinality="1" child_cardinality="0..N" tooltip="tax_years.tax_year_id → tax_cases.tax_year_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_tax_years_tax_year_id" target="field_tax_cases_tax_year_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="990" y="478"/>
+                <mxPoint x="990" y="944"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_15" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_cases_tax_year_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_declarations_case_id" label="" kind="relationship" parent_entity="tax_cases" child_entity="declarations" foreign_key="case_id" parent_key="case_id" parent_cardinality="1" child_cardinality="0..N" tooltip="tax_cases.case_id → declarations.case_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_tax_cases_case_id" target="field_declarations_case_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1080" y="888"/>
+                <mxPoint x="1080" y="1326"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_16" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_cases_case_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_17" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_declarations_case_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_declarations_tax_rate_id" label="" kind="relationship" parent_entity="tax_rates" child_entity="declarations" foreign_key="tax_rate_id" parent_key="tax_rate_id" parent_cardinality="1" child_cardinality="0..N" tooltip="tax_rates.tax_rate_id → declarations.tax_rate_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_tax_rates_tax_rate_id" target="field_declarations_tax_rate_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1470" y="888"/>
+                <mxPoint x="1470" y="1466"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_18" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_rates_tax_rate_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_19" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_declarations_tax_rate_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_assessments_case_id" label="" kind="relationship" parent_entity="tax_cases" child_entity="tax_assessments" foreign_key="case_id" parent_key="case_id" parent_cardinality="1" child_cardinality="0..N" tooltip="tax_cases.case_id → tax_assessments.case_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_tax_cases_case_id" target="field_tax_assessments_case_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1015" y="888"/>
+                <mxPoint x="1015" y="1670"/>
+                <mxPoint x="1550" y="1670"/>
+                <mxPoint x="1550" y="1496"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_20" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_assessments_case_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_assessments_tax_rate_id" label="" kind="relationship" parent_entity="tax_rates" child_entity="tax_assessments" foreign_key="tax_rate_id" parent_key="tax_rate_id" parent_cardinality="1" child_cardinality="0..N" tooltip="tax_rates.tax_rate_id → tax_assessments.tax_rate_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_tax_rates_tax_rate_id" target="field_tax_assessments_tax_rate_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1500" y="888"/>
+                <mxPoint x="1500" y="1608"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_21" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_assessments_tax_rate_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_assessments_opening_reading_id" label="" kind="relationship" parent_entity="odometer_readings" child_entity="tax_assessments" foreign_key="opening_reading_id" parent_key="reading_id" parent_cardinality="1" child_cardinality="0..N" tooltip="odometer_readings.reading_id → tax_assessments.opening_reading_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_odometer_readings_reading_id" target="field_tax_assessments_opening_reading_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2020" y="888"/>
+                <mxPoint x="2020" y="1552"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_22" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_odometer_readings_reading_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_23" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_assessments_opening_reading_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_tax_assessments_closing_reading_id" label="" kind="relationship" parent_entity="odometer_readings" child_entity="tax_assessments" foreign_key="closing_reading_id" parent_key="reading_id" parent_cardinality="1" child_cardinality="0..N" tooltip="odometer_readings.reading_id → tax_assessments.closing_reading_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_odometer_readings_reading_id" target="field_tax_assessments_closing_reading_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2055" y="888"/>
+                <mxPoint x="2055" y="1580"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_24" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_assessments_closing_reading_id">
+          <mxGeometry x="329" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_payments_owner_id" label="" kind="relationship" parent_entity="vehicle_owners" child_entity="payments" foreign_key="owner_id" parent_key="owner_id" parent_cardinality="1" child_cardinality="0..N" tooltip="vehicle_owners.owner_id → payments.owner_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_vehicle_owners_owner_id" target="field_payments_owner_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="450" y="478"/>
+                <mxPoint x="450" y="1326"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_25" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_payments_owner_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_payment_allocations_payment_id" label="" kind="relationship" parent_entity="payments" child_entity="payment_allocations" foreign_key="payment_id" parent_key="payment_id" parent_cardinality="1" child_cardinality="0..N" tooltip="payments.payment_id → payment_allocations.payment_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_payments_payment_id" target="field_payment_allocations_payment_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="550" y="1298"/>
+                <mxPoint x="550" y="1786"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_26" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_payments_payment_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_27" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_payment_allocations_payment_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <object id="rel_payment_allocations_case_id" label="" kind="relationship" parent_entity="tax_cases" child_entity="payment_allocations" foreign_key="case_id" parent_key="case_id" parent_cardinality="1" child_cardinality="0..N" tooltip="tax_cases.case_id → payment_allocations.case_id · 1 übergeordnete Datensätze je untergeordnetem Datensatz, 0..N untergeordnete je übergeordnetem Datensatz.">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeWidth=1.8;startArrow=oval;startSize=4;startFill=1;endArrow=oval;endSize=4;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=gap;jumpSize=6;orthogonalLoop=1;jettySize=auto;strokeColor=#547BAD;" edge="1" parent="1" source="field_tax_cases_case_id" target="field_payment_allocations_case_id">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="570" y="888"/>
+                <mxPoint x="570" y="1814"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="cardinality_28" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_tax_cases_case_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_29" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontStyle=1;align=right;verticalAlign=middle;spacing=0;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" parent="field_payment_allocations_case_id">
+          <mxGeometry x="-46" y="-12" width="38" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="role_opening" value="Anfang" style="edgeLabel;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;resizable=1;fontFamily=Arial;fontSize=13;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" connectable="0" parent="rel_tax_assessments_opening_reading_id">
+          <mxGeometry x="0" y="0" width="66" height="22" as="geometry" relative="1">
+            <mxPoint x="-33" y="92" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role_closing" value="Ende" style="edgeLabel;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;resizable=1;fontFamily=Arial;fontSize=13;fontStyle=1;labelBackgroundColor=#FFFFFF;fontColor=#204B85;" vertex="1" connectable="0" parent="rel_tax_assessments_closing_reading_id">
+          <mxGeometry x="0" y="0" width="66" height="22" as="geometry" relative="1">
+            <mxPoint x="-33" y="118" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cardinality_panel" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#F7FAFD;strokeColor=#D6E1EF;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1515" width="320" height="226" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_panel_title" value="LESEHILFE FÜR BEZIEHUNGEN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1533" width="280" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_legend_symbol_0" value="1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=19;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1560" width="62" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_legend_desc_0" value="Genau eins" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1560" width="215" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_legend_symbol_1" value="0..N" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=19;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1595" width="62" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_legend_desc_1" value="Null bis viele" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1595" width="215" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_legend_symbol_2" value="0..1*" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=19;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1630" width="62" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="cardinality_legend_desc_2" value="Während der Prüfung optional" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacing=0;fontColor=#204B85;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1630" width="215" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="centre_required_note" value="* Angenommene Zählerstände&#10;erfordern genau ein Prüfzentrum." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12.2;fontColor=#637A9B;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1674" width="282" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="revision_panel" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#F7FAFD;strokeColor=#D6E1EF;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1770" width="320" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="revision_panel_title" value="REVISIONSBEZÜGE" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#637A9B;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1787" width="280" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="revision_symbol" value="FK↺" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;spacing=0;fontColor=#516278;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1819" width="48" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="revision_legend" value="Verweis auf den PK dieser Tabelle" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12.2;fontColor=#637A9B;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="148" y="1819" width="235" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="revision_note" value="Jedes Feld supersedes_* verweist&#10;auf 0..1 frühere Datensätze.&#10;Die drei Rückbezüge stehen direkt am Feld." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12.2;fontColor=#637A9B;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1854" width="280" height="69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_rule" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#D6E1EF;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1980" width="2040" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_key" value="PK Primärschlüssel" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#A76A00;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1996" width="210" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_foreign" value="FK Fremdschlüssel" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#315BBA;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="1996" width="220" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_unique" value="UQ Eindeutiger Wert / Wertekombination" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#637A9B;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="545" y="1996" width="420" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_nullable" value="? Nullwert zulässig oder bedingt zulässig" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#637A9B;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="975" y="1996" width="420" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_summary" value="Ein Steuerfall verbindet eine Halterperiode mit einem Steuerjahr. Schätzungen, erteilte Bescheide und Zahlungen werden getrennt geführt." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#172E4D;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2037" width="2040" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_caveat" value="Die Beziehungen der Festsetzung beschreiben erteilte Bescheide. Versionsersetzung, Überschneidungsverbot und Zuordnungsgrenzen erfordern eigene Integritätsregeln." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=13;fontColor=#637A9B;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2069" width="2040" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer_version" value="MODELLENTWURF · DEUTSCHE FASSUNG" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12.5;fontColor=#637A9B;fontStyle=1;align=right;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="2101" width="560" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="level_external" value="" style="rounded=1;absoluteArcSize=1;arcSize=9;fillColor=#FFF2F4;strokeColor=#DFACB8;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="185" width="650" height="163"/>
+        </mxCell>
+        <mxCell id="level_external_title" value="Externe Ebene / Was sieht die jeweilige Rolle?" style="text;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=22;fontColor=#972F46;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="level_external">
+          <mxGeometry as="geometry" x="19" y="15" width="612" height="30"/>
+        </mxCell>
+        <mxCell id="level_external_body" value="Rote Feldmarkierungen zeigen zwei beispielhafte Benutzersichten.&#10;O = Portal für Fahrzeughalter. M = Ansicht des MOT-Prüfzentrums.&#10;O M = Beide Rollen sehen das Feld bei den für sie relevanten Datensätzen." style="text;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontColor=#253A49;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="level_external">
+          <mxGeometry as="geometry" x="19" y="51" width="612" height="95"/>
+        </mxCell>
+        <mxCell id="level_conceptual" value="" style="rounded=1;absoluteArcSize=1;arcSize=9;fillColor=#EFF5FC;strokeColor=#ABC1DF;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="751" y="185" width="650" height="163"/>
+        </mxCell>
+        <mxCell id="level_conceptual_title" value="Konzeptionelle Ebene / Was wird fachlich erfasst?" style="text;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=22;fontColor=#204B85;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="level_conceptual">
+          <mxGeometry as="geometry" x="19" y="15" width="612" height="30"/>
+        </mxCell>
+        <mxCell id="level_conceptual_body" value="Blaue Tabellenköpfe und Beziehungen zeigen die gemeinsamen Sachverhalte.&#10;Zu einem Fahrzeug können mehrere datierte Zählerstände vorliegen.&#10;Tabellennamen und die Kürzel PK, FK und UQ zeigen den logischen Entwurf." style="text;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontColor=#253A49;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="level_conceptual">
+          <mxGeometry as="geometry" x="19" y="51" width="612" height="95"/>
+        </mxCell>
+        <mxCell id="level_internal" value="" style="rounded=1;absoluteArcSize=1;arcSize=9;fillColor=#EDF7F1;strokeColor=#A3CCB8;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1422" y="185" width="698" height="163"/>
+        </mxCell>
+        <mxCell id="level_internal_title" value="Interne Ebene / Wie findet SQLite eine Ablesung?" style="text;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=22;fontColor=#1B644B;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="level_internal">
+          <mxGeometry as="geometry" x="19" y="15" width="660" height="30"/>
+        </mxCell>
+        <mxCell id="level_internal_body" value="SQLite speichert Datensätze auf Seiten der Datenbankdatei.&#10;Ein möglicher Index auf odometer_readings(vehicle_id, observed_at)&#10;beschleunigt die Suche nach Fahrzeug und Datum. Der Index dient hier als Beispiel." style="text;html=0;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontColor=#253A49;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="level_internal">
+          <mxGeometry as="geometry" x="19" y="51" width="660" height="95"/>
+        </mxCell>
+        <mxCell id="view_field_vehicle_owners_full_name" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_vehicle_owners_full_name">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_vehicle_owners_postal_address" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_vehicle_owners_postal_address">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_vehicles_registration_number" value="O M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_vehicles_registration_number">
+          <mxGeometry as="geometry" x="270" y="5" width="39" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_vehicle_types_code" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_vehicle_types_code">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_ownership_periods_valid_from_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_ownership_periods_valid_from_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_ownership_periods_valid_to_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_ownership_periods_valid_to_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_tax_years_label" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_tax_years_label">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_tax_rates_half_pence_per_mile" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_tax_rates_half_pence_per_mile">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_declarations_coverage_start_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_declarations_coverage_start_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_declarations_coverage_end_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_declarations_coverage_end_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_declarations_estimated_miles" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_declarations_estimated_miles">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_declarations_advance_due_pence" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_declarations_advance_due_pence">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_declarations_submitted_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_declarations_submitted_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_declarations_status" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_declarations_status">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_payments_direction" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_payments_direction">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_payments_amount_pence" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_payments_amount_pence">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_payments_paid_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_payments_paid_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_odometer_readings_observed_at" value="O M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_odometer_readings_observed_at">
+          <mxGeometry as="geometry" x="270" y="5" width="39" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_odometer_readings_odometer_miles" value="O M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_odometer_readings_odometer_miles">
+          <mxGeometry as="geometry" x="270" y="5" width="39" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_tax_assessments_period_start_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_tax_assessments_period_start_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_tax_assessments_period_end_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_tax_assessments_period_end_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_tax_assessments_final_tax_pence" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_tax_assessments_final_tax_pence">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_tax_assessments_assessed_at" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_tax_assessments_assessed_at">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_tax_assessments_status" value="O" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_tax_assessments_status">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_mot_centres_centre_ref" value="M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_mot_centres_centre_ref">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_mot_centres_name" value="M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_mot_centres_name">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_odometer_readings_reading_kind" value="M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_odometer_readings_reading_kind">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_odometer_readings_verification_status" value="M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_odometer_readings_verification_status">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+        <mxCell id="view_field_odometer_readings_evidence_ref" value="M" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#F9DAE0;strokeColor=none;fontColor=#972F46;fontFamily=Arial;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="field_odometer_readings_evidence_ref">
+          <mxGeometry as="geometry" x="286" y="5" width="23" height="18"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
