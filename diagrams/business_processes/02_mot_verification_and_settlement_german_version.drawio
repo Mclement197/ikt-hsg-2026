@@ -815,8 +815,8 @@
             <mxGeometry x="1135.16" y="639.59" width="148" height="42" as="geometry"/>
           </mxCell>
         </object>
-        <object id="sat-validate_pair-input" label="EINGABE&#10;Deklaration, Abrechnungsperiode,&#10;MOT-Anfangsstand und&#10;MOT-Endstand oder Fehlanzeige" kind="satellite" association_type="input" activity_id="validate_pair" full_value="Deklaration, Abrechnungsperiode, MOT-Anfangsstand und MOT-Endstand oder Fehlanzeige" tooltip="Deklaration, Abrechnungsperiode, MOT-Anfangsstand und MOT-Endstand oder Fehlanzeige">
-          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=10;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
+        <object id="sat-validate_pair-input" label="EINGABE&#10;Deklaration und Periode,&#10;MOT-Anfangsstand …" kind="satellite" association_type="input" activity_id="validate_pair" full_value="Deklaration, Abrechnungsperiode, MOT-Anfangsstand und MOT-Endstand oder Fehlanzeige" tooltip="Deklaration, Abrechnungsperiode, MOT-Anfangsstand und MOT-Endstand oder Fehlanzeige">
+          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
             <mxGeometry x="1763.66" y="626.59" width="167" height="68" as="geometry"/>
           </mxCell>
         </object>
@@ -855,8 +855,8 @@
             <mxGeometry x="729.16" y="945.01" width="148" height="42" as="geometry"/>
           </mxCell>
         </object>
-        <object id="sat-calculate-input" label="EINGABE&#10;Geprüfte Zählerstände,&#10;Deklaration und&#10;Fahrzeugtyp. Je Meile&#10;gelten 3 Pence für BEV und&#10;1,5 für PHEV." kind="satellite" association_type="input" activity_id="calculate" full_value="Geprüfte Zählerstände, Deklaration und Fahrzeugtyp. Je Meile gelten 3 Pence für BEV und 1,5 für PHEV." tooltip="Geprüfte Zählerstände, Deklaration und Fahrzeugtyp. Je Meile gelten 3 Pence für BEV und 1,5 für PHEV.">
-          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
+        <object id="sat-calculate-input" label="EINGABE&#10;Geprüfte Zählerstände,&#10;Deklaration und&#10;Fahrzeugtyp …" kind="satellite" association_type="input" activity_id="calculate" full_value="Geprüfte Zählerstände, Deklaration und Fahrzeugtyp. Je Meile gelten 3 Pence für BEV und 1,5 für PHEV." tooltip="Geprüfte Zählerstände, Deklaration und Fahrzeugtyp. Je Meile gelten 3 Pence für BEV und 1,5 für PHEV.">
+          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
             <mxGeometry x="1383.16" y="925.51" width="148" height="81" as="geometry"/>
           </mxCell>
         </object>
@@ -945,8 +945,8 @@
             <mxGeometry x="742.16" y="2276.61" width="148" height="42" as="geometry"/>
           </mxCell>
         </object>
-        <object id="sat-reconcile-input" label="EINGABE&#10;Endgültige Steuerfestsetzung,&#10;ADVANCE- und&#10;ADDITIONAL-Eingänge sowie&#10;bestätigte REFUND-Zahlungen" kind="satellite" association_type="input" activity_id="reconcile" full_value="Endgültige Steuerfestsetzung, ADVANCE- und ADDITIONAL-Eingänge sowie bestätigte REFUND-Zahlungen" tooltip="Endgültige Steuerfestsetzung, ADVANCE- und ADDITIONAL-Eingänge sowie bestätigte REFUND-Zahlungen">
-          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
+        <object id="sat-reconcile-input" label="EINGABE&#10;Endgültige Steuer,&#10;ADVANCE- und&#10;ADDITIONAL-Eingänge …" kind="satellite" association_type="input" activity_id="reconcile" full_value="Endgültige Steuerfestsetzung, ADVANCE- und ADDITIONAL-Eingänge sowie bestätigte REFUND-Zahlungen" tooltip="Endgültige Steuerfestsetzung, ADVANCE- und ADDITIONAL-Eingänge sowie bestätigte REFUND-Zahlungen">
+          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
             <mxGeometry x="1356.16" y="2263.61" width="162" height="68" as="geometry"/>
           </mxCell>
         </object>
@@ -1030,8 +1030,8 @@
             <mxGeometry x="2137" y="128" width="307" height="41" as="geometry"/>
           </mxCell>
         </object>
-        <object id="extended-validate_pair-risk" label="RISIKO&#10;Falsche Zählerstände belasten den&#10;falschen Halter mit den gefahrenen&#10;Meilen." kind="satellite" activity_id="validate_pair" association_type="risk" full_value="Falsche Zählerstände belasten den falschen Halter mit den gefahrenen Meilen." tooltip="Falsche Zählerstände belasten den falschen Halter mit den gefahrenen Meilen." link="data:page/id,p2-fad-2">
-          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=11;fontStyle=0;fontColor=#233C31;fillColor=#FDEBEB;strokeColor=#AD4A4A;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
+        <object id="extended-validate_pair-risk" label="RISIKO&#10;Fahrleistung dem falschen Halter&#10;zugeordnet" kind="satellite" activity_id="validate_pair" association_type="risk" full_value="Falsche Zählerstände belasten den falschen Halter mit den gefahrenen Meilen." tooltip="Falsche Zählerstände belasten den falschen Halter mit den gefahrenen Meilen." link="data:page/id,p2-fad-2">
+          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#233C31;fillColor=#FDEBEB;strokeColor=#AD4A4A;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
             <mxGeometry x="1284.16" y="703.59" width="205" height="58" as="geometry"/>
           </mxCell>
         </object>
@@ -1040,8 +1040,8 @@
             <mxGeometry relative="1" as="geometry"/>
           </mxCell>
         </object>
-        <object id="extended-reconcile-kpi" label="Kennzahl&#10;Abgeschlossene / festgesetzte Fälle&#10;zum Stichtag. Beispieldaten: 4 von 5&#10;(80 %)." kind="satellite" activity_id="reconcile" association_type="kpi" full_value="Abgeschlossene / festgesetzte Fälle zum Stichtag. Beispieldaten: 4 von 5 (80 %)." tooltip="Abgeschlossene / festgesetzte Fälle zum Stichtag. Beispieldaten: 4 von 5 (80 %)." link="data:page/id,p2-fad-5">
-          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=11;fontStyle=0;fontColor=#233C31;fillColor=#E3F2F4;strokeColor=#287985;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
+        <object id="extended-reconcile-kpi" label="Kennzahl&#10;Abgeschlossene Fälle / Fälle mit&#10;Festsetzung" kind="satellite" activity_id="reconcile" association_type="kpi" full_value="Abgeschlossene / festgesetzte Fälle zum Stichtag. Beispieldaten: 4 von 5 (80 %)." tooltip="Abgeschlossene / festgesetzte Fälle zum Stichtag. Beispieldaten: 4 von 5 (80 %)." link="data:page/id,p2-fad-5">
+          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#233C31;fillColor=#E3F2F4;strokeColor=#287985;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
             <mxGeometry x="1347.66" y="2196.61" width="205" height="58" as="geometry"/>
           </mxCell>
         </object>

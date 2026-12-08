@@ -535,8 +535,8 @@
             <mxGeometry x="1251.16" y="412.68" width="148" height="42" as="geometry"/>
           </mxCell>
         </object>
-        <object id="sat-p3_extract-input" label="EINGABE&#10;Abrechnungsjahr und Stichtag,&#10;Halterperioden, Fahrzeuge, Typen,&#10;Steuerfälle, Deklarationen,&#10;Festsetzungen und Zählerstände" kind="satellite" association_type="input" activity_id="p3_extract" full_value="Abrechnungsjahr und Stichtag, Halterperioden, Fahrzeuge, Typen, Steuerfälle, Deklarationen, Festsetzungen und Zählerstände" tooltip="Abrechnungsjahr und Stichtag, Halterperioden, Fahrzeuge, Typen, Steuerfälle, Deklarationen, Festsetzungen und Zählerstände">
-          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=9;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
+        <object id="sat-p3_extract-input" label="EINGABE&#10;Stichtag und Steuerjahr,&#10;Halterperioden, Fälle und&#10;Nachweise" kind="satellite" association_type="input" activity_id="p3_extract" full_value="Abrechnungsjahr und Stichtag, Halterperioden, Fahrzeuge, Typen, Steuerfälle, Deklarationen, Festsetzungen und Zählerstände" tooltip="Abrechnungsjahr und Stichtag, Halterperioden, Fahrzeuge, Typen, Steuerfälle, Deklarationen, Festsetzungen und Zählerstände">
+          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
             <mxGeometry x="1865.16" y="399.68" width="148" height="68" as="geometry"/>
           </mxCell>
         </object>
@@ -575,8 +575,8 @@
             <mxGeometry x="88.16" y="958.62" width="148" height="42" as="geometry"/>
           </mxCell>
         </object>
-        <object id="sat-p3_advance_query-input" label="EINGABE&#10;Erwartete Halter-Jahr-Segmente,&#10;Fahrzeugtypen, bis zum Stichtag eröffnete&#10;Fälle, erteilte Festsetzungen, zugehörige&#10;Stände sowie angenommene Schätzungen mit&#10;Gültigkeitszeiträumen" kind="satellite" association_type="input" activity_id="p3_advance_query" full_value="Erwartete Halter-Jahr-Segmente, Fahrzeugtypen, bis zum Stichtag eröffnete Fälle, erteilte Festsetzungen, zugehörige Stände sowie angenommene Schätzungen mit Gültigkeitszeiträumen" tooltip="Erwartete Halter-Jahr-Segmente, Fahrzeugtypen, bis zum Stichtag eröffnete Fälle, erteilte Festsetzungen, zugehörige Stände sowie angenommene Schätzungen mit Gültigkeitszeiträumen">
-          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=7;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
+        <object id="sat-p3_advance_query-input" label="EINGABE&#10;Halterperiode × Steuerjahr,&#10;Fälle und Nachweise" kind="satellite" association_type="input" activity_id="p3_advance_query" full_value="Erwartete Halter-Jahr-Segmente, Fahrzeugtypen, bis zum Stichtag eröffnete Fälle, erteilte Festsetzungen, zugehörige Stände sowie angenommene Schätzungen mit Gültigkeitszeiträumen" tooltip="Erwartete Halter-Jahr-Segmente, Fahrzeugtypen, bis zum Stichtag eröffnete Fälle, erteilte Festsetzungen, zugehörige Stände sowie angenommene Schätzungen mit Gültigkeitszeiträumen">
+          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
             <mxGeometry x="755.16" y="952.12" width="154" height="55" as="geometry"/>
           </mxCell>
         </object>
@@ -590,8 +590,8 @@
             <mxGeometry x="945.16" y="958.62" width="148" height="42" as="geometry"/>
           </mxCell>
         </object>
-        <object id="sat-p3_adjustment_query-input" label="EINGABE&#10;Erteilte Festsetzungen mit Jahr&#10;und erster&#10;Vorauszahlungsforderung je Fall" kind="satellite" association_type="input" activity_id="p3_adjustment_query" full_value="Erteilte Festsetzungen mit Jahr und erster Vorauszahlungsforderung je Fall" tooltip="Erteilte Festsetzungen mit Jahr und erster Vorauszahlungsforderung je Fall">
-          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=10;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
+        <object id="sat-p3_adjustment_query-input" label="EINGABE&#10;Festsetzungen, ursprüngliche&#10;Vorauszahlungsforderung" kind="satellite" association_type="input" activity_id="p3_adjustment_query" full_value="Erteilte Festsetzungen mit Jahr und erster Vorauszahlungsforderung je Fall" tooltip="Erteilte Festsetzungen mit Jahr und erster Vorauszahlungsforderung je Fall">
+          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
             <mxGeometry x="1581.16" y="952.12" width="154" height="55" as="geometry"/>
           </mxCell>
         </object>
@@ -605,8 +605,8 @@
             <mxGeometry x="475.16" y="1290.54" width="148" height="42" as="geometry"/>
           </mxCell>
         </object>
-        <object id="sat-p3_compile-input" label="EINGABE&#10;Jahr, Typ, Fahrzeugzahl, festgestellte&#10;oder geschätzte Meilen, erwartete&#10;Steuer (GBP), unvollständige&#10;Segmente, Bruttodifferenzen zur&#10;ursprünglichen Forderung sowie&#10;Angaben zu Abdeckung und Prüfung" kind="satellite" association_type="input" activity_id="p3_compile" full_value="Jahr, Typ, Fahrzeugzahl, festgestellte oder geschätzte Meilen, erwartete Steuer (GBP), unvollständige Segmente, Bruttodifferenzen zur ursprünglichen Forderung sowie Angaben zu Abdeckung und Prüfung" tooltip="Jahr, Typ, Fahrzeugzahl, festgestellte oder geschätzte Meilen, erwartete Steuer (GBP), unvollständige Segmente, Bruttodifferenzen zur ursprünglichen Forderung sowie Angaben zu Abdeckung und Prüfung">
-          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=8;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
+        <object id="sat-p3_compile-input" label="EINGABE&#10;Jahr und Typ, Fahrzeuge,&#10;Meilen, Steuer (GBP),&#10;Lücken, Bruttodifferenzen" kind="satellite" association_type="input" activity_id="p3_compile" full_value="Jahr, Typ, Fahrzeugzahl, festgestellte oder geschätzte Meilen, erwartete Steuer (GBP), unvollständige Segmente, Bruttodifferenzen zur ursprünglichen Forderung sowie Angaben zu Abdeckung und Prüfung" tooltip="Jahr, Typ, Fahrzeugzahl, festgestellte oder geschätzte Meilen, erwartete Steuer (GBP), unvollständige Segmente, Bruttodifferenzen zur ursprünglichen Forderung sowie Angaben zu Abdeckung und Prüfung">
+          <mxCell vertex="1" parent="context" style="html=0;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=12;fontColor=#243d4a;align=center;verticalAlign=middle;spacing=2;fillColor=#f0f2f4;strokeColor=#7b8790;strokeWidth=1.3;shadow=0;shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=16;perimeter=rectanglePerimeter;">
             <mxGeometry x="1133.16" y="1271.04" width="148" height="81" as="geometry"/>
           </mxCell>
         </object>
@@ -700,8 +700,8 @@
             <mxGeometry x="2066" y="128" width="307" height="41" as="geometry"/>
           </mxCell>
         </object>
-        <object id="extended-p3_check-risk" label="RISIKO&#10;Eine unvollständige Fahrzeuggruppe&#10;wird als vollständige Prognose&#10;veröffentlicht." kind="satellite" activity_id="p3_check" association_type="risk" full_value="Eine unvollständige Fahrzeuggruppe wird als vollständige Prognose veröffentlicht." tooltip="Eine unvollständige Fahrzeuggruppe wird als vollständige Prognose veröffentlicht." link="data:page/id,p3-fad-2">
-          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=11;fontStyle=0;fontColor=#233C31;fillColor=#FDEBEB;strokeColor=#AD4A4A;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
+        <object id="extended-p3_check-risk" label="RISIKO&#10;Fehlender Fall des Käufers&#10;verdeckt eine Datenlücke" kind="satellite" activity_id="p3_check" association_type="risk" full_value="Eine unvollständige Fahrzeuggruppe wird als vollständige Prognose veröffentlicht." tooltip="Eine unvollständige Fahrzeuggruppe wird als vollständige Prognose veröffentlicht." link="data:page/id,p3-fad-2">
+          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#233C31;fillColor=#FDEBEB;strokeColor=#AD4A4A;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
             <mxGeometry x="1863.66" y="594.2" width="205" height="58" as="geometry"/>
           </mxCell>
         </object>
@@ -710,8 +710,8 @@
             <mxGeometry relative="1" as="geometry"/>
           </mxCell>
         </object>
-        <object id="extended-p3_check-kpi" label="Kennzahl&#10;Unvollständige Perioden: bis zum Stichtag&#10;begonnene Halter-Jahr-Segmente ohne&#10;verwendbaren Steuerbetrag zählen." kind="satellite" activity_id="p3_check" association_type="kpi" full_value="Unvollständige Perioden: bis zum Stichtag begonnene Halter-Jahr-Segmente ohne verwendbaren Steuerbetrag zählen." tooltip="Unvollständige Perioden: bis zum Stichtag begonnene Halter-Jahr-Segmente ohne verwendbaren Steuerbetrag zählen." link="data:page/id,p3-fad-2">
-          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;fontColor=#233C31;fillColor=#E3F2F4;strokeColor=#287985;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
+        <object id="extended-p3_check-kpi" label="Kennzahl&#10;Unvollständige Halterperioden&#10;am Stichtag" kind="satellite" activity_id="p3_check" association_type="kpi" full_value="Unvollständige Perioden: bis zum Stichtag begonnene Halter-Jahr-Segmente ohne verwendbaren Steuerbetrag zählen." tooltip="Unvollständige Perioden: bis zum Stichtag begonnene Halter-Jahr-Segmente ohne verwendbaren Steuerbetrag zählen." link="data:page/id,p3-fad-2">
+          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#233C31;fillColor=#E3F2F4;strokeColor=#287985;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
             <mxGeometry x="1379.66" y="654.2" width="205" height="58" as="geometry"/>
           </mxCell>
         </object>

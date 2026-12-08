@@ -822,8 +822,8 @@
             <mxGeometry x="1850" y="128" width="307" height="41" as="geometry"/>
           </mxCell>
         </object>
-        <object id="extended-p1_reconcile-risk" label="RISIKO&#10;Ein ausstehender oder doppelt&#10;erfasster Eingang wird dem Halter&#10;gutgeschrieben." kind="satellite" activity_id="p1_reconcile" association_type="risk" full_value="Ein ausstehender oder doppelt erfasster Eingang wird dem Halter gutgeschrieben." tooltip="Ein ausstehender oder doppelt erfasster Eingang wird dem Halter gutgeschrieben." link="data:page/id,p1-fad-4">
-          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=11;fontStyle=0;fontColor=#233C31;fillColor=#FDEBEB;strokeColor=#AD4A4A;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
+        <object id="extended-p1_reconcile-risk" label="RISIKO&#10;Unbestätigter oder doppelt&#10;gebuchter Eingang" kind="satellite" activity_id="p1_reconcile" association_type="risk" full_value="Ein ausstehender oder doppelt erfasster Eingang wird dem Halter gutgeschrieben." tooltip="Ein ausstehender oder doppelt erfasster Eingang wird dem Halter gutgeschrieben." link="data:page/id,p1-fad-4">
+          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#233C31;fillColor=#FDEBEB;strokeColor=#AD4A4A;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
             <mxGeometry x="621.66" y="1970.07" width="205" height="58" as="geometry"/>
           </mxCell>
         </object>
@@ -832,8 +832,8 @@
             <mxGeometry relative="1" as="geometry"/>
           </mxCell>
         </object>
-        <object id="extended-p1_compare_coverage-kpi" label="Kennzahl&#10;Deckungsquote zum Stichtag = vollständig&#10;gedeckte positive Forderungen / geprüfte&#10;positive Forderungen." kind="satellite" activity_id="p1_compare_coverage" association_type="kpi" full_value="Deckungsquote zum Stichtag = vollständig gedeckte positive Forderungen / geprüfte positive Forderungen." tooltip="Deckungsquote zum Stichtag = vollständig gedeckte positive Forderungen / geprüfte positive Forderungen." link="data:page/id,p1-fad-4">
-          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=10;fontStyle=0;fontColor=#233C31;fillColor=#E3F2F4;strokeColor=#287985;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
+        <object id="extended-p1_compare_coverage-kpi" label="Kennzahl&#10;Vollständig gedeckte / geprüfte&#10;positive Forderungen" kind="satellite" activity_id="p1_compare_coverage" association_type="kpi" full_value="Deckungsquote zum Stichtag = vollständig gedeckte positive Forderungen / geprüfte positive Forderungen." tooltip="Deckungsquote zum Stichtag = vollständig gedeckte positive Forderungen / geprüfte positive Forderungen." link="data:page/id,p1-fad-4">
+          <mxCell vertex="1" parent="context" style="shape=rectangle;rounded=1;absoluteArcSize=1;arcSize=8;spacing=4;align=center;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#233C31;fillColor=#E3F2F4;strokeColor=#287985;strokeWidth=1.3;html=0;whiteSpace=wrap;fontFamily=Arial;">
             <mxGeometry x="1157.66" y="2059.48" width="205" height="58" as="geometry"/>
           </mxCell>
         </object>
