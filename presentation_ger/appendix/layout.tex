@@ -1,0 +1,45 @@
+% Native Vektortabellen auf demselben 1280 × 720-Raster wie die Hauptfolien.
+\newcommand{\DBKopf}[2]{%
+  \fill[Teal] (55,46) rectangle (91,50);
+  \node[anchor=base west,text=Teal,font=\Type{18}{22}\bfseries] at (103,54) {#1};
+  \node[anchor=base east,text=Muted,font=\Type{18}{22}\bfseries] at (1225,54) {#2};}
+\newcommand{\DBFuss}{%
+  \draw[Rule,line width=1\px] (55,654) -- (1225,654);
+  \node[anchor=base west,text=Muted,font=\Type{16}{20}] at (55,685)
+    {\href{https://github.com/Mclement197/ikt-hsg-2026/blob/605cbeda667203568e21ff7c326a8a371bffa172/database/electromobility.db}%
+      {IKT Fall A\quad /\quad database/electromobility.db}};
+  \node[anchor=base east,text=Teal,font=\Type{16}{20}\bfseries] at (1225,685)
+    {\hyperlink{mock-A00}{Tabellenverzeichnis}};}
+\newcommand{\DBIndexKopf}[2]{%
+  \DBKopf{Implementierung in SQLite}{A00}
+  \Text{55}{78}{1170}{\Type{49}{55}\bfseries}{Die Datenbank hinter den fünf Abrechnungen}
+  \Text{55}{149}{1170}{\Type{24}{29}}{#1 Datensätze in #2 Tabellen. Jede der fünf Abrechnungen auf
+    Folie~\hyperlink{abrechnungen}{\pageref*{abrechnungen}} greift auf mehrere Tabellen zu.}
+  \Text{55}{585}{1170}{\Type{20}{24}\color{Muted}}{Eine Tabelle auswählen, um ihre gespeicherten
+    Datensätze zu sehen. NULL kennzeichnet in SQL einen fehlenden Wert.}}
+\newcommand{\DBGruppe}[3]{%
+  \fill[Teal] (#1,#2-33) rectangle (#1+562,#2-31);
+  \node[anchor=base west,font=\Type{23}{27}\bfseries] at (#1,#2) {#3};
+  \node[anchor=base east,text=Muted,font=\Type{16}{20}\bfseries] at (#1+552,#2) {Zeilen};}
+\newcommand{\DBEintrag}[5]{%
+  \node[anchor=base west,font=\Type{19}{22}\ttfamily] at (#1,#2) {%
+    \hyperlink{mock-#3}{\makebox[552\px][l]{#4\hfill\textbf{#5}}}};}
+\newcommand{\DBTabellenkopf}[5]{%
+  \DBKopf{#1}{#2}
+  \node[anchor=base west,font=\Type{48}{52}\ttfamily\bfseries] at (55,120) {#3};
+  \node[anchor=base west,font=\Type{25}{29}\bfseries] at (55,166) {#4};
+  \node[anchor=base east,text=Muted,font=\Type{19}{23}] at (1225,164) {#5};
+  \fill[Night] (55,202) rectangle (1225,254);}
+\newcommand{\DBZeilen}[2]{% Anzahl und Höhe der Zeilen
+  \foreach \zeile in {1,...,#1}{
+    \ifodd\zeile\relax\colorlet{Zeilenfarbe}{white}\else\colorlet{Zeilenfarbe}{Stripe}\fi
+    \fill[Zeilenfarbe] (55,{254+(\zeile-1)*#2}) rectangle (1225,{254+\zeile*#2});
+    \draw[Grid,line width=.8\px] (55,{254+\zeile*#2}) -- (1225,{254+\zeile*#2});}}
+\newcommand{\DBSpalte}[5]{% x, Schriftgrösse, Zeilenhöhe, Original-Spaltenname, Werte
+  \pgfmathsetmacro{\kopfgrad}{.86*#2}
+  \node[anchor=base west,text=white,font=\Type{\kopfgrad}{#2}\ttfamily\bfseries] at (#1,235) {#4};
+  \foreach \wert [count=\zeile from 0] in {#5}{
+    \node[anchor=base west,font=\Type{#2}{#2}\ttfamily] at (#1,{254+(\zeile+.5)*#3+.32*#2}) {\wert};}}
+\newcommand{\DBHinweis}[2]{%
+  \fill[Teal] (55,#1) rectangle (59,#1+35);
+  \Text{72}{#1+3}{1150}{\Type{18}{21}\color{Muted}}{#2}}

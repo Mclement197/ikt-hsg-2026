@@ -1,0 +1,232 @@
+% Aus database/electromobility.db; erneuern mit make_mock_data.py.
+\input{appendix/layout}
+\begin{frame}[plain,noframenumbering,label=mock-A00]
+\begin{SlideCanvas}
+\DBIndexKopf{63}{13}
+\DBGruppe{55}{251}{Zulassung und Halterschaft}
+\DBEintrag{55}{281}{A01}{vehicle\_owners}{5}
+\DBEintrag{55}{307}{A02}{vehicle\_types}{2}
+\DBEintrag{55}{333}{A03}{vehicles}{4}
+\DBEintrag{55}{359}{A04}{ownership\_periods}{5}
+\DBGruppe{655}{251}{Steuergrundlagen und Selbstdeklarationen}
+\DBEintrag{655}{281}{A05}{tax\_years}{1}
+\DBEintrag{655}{307}{A06}{tax\_rates}{2}
+\DBEintrag{655}{333}{A07}{tax\_cases}{5}
+\DBEintrag{655}{359}{A08}{declarations}{5}
+\DBGruppe{55}{432}{Nachweise und Steuerfestsetzung}
+\DBEintrag{55}{462}{A10}{mot\_centres}{4}
+\DBEintrag{55}{488}{A11}{odometer\_readings}{9}
+\DBEintrag{55}{514}{A13}{tax\_assessments}{5}
+\DBGruppe{655}{432}{Zahlungen}
+\DBEintrag{655}{462}{A15}{payments}{8}
+\DBEintrag{655}{488}{A16}{payment\_allocations}{8}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A01]
+\begin{SlideCanvas}
+\DBTabellenkopf{Zulassung und Halterschaft}{A01}{vehicle\_owners}{Alle gespeicherten Spalten}{5 Zeilen / 3 Quellspalten}
+\DBZeilen{5}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{owner\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{336.30}{23.00}{46.00}{full\_name}{{Alice Example},{Ben Example},{Clara Example},{Daniel Example},{Emma Example}}
+\DBSpalte{703.85}{23.00}{46.00}{postal\_address}{{1 Example Road, London},{2 Example Road, Manchester},{3 Example Road, Bristol},{4 Example Road, Leeds},{5 Example Road, Birmingham}}
+\DBHinweis{509}{Die Beispieldaten umfassen fünf registrierte Halter. Über die owner\_id verweisen weitere Tabellen auf dieselbe Person.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A02]
+\begin{SlideCanvas}
+\DBTabellenkopf{Zulassung und Halterschaft}{A02}{vehicle\_types}{Alle gespeicherten Spalten}{2 Zeilen / 3 Quellspalten}
+\DBZeilen{2}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{vehicle\_type\_id}{{1},{2}}
+\DBSpalte{414.68}{23.00}{46.00}{code}{{BEV},{PHEV}}
+\DBSpalte{639.54}{23.00}{46.00}{description}{{Battery electric vehicle},{Plug-in hybrid electric vehicle}}
+\DBHinweis{371}{Zwei Codes unterscheiden reine Elektrofahrzeuge (BEV) und Plug-in-Hybride (PHEV).}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A03]
+\begin{SlideCanvas}
+\DBTabellenkopf{Zulassung und Halterschaft}{A03}{vehicles}{Alle gespeicherten Spalten}{4 Zeilen / 3 Quellspalten}
+\DBZeilen{4}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{vehicle\_id}{{1},{2},{3},{4}}
+\DBSpalte{401.62}{23.00}{46.00}{registration\_number}{{DEMO001},{DEMO002},{DEMO003},{DEMO004}}
+\DBSpalte{843.04}{23.00}{46.00}{vehicle\_type\_id}{{1},{1},{2},{2}}
+\DBHinweis{463}{Vier Fahrzeuge sind registriert. Alices und Bens Halterperioden verweisen auf dasselbe Fahrzeug.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A04]
+\begin{SlideCanvas}
+\DBTabellenkopf{Zulassung und Halterschaft}{A04}{ownership\_periods}{Alle gespeicherten Spalten}{5 Zeilen / 5 Quellspalten}
+\DBZeilen{5}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{ownership\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{261.81}{23.00}{46.00}{vehicle\_id}{{1},{1},{2},{3},{4}}
+\DBSpalte{432.88}{23.00}{46.00}{owner\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{580.22}{23.00}{46.00}{valid\_from\_at}{{2027-06-01T00:00:00Z},{2029-01-01T00:00:00Z},{2027-08-01T00:00:00Z},{2028-01-01T00:00:00Z},{2028-03-01T00:00:00Z}}
+\DBSpalte{908.61}{23.00}{46.00}{valid\_to\_at}{{2029-01-01T00:00:00Z},{NULL},{NULL},{NULL},{NULL}}
+\DBHinweis{509}{Bei Fahrzeug 1 endet Alices Periode genau dann, wenn Bens beginnt. NULL als Endzeitpunkt kennzeichnet eine offene Periode.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A05]
+\begin{SlideCanvas}
+\DBTabellenkopf{Steuergrundlagen und Selbstdeklarationen}{A05}{tax\_years}{Alle gespeicherten Spalten}{1 Zeile / 4 Quellspalten}
+\DBZeilen{1}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{tax\_year\_id}{{1}}
+\DBSpalte{295.26}{23.00}{46.00}{label}{{2028/29}}
+\DBSpalte{489.57}{23.00}{46.00}{starts\_at}{{2028-04-01T00:00:00Z}}
+\DBSpalte{863.29}{23.00}{46.00}{ends\_at}{{2029-04-01T00:00:00Z}}
+\DBHinweis{325}{Der Endzeitpunkt ist ausgeschlossen. Das Abrechnungsjahr 2028/29 reicht vom 1. April 2028 bis einschliesslich 31. März 2029.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A06]
+\begin{SlideCanvas}
+\DBTabellenkopf{Steuergrundlagen und Selbstdeklarationen}{A06}{tax\_rates}{Alle gespeicherten Spalten}{2 Zeilen / 4 Quellspalten}
+\DBZeilen{2}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{tax\_rate\_id}{{1},{2}}
+\DBSpalte{323.90}{23.00}{46.00}{vehicle\_type\_id}{{1},{2}}
+\DBSpalte{628.26}{23.00}{46.00}{tax\_year\_id}{{1},{1}}
+\DBSpalte{885.16}{23.00}{46.00}{half\_pence\_per\_mile}{{6},{3}}
+\DBHinweis{371}{Steuersätze sind in halben Pence je Meile gespeichert. Die Werte 6 und 3 entsprechen 3 bzw. 1,5 Pence je Meile.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A07]
+\begin{SlideCanvas}
+\DBTabellenkopf{Steuergrundlagen und Selbstdeklarationen}{A07}{tax\_cases}{Alle gespeicherten Spalten}{5 Zeilen / 4 Quellspalten}
+\DBZeilen{5}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{case\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{284.57}{23.00}{46.00}{ownership\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{561.47}{23.00}{46.00}{tax\_year\_id}{{1},{1},{1},{1},{1}}
+\DBSpalte{826.51}{23.00}{46.00}{created\_at}{{2028-04-01T08:00:00Z},{2029-01-01T08:00:00Z},{2028-04-01T08:00:00Z},{2028-04-01T08:00:00Z},{2028-04-01T08:00:00Z}}
+\DBHinweis{509}{Jeder Steuerfall verbindet eine Halterperiode mit einem Abrechnungsjahr. Durch den Halterwechsel hat DEMO001 zwei Steuerfälle.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A08]
+\begin{SlideCanvas}
+\DBTabellenkopf{Steuergrundlagen und Selbstdeklarationen}{A08}{declarations}{Gültigkeitszeitraum und geschätzte Fahrleistung}{5 Zeilen / 11 Quellspalten / Teil 1 von 2}
+\DBZeilen{5}{46.00}
+\DBSpalte{67.00}{21.26}{46.00}{declaration\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{244.61}{21.26}{46.00}{case\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{345.41}{21.26}{46.00}{revision\_no}{{1},{1},{1},{1},{1}}
+\DBSpalte{490.10}{21.26}{46.00}{coverage\_start\_at}{{2028-04-01T00:00:00Z},{2029-01-01T00:00:00Z},{2028-04-01T00:00:00Z},{2028-04-01T00:00:00Z},{2028-04-01T00:00:00Z}}
+\DBSpalte{769.26}{21.26}{46.00}{coverage\_end\_at}{{2029-04-01T00:00:00Z},{2029-04-01T00:00:00Z},{2029-04-01T00:00:00Z},{2029-04-01T00:00:00Z},{2029-04-01T00:00:00Z}}
+\DBSpalte{1048.42}{21.26}{46.00}{estimated\_miles}{{10000},{5000},{10000},{8000},{10000}}
+\DBHinweis{509}{Jede Zeile enthält die eingereichte Fahrleistungsschätzung für einen Steuerfall. Die geschuldete Vorauszahlung wird in ganzen Pence gespeichert.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A09]
+\begin{SlideCanvas}
+\DBTabellenkopf{Steuergrundlagen und Selbstdeklarationen}{A09}{declarations}{Vorauszahlung und frühere Fassungen}{5 Zeilen / 11 Quellspalten / Teil 2 von 2}
+\DBZeilen{5}{46.00}
+\DBSpalte{67.00}{19.97}{46.00}{declaration\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{235.28}{19.97}{46.00}{tax\_rate\_id}{{1},{1},{1},{2},{2}}
+\DBSpalte{372.64}{19.97}{46.00}{advance\_due\_pence}{{30000},{15000},{30000},{12000},{15000}}
+\DBSpalte{571.83}{19.97}{46.00}{submitted\_at}{{2028-04-01T09:00:00Z},{2029-01-01T10:00:00Z},{2028-04-01T09:00:00Z},{2028-04-01T09:00:00Z},{2028-04-01T09:00:00Z}}
+\DBSpalte{835.50}{19.97}{46.00}{status}{{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED}}
+\DBSpalte{955.36}{19.97}{46.00}{supersedes\_declaration\_id}{{NULL},{NULL},{NULL},{NULL},{NULL}}
+\DBHinweis{509}{Jede Zeile enthält die eingereichte Fahrleistungsschätzung für einen Steuerfall. Die geschuldete Vorauszahlung wird in ganzen Pence gespeichert.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A10]
+\begin{SlideCanvas}
+\DBTabellenkopf{Nachweise und Steuerfestsetzung}{A10}{mot\_centres}{Alle gespeicherten Spalten}{4 Zeilen / 4 Quellspalten}
+\DBZeilen{4}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{mot\_centre\_id}{{1},{2},{3},{4}}
+\DBSpalte{278.56}{23.00}{46.00}{centre\_ref}{{CENTRE-01},{CENTRE-02},{CENTRE-03},{CENTRE-04}}
+\DBSpalte{460.04}{23.00}{46.00}{name}{{North Verification Centre},{West Verification Centre},{East Verification Centre},{South Verification Centre}}
+\DBSpalte{862.32}{23.00}{46.00}{postal\_address}{{1 Test Lane, London},{2 Test Lane, Bristol},{3 Test Lane, Leeds},{4 Test Lane, Birmingham}}
+\DBHinweis{463}{In den Beispieldaten verweist jede Ablesung über mot\_centre\_id auf ein zugelassenes Prüfzentrum.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A11]
+\begin{SlideCanvas}
+\DBTabellenkopf{Nachweise und Steuerfestsetzung}{A11}{odometer\_readings}{Fahrzeug, Ablesung und Zählerstand}{9 Zeilen / 11 Quellspalten / Teil 1 von 2}
+\DBZeilen{9}{36.00}
+\DBSpalte{67.00}{22.67}{36.00}{reading\_id}{{1},{2},{3},{4},{5},{6},{7},{8},{9}}
+\DBSpalte{207.99}{22.67}{36.00}{vehicle\_id}{{1},{1},{1},{2},{2},{3},{3},{4},{4}}
+\DBSpalte{348.99}{22.67}{36.00}{mot\_centre\_id}{{1},{1},{1},{2},{2},{3},{3},{4},{4}}
+\DBSpalte{525.08}{22.67}{36.00}{observed\_at}{{2028-04-01T00:00:00Z},{2029-01-01T00:00:00Z},{2029-04-01T00:00:00Z},{2028-04-01T00:00:00Z},{2029-04-01T00:00:00Z},{2028-04-01T00:00:00Z},{2029-04-01T00:00:00Z},{2028-04-01T00:00:00Z},{2029-04-01T00:00:00Z}}
+\DBSpalte{821.15}{22.67}{36.00}{odometer\_miles}{{20000},{26000},{32000},{15000},{25000},{30000},{40000},{10000},{22000}}
+\DBSpalte{1008.94}{22.67}{36.00}{reading\_kind}{{MOT},{HANDOVER},{PERIOD\_BOUNDARY},{MOT},{PERIOD\_BOUNDARY},{MOT},{PERIOD\_BOUNDARY},{MOT},{PERIOD\_BOUNDARY}}
+\DBHinweis{603}{Ablesung 2 ist der gemeinsame Übergabestand von 26\,000 Meilen. Er ist der Endstand der ersten und der Anfangsstand der zweiten Festsetzung.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A12]
+\begin{SlideCanvas}
+\DBTabellenkopf{Nachweise und Steuerfestsetzung}{A12}{odometer\_readings}{Prüfung und Herkunft des Nachweises}{9 Zeilen / 11 Quellspalten / Teil 2 von 2}
+\DBZeilen{9}{36.00}
+\DBSpalte{67.00}{18.32}{36.00}{reading\_id}{{1},{2},{3},{4},{5},{6},{7},{8},{9}}
+\DBSpalte{185.55}{18.32}{36.00}{verification\_status}{{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED},{ACCEPTED}}
+\DBSpalte{389.20}{18.32}{36.00}{evidence\_ref}{{MOT-101},{SALE-101},{END-101},{MOT-201},{END-201},{MOT-301},{END-301},{MOT-401},{END-401}}
+\DBSpalte{526.66}{18.32}{36.00}{recorded\_at}{{2028-04-01T00:05:00Z},{2029-01-01T00:05:00Z},{2029-04-01T00:05:00Z},{2028-04-01T00:05:00Z},{2029-04-01T00:05:00Z},{2028-04-01T00:05:00Z},{2029-04-01T00:05:00Z},{2028-04-01T00:05:00Z},{2029-04-01T00:05:00Z}}
+\DBSpalte{770.55}{18.32}{36.00}{verified\_at}{{2028-04-01T00:10:00Z},{2029-01-01T00:10:00Z},{2029-04-01T00:10:00Z},{2028-04-01T00:10:00Z},{2029-04-01T00:10:00Z},{2028-04-01T00:10:00Z},{2029-04-01T00:10:00Z},{2028-04-01T00:10:00Z},{2029-04-01T00:10:00Z}}
+\DBSpalte{1014.44}{18.32}{36.00}{supersedes\_reading\_id}{{NULL},{NULL},{NULL},{NULL},{NULL},{NULL},{NULL},{NULL},{NULL}}
+\DBHinweis{603}{Ablesung 2 ist der gemeinsame Übergabestand von 26\,000 Meilen. Er ist der Endstand der ersten und der Anfangsstand der zweiten Festsetzung.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A13]
+\begin{SlideCanvas}
+\DBTabellenkopf{Nachweise und Steuerfestsetzung}{A13}{tax\_assessments}{Steuerfall und zugehörige Zählerstände}{5 Zeilen / 12 Quellspalten / Teil 1 von 2}
+\DBZeilen{5}{46.00}
+\DBSpalte{67.00}{23.00}{46.00}{assessment\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{262.00}{23.00}{46.00}{case\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{385.79}{23.00}{46.00}{revision\_no}{{1},{1},{1},{1},{1}}
+\DBSpalte{557.06}{23.00}{46.00}{opening\_reading\_id}{{1},{2},{4},{6},{8}}
+\DBSpalte{811.40}{23.00}{46.00}{closing\_reading\_id}{{2},{3},{5},{7},{9}}
+\DBSpalte{1065.74}{23.00}{46.00}{tax\_rate\_id}{{1},{1},{1},{2},{2}}
+\DBHinweis{509}{Festsetzung 1 endet mit Ablesung 2. Festsetzung 2 beginnt mit derselben Ablesung. Die endgültige Steuer beträgt je Halter 18\,000 Pence (£180).}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A14]
+\begin{SlideCanvas}
+\DBTabellenkopf{Nachweise und Steuerfestsetzung}{A14}{tax\_assessments}{Zeitraum, Betrag und Status der Festsetzung}{5 Zeilen / 12 Quellspalten / Teil 2 von 2}
+\DBZeilen{5}{46.00}
+\DBSpalte{67.00}{15.08}{46.00}{assessment\_id}{{1},{2},{3},{4},{5}}
+\DBSpalte{192.18}{15.08}{46.00}{period\_start\_at}{{2028-04-01T00:00:00Z},{2029-01-01T00:00:00Z},{2028-04-01T00:00:00Z},{2028-04-01T00:00:00Z},{2028-04-01T00:00:00Z}}
+\DBSpalte{397.17}{15.08}{46.00}{period\_end\_at}{{2029-01-01T00:00:00Z},{2029-04-01T00:00:00Z},{2029-04-01T00:00:00Z},{2029-04-01T00:00:00Z},{2029-04-01T00:00:00Z}}
+\DBSpalte{602.17}{15.08}{46.00}{final\_tax\_pence}{{18000},{18000},{30000},{15000},{18000}}
+\DBSpalte{742.91}{15.08}{46.00}{assessed\_at}{{2029-01-01T09:00:00Z},{2029-04-02T09:00:00Z},{2029-04-02T09:00:00Z},{2029-04-02T09:00:00Z},{2029-04-02T09:00:00Z}}
+\DBSpalte{947.91}{15.08}{46.00}{status}{{ISSUED},{ISSUED},{ISSUED},{ISSUED},{ISSUED}}
+\DBSpalte{1026.21}{15.08}{46.00}{supersedes\_assessment\_id}{{NULL},{NULL},{NULL},{NULL},{NULL}}
+\DBHinweis{509}{Festsetzung 1 endet mit Ablesung 2. Festsetzung 2 beginnt mit derselben Ablesung. Die endgültige Steuer beträgt je Halter 18\,000 Pence (£180).}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A15]
+\begin{SlideCanvas}
+\DBTabellenkopf{Zahlungen}{A15}{payments}{Alle gespeicherten Spalten}{8 Zeilen / 7 Quellspalten}
+\DBZeilen{8}{40.50}
+\DBSpalte{67.00}{20.82}{40.50}{payment\_id}{{1},{2},{3},{4},{5},{6},{7},{8}}
+\DBSpalte{198.45}{20.82}{40.50}{owner\_id}{{1},{2},{3},{4},{5},{1},{2},{4}}
+\DBSpalte{308.40}{20.82}{40.50}{direction}{{IN},{IN},{IN},{IN},{IN},{OUT},{IN},{IN}}
+\DBSpalte{429.11}{20.82}{40.50}{amount\_pence}{{30000},{15000},{30000},{12000},{15000},{12000},{3000},{3000}}
+\DBSpalte{582.04}{20.82}{40.50}{paid\_at}{{2028-04-01T10:00:00Z},{2029-01-01T11:00:00Z},{2028-04-01T10:00:00Z},{2028-04-01T10:00:00Z},{2028-04-01T10:00:00Z},{2029-01-02T10:00:00Z},{2029-04-03T10:00:00Z},{2029-04-03T10:00:00Z}}
+\DBSpalte{855.92}{20.82}{40.50}{source\_system}{{DemoBank},{DemoBank},{DemoBank},{DemoBank},{DemoBank},{DemoBank},{DemoBank},{DemoBank}}
+\DBSpalte{1019.60}{20.82}{40.50}{external\_reference}{{TX-001},{TX-002},{TX-003},{TX-004},{TX-005},{TX-006},{TX-007},{TX-008}}
+\DBHinweis{603}{Die Zahlungsrichtung wird getrennt vom Betrag gespeichert. Zahlung 6 ist die Erstattung von £120 an Alice.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}
+\begin{frame}[plain,noframenumbering,label=mock-A16]
+\begin{SlideCanvas}
+\DBTabellenkopf{Zahlungen}{A16}{payment\_allocations}{Alle gespeicherten Spalten}{8 Zeilen / 5 Quellspalten}
+\DBZeilen{8}{40.50}
+\DBSpalte{67.00}{23.00}{40.50}{allocation\_id}{{1},{2},{3},{4},{5},{6},{7},{8}}
+\DBSpalte{301.00}{23.00}{40.50}{payment\_id}{{1},{2},{3},{4},{5},{6},{7},{8}}
+\DBSpalte{499.40}{23.00}{40.50}{case\_id}{{1},{2},{3},{4},{5},{1},{2},{4}}
+\DBSpalte{662.19}{23.00}{40.50}{allocated\_pence}{{30000},{15000},{30000},{12000},{15000},{12000},{3000},{3000}}
+\DBSpalte{919.92}{23.00}{40.50}{allocation\_reference}{{ALLOC-001},{ALLOC-002},{ALLOC-003},{ALLOC-004},{ALLOC-005},{ALLOC-006},{ALLOC-007},{ALLOC-008}}
+\DBHinweis{603}{Eine Zuordnung verbindet eine Bankzahlung mit einem Steuerfall. Emma sind £150 Vorauszahlung zugeordnet. £30 sind noch offen.}
+\DBFuss
+\end{SlideCanvas}
+\end{frame}

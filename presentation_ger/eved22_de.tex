@@ -1,0 +1,560 @@
+% Build from presentation_ger/: latexmk -r build/latexmkrc eved22_de.tex
+\documentclass[aspectratio=169,10pt,xcolor=table,usepdftitle=false]{beamer}
+\usepackage{lmodern,fontspec}
+\usefonttheme{professionalfonts}
+\IfFontExistsTF{TeX Gyre Heros}
+  {\setsansfont{TeX Gyre Heros}}
+  {\setsansfont{Latin Modern Sans}}
+\setmonofont[BoldFont=lmmonolt10-bold.otf]{lmmono10-regular.otf}
+\usepackage{graphicx,tabularx,tikz,fancyvrb}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{assets/eved22/}}
+\input{assets/eved22/layout}
+\input{assets/eved22/diagram-style}
+\input{assets/eved22/readers}
+\input{assets/eved22/models/views}
+\input{assets/eved22/model-layouts}
+\input{assets/architecture}
+\title{Die britische Meilensteuer für Elektrofahrzeuge}
+\subtitle{Entwurf eines Informationssystems}
+\author{Mathis Clément}
+\institute{HSG · IKT · Fall A}
+\date{}
+\hypersetup{pdftitle={Die britische Meilensteuer für Elektrofahrzeuge},
+  pdfauthor={Mathis Clément},pdfsubject={HSG IKT · Fall A: Elektromobilität},
+  pdflang={de-CH},pdfdisplaydoctitle=true,pdfborder={0 0 0}}
+\hyphenpenalty=10000
+\begin{document}
+\frenchspacing
+
+% 01 · Die britische Meilensteuer für Elektrofahrzeuge
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \RoadBackdrop
+  \Text{53}{50}{556}{\Type{16}{20}\bfseries\color{LightText}}%
+    {HSG\quad /\quad INFORMATIONS- UND KOMMUNIKATIONSTECHNOLOGIEN}
+  \Text{49}{201}{565}{\Type{55}{64}\bfseries\color{white}}%
+    {Die britische\\Meilensteuer für\\Elektrofahrzeuge}
+  \fill[Lime] (54,412) rectangle (129,416);
+  \Text{53}{459}{553}{\Type{29}{36}\color{LightText}}{\insertsubtitle}
+  \Text{53}{653}{555}{\Type{19}{25}\color{LightText}}{\insertauthor\quad /\quad\insertinstitute}
+\end{SlideCanvas}
+\end{frame}
+
+\QuestionDivider{Projektumfang und Grundannahmen}
+
+% 03 · Was umfasst das Projekt?
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Projektumfang}{Was umfasst das Projekt?}
+  \Text{54}{210}{460}{\LabelFont\color{Teal}}{Projektziel}
+  \Text{54}{257}{456}{\Type{32}{40}\bfseries}{Die Steuerbehörde soll die streckenabhängige Abgabe festsetzen, je Fahrzeughalter abrechnen und der Behördenleitung die Ergebnisse zur Verfügung stellen.}
+  \draw[Rule,line width=1\px] (553,197) -- (553,651);
+  \foreach \id/\col/\y/\heading/\outcome in {
+    P1/Teal/214/{Selbstdeklaration und Vorauszahlung}/{Geschuldete Vorauszahlung und tatsächliche Zahlungseingänge erfassen.},
+    P2/Rust/359/{Prüfung und Schlussabrechnung}/{Die Steuer jedes Halters anhand der geprüften Fahrleistung abrechnen.},
+    P3/Blue/504/{Berichtswesen für die Behördenleitung}/{Kennzahlen für die Einnahmen- und Personalplanung bereitstellen.}}{
+    \node[anchor=base west,font=\Type{25}{30}\bfseries,text=Ink] at (590,\y+20)
+      {\makebox[52\px][l]{\textcolor{\col}{\id}}\heading};
+    \Text{642}{\y+38}{580}{\BodyFont\color{Muted}}{\outcome}}
+  \draw[Rule,line width=1\px] (590,320) -- (1224,320) (590,465) -- (1224,465);
+\end{SlideCanvas}
+\end{frame}
+
+% 04 · Berechnung der Abgabe
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Grundannahmen}{Berechnung der Abgabe}
+  \Assumption{204}{Gemeinsames Abrechnungsjahr}{Alle Beispielfälle betreffen den Zeitraum vom 1. April 2028 bis zum 31. März 2029 (2028/29).}
+  \Assumption{350}{Feste Steuersätze}{Reine Elektrofahrzeuge (BEV): 3 Pence je Meile. Plug-in-Hybride (PHEV): 1,5 Pence je Meile.}
+  \Assumption{496}{Vorauszahlung auf geschätzte Fahrleistung}{Der Halter schätzt die Fahrleistung und leistet dafür eine Vorauszahlung. Für die endgültige Steuer zählen die geprüften Meilen.}
+  \AssumptionPhoto{s03-charging-port.jpg}
+\end{SlideCanvas}
+\end{frame}
+
+% 05 · Nachweis der Fahrleistung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Grundannahmen}{Nachweis der Fahrleistung}
+  \Assumption{204}{Geprüfte Zählerstände}{Ein zugelassenes Prüfzentrum erfasst Anfangs- und Endstand. Fehlt ein brauchbarer Nachweis, bleibt der Fall offen.}
+  \Assumption{350}{Datenschutz}{Die Behörde benötigt die gefahrene Strecke. GPS-Positionen und Fahrtrouten werden nicht erhoben.}
+  \Assumption{496}{Vergleichbare Zählerstände}{Beide Ablesungen stammen vom selben Zähler. Zwischen den Ablesungen wurde er weder ersetzt noch zurückgesetzt.}
+  \AssumptionPhoto{s04-instrument-cluster.jpg}
+\end{SlideCanvas}
+\end{frame}
+
+% 06 · Halterwechsel und Steuerpflicht
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Grundannahmen}{Halterwechsel und Steuerpflicht}
+  \Assumption{204}{Halterwechsel melden}{Verkäufer, Käufer, Fahrzeug und Übergabedatum angeben. Ein zugelassenes Prüfzentrum bestätigt den Zählerstand bei der Übergabe.}
+  \Assumption{350}{Ein steuerpflichtiger Halter je Periode}{Der Halter schuldet die Abgabe für die in seiner Periode gefahrenen Meilen, unabhängig davon, wer gefahren ist.}
+  \Assumption{496}{Lückenlose Abgrenzung}{Derselbe Zählerstand beendet die Periode des Verkäufers und eröffnet die des Käufers. Jede Meile wird genau einmal abgerechnet.}
+  \AssumptionPhoto{s05-key-handover.jpg}
+\end{SlideCanvas}
+\end{frame}
+
+\QuestionDivider{Modellierung der Geschäftsprozesse}
+\subsection{P1 · Selbstdeklaration und Vorauszahlung}
+
+% 08 · Selbstdeklaration und Vorauszahlung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{P1 · Wertschöpfungskette}{Selbstdeklaration und Vorauszahlung}{\SourcePage{\PoneModel}{p1-value-chain}{\ChainPDF}{1}}
+  \ChainOne
+\end{SlideCanvas}
+\end{frame}
+
+% 09 · Selbstdeklaration und Vorauszahlung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \ProcessSlide{Teal}{P1 · Ereignisgesteuerte Prozesskette}{Selbstdeklaration und Vorauszahlung}{p1}{\PoneModel}
+\end{SlideCanvas}
+\end{frame}
+
+% 10 · Zuständigkeiten nach RASCI
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \PoneTitle{Zuständigkeiten nach RASCI}
+  \RasciTable{
+    \RoleRow{white}{Fahrleistungsschätzung einreichen}{Fahrzeughalter}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Selbstdeklaration prüfen}{Sachbearbeitung Steuern}{Leitung Steuerabteilung}{\NoRole}{Fachstelle Zulassung}{\NoRole}
+    \RoleRow{white}{Vorauszahlung anfordern}{Sachbearbeitung Steuern}{\NoRole}{\NoRole}{\NoRole}{Fahrzeughalter}
+    \RoleRow{Stripe}{Bestätigte Zahlungseingänge abgleichen}{Sachbearbeitung Finanzen}{Leitung Finanzteam}{Sachbearbeitung Steuern}{\NoRole}{\NoRole}
+    \RoleRow{white}{Halter über Restbetrag informieren}{Sachbearbeitung Steuern}{\NoRole}{\NoRole}{\NoRole}{Fahrzeughalter}}
+\end{SlideCanvas}
+\end{frame}
+\subsection{P2 · Prüfung der Fahrleistung und Schlussabrechnung}
+
+% 11 · Prüfung der Fahrleistung und Schlussabrechnung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Rust}{P2 · Wertschöpfungskette}{Prüfung der Fahrleistung und Schlussabrechnung}{\SourcePage{\PtwoModel}{p2-value-chain}{\ChainPDF}{2}}
+  \ChainTwo
+\end{SlideCanvas}
+\end{frame}
+
+% 12 · Prüfung der Fahrleistung und Schlussabrechnung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \ProcessSlide{Rust}{P2 · Ereignisgesteuerte Prozesskette}{Prüfung der Fahrleistung und Schlussabrechnung}{p2}{\PtwoModel}
+\end{SlideCanvas}
+\end{frame}
+
+% 13 · Zuständigkeiten nach RASCI
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \PtwoTitle{Zuständigkeiten nach RASCI}
+  \RasciTable{
+    \RoleRow{white}{Ergebnis der Abschlussprüfung erfassen}{Prüfperson}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Verkäufer, Käufer, Datum und Zählerstand prüfen}{Sachbearbeitung Steuern}{Leitung Steuerabteilung}{Zugelassenes Prüfzentrum}{\NoRole}{\NoRole}
+    \RoleRow{white}{Anfangs- und Endstand prüfen}{Sachbearbeitung Steuern}{Leitung Steuerabteilung}{Zugelassenes Prüfzentrum}{Fachstelle Zulassung}{\NoRole}
+    \RoleRow{Stripe}{Nachforderung ausstellen}{Sachbearbeitung Steuern}{\NoRole}{\NoRole}{\NoRole}{Fahrzeughalter}
+    \RoleRow{white}{Verbleibenden Saldo abgleichen}{Sachbearbeitung Finanzen}{Leitung Finanzteam}{\NoRole}{\NoRole}{\NoRole}}
+\end{SlideCanvas}
+\end{frame}
+\subsection{P3 · Berichtswesen und Planung}
+
+% 14 · Berichtswesen und Planung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Blue}{P3 · Wertschöpfungskette}{Berichtswesen und Planung}{\SourcePage{\PthreeModel}{p3-value-chain}{\ChainPDF}{3}}
+  \ChainThree
+\end{SlideCanvas}
+\end{frame}
+
+% 15 · Berichtswesen und Planung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \ProcessSlide{Blue}{P3 · Ereignisgesteuerte Prozesskette}{Berichtswesen und Planung}{p3}{\PthreeModel}
+\end{SlideCanvas}
+\end{frame}
+
+% 16 · Zuständigkeiten nach RASCI
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \PthreeTitle{Zuständigkeiten nach RASCI}
+  \RasciTable{
+    \RoleRow{white}{Daten der Abrechnungsperiode auslesen}{Fachperson Berichtswesen}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Abdeckung und Datenqualität prüfen}{Fachperson Controlling}{Leitung Controlling}{Fachperson Berichtswesen}{\shortstack{Quelldaten-\\verantwortliche}}{Behördenleitung}
+    \RoleRow{white}{Endgültige Steuer je Fahrzeugtyp prognostizieren}{Fachperson Berichtswesen}{\NoRole}{\NoRole}{\NoRole}{\NoRole}
+    \RoleRow{Stripe}{Bericht für die Behördenleitung prüfen}{Berichtsprüfer der Behördenleitung}{Behördenleitung}{\NoRole}{Controlling}{\NoRole}
+    \RoleRow{white}{Einnahmen und Personalbedarf planen}{Behördenleitung}{\NoRole}{Fachperson Berichtswesen}{\NoRole}{\NoRole}}
+\end{SlideCanvas}
+\end{frame}
+\subsection{Geschäftsprozesse in der Anwendung}
+
+% 17 · Drei interaktive Portale
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Geschäftsprozesse in der Anwendung}{Drei interaktive Portale}
+  \foreach \x/\proc/\col/\heading/\image/\folder in {
+    54/P1/Teal/{Fahrleistung deklarieren}/p1-portal/P1_Declaration_Portal,
+    452/P2/Rust/{Fahrleistung prüfen und abrechnen}/p2-portal/P2_Settlement_Portal,
+    850/P3/Blue/{Berichten und planen}/p3-portal/P3_Reporting_Portal}{
+    \begin{scope}[shift={(\x,0)}]
+      \Text{0}{204}{374}{\Type{26}{31}\bfseries\color{\col}}{\proc}
+      \Text{0}{255}{374}{\Type{27}{31}\bfseries}{\heading}
+      \node[anchor=north west] at (0,328) {\includegraphics[width=374\px]{portals/\image-de.png}};
+      \draw[Rule,line width=1\px] (0,328) rectangle (374,560);
+      \Text{0}{604}{205}{\Type{22}{27}\bfseries\color{\col}}{%
+        \href{run:../diagrams/business_processes/\folder/index.html}{\underline{Lokales Portal (EN)}}}
+      \Text{225}{607}{149}{\Type{19}{24}\color{\col}}{%
+        \href{https://github.com/Mclement197/ikt-hsg-2026/tree/main/diagrams/business_processes/\folder}{\underline{Quellcode (EN)}}}
+    \end{scope}}
+\end{SlideCanvas}
+\end{frame}
+
+\QuestionDivider{Entity-Relationship-Modell (ERM)}
+
+% 19 · Entity-Relationship-Modell
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \def\entityPrefix{er}
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \CompactHeader{Teal}{Datenmodellierung}{Entity-Relationship-Modell}{%
+    \ModelButton{/S /GoTo /D (er-vehicle-owners)}{Tabelle vergrössern}\hspace{8\px}%
+    \SourcePage{er_diagram/ikt-proposed-er-diagram_german_version}{ev-tax-er}{er-project-model-de.pdf}{1}}
+  \ProjectedER
+  \EntityRegions
+  \node[anchor=north west,font=\Type{15}{18}\bfseries,text=Teal] at (18,524) {13 Tabellen · 21 Fremdschlüssel};
+  \Text{18}{552}{228}{\Type{16.5}{20}}{\textbf{PK} = Primärschlüssel\\\textbf{FK} = Fremdschlüssel\\
+    \textbf{FK*} = Verweis auf eine frühere Fassung (3 Bezüge)\\\textbf{UQ} = eindeutig\\\textbf{?} = Nullwert zulässig}
+\end{SlideCanvas}
+\end{frame}
+
+% 20 · Ein Zählerstand auf drei Ebenen
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \def\entityPrefix{ansi}
+  \setlength{\XeTeXLinkMargin}{0pt}
+  \CompactHeader{Blue}{ANSI-SPARC}{Ein Zählerstand auf drei Ebenen}{%
+    \ModelButton{/S /GoTo /D (ansi-odometer-readings)}{Zählerstand vergrössern}\hspace{8\px}%
+    \SourcePage{er_diagram/EV-Tax-ER-ANSI-SPARC_german_version}{ev-tax-er}{ansi-sparc-de.pdf}{1}}
+  \AnsiDrawing
+  \AnsiRegions
+  \LevelNote{371}{RoleBadgeInk}{Externe Ebene · Benutzersichten}{Rosa Markierungen zeigen, wer das Feld sieht: Fahrzeughalter (O), MOT-Prüfzentrum (M) oder beide (O M).}
+  \LevelNote{478}{AnsiBlue}{Konzeptionelle Ebene · Datenmodell}{Ein Fahrzeug kann mehrere datierte Zählerstände haben. Jede Steuerfestsetzung verwendet zwei davon.}
+  \LevelNote{585}{Teal}{Interne Ebene · Zugriff in SQLite}{SQLite speichert Datensätze auf Datenbankseiten. Ein Index erleichtert die Suche nach geprüften Zählerständen anhand von Fahrzeug und Zeitpunkt.}
+\end{SlideCanvas}
+\end{frame}
+
+% 21 · Was muss die Datenbank unterstützen?
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Anforderungsanalyse}{Was muss die Datenbank unterstützen?}
+  \draw[Teal,line width=3\px] (54,201) -- (1224,201);
+  \draw[Rule,line width=1\px] (54,350) -- (1224,350) (54,499) -- (1224,499);
+  \foreach \y/\heading/\question/\answer in {
+    223/{Informationsbedarf}/{Welchen Informationsbedarf wollen die Benutzer mit der Datenbank decken?}/
+      {Halter benötigen ihren Saldo. Die Sachbearbeitung braucht Halterperiode, Zählerstände, Steuersatz und Vorauszahlung. Die Behördenleitung benötigt die erwarteten Einnahmen und den Abrechnungsaufwand.},
+    372/{Operationen und Abfragen}/{Wie soll die Datenbank genutzt werden? Welche Anfragen sollen möglich sein?}/
+      {Halter melden Schätzungen, Prüfzentren erfassen Zählerstände und die Sachbearbeitung rechnet Fälle ab. Die Analyse gruppiert die Steuer nach Jahr und Fahrzeugtyp sowie die Abrechnungsdifferenzen nach Jahr.},
+    521/{Berichte}/{Welche Berichte werden benötigt?}/
+      {Die Schlussabrechnung zeigt dem Halter die Berechnung und den Zahlungssaldo. Der Bericht für die Behördenleitung zeigt erwartete Einnahmen, Nachforderungen, Erstattungen und Datenlücken.}}{
+    \Text{54}{\y}{500}{\Type{30}{36}\bfseries}{\heading}
+    \Text{54}{\y+50}{495}{\BodyFont\color{Muted}}{\question}
+    \Text{571}{\y+1}{653}{\Type{21}{25}}{\answer}}
+\end{SlideCanvas}
+\end{frame}
+
+\QuestionDivider{Implementierung der Datenbank und Abbildung der Geschäftsvorfälle}
+
+% 23 · Codds 12 Anforderungen an relationale Datenbanken
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{Beurteilung der Datenbank}{\Type{22}{26}Codds 12 Anforderungen an relationale Datenbanken}{\textbf{B} = belegt · \textbf{T} = teilweise belegt · \textbf{N} = nicht umgesetzt}
+  \draw[Rule,line width=1\px] (640,88) -- (640,685);
+  \Finding{43}{86}{B}{Teal}{01 · Informationsregel}{Fahrleistung, festgesetzte Steuer und Zahlungen stehen in benannten Tabellenspalten.}
+  \Finding{43}{188}{B}{Teal}{02 · Garantierter Zugriff}{Tabelle, Ablese-ID und Spaltenname bestimmen einen Zählerstand eindeutig.}
+  \Finding{43}{290}{B}{Teal}{03 · Systematische Behandlung von Nullwerten}{Bei fehlenden Nachweisen liefert die Prognose NULL. Null Meilen sind dagegen ein bekannter Wert.}
+  \Finding{43}{392}{B}{Teal}{04 · Dynamisches Online-Dictionary}{Eine Abfrage von \texttt{sqlite\_schema} zeigt Tabellen, Sichten und Indizes.}
+  \Finding{43}{494}{T}{Rust}{05 · Umfassende, vollständige Auswertungssprache}{SQL unterstützt Datenoperationen und Transaktionen. GRANT und REVOKE stehen in SQLite nicht zur Verfügung.}
+  \Finding{43}{596}{N}{Slate}{06 · View-Update}{Im Prototyp ermöglicht kein INSTEAD OF-Trigger das Schreiben über eine Sicht.}
+  \Finding{665}{86}{B}{Teal}{07 · High-Level-Insert, -Update und -Delete}{Ein INSERT, UPDATE oder DELETE kann mehrere Zeilen betreffen.}
+  \Finding{665}{188}{B}{Teal}{08 · Physische Datenunabhängigkeit}{Ein Index lässt sich ändern, ohne die Berichtsabfrage umzuschreiben.}
+  \Finding{665}{290}{T}{Rust}{09 · Logische Datenunabhängigkeit}{Eine Sicht kapselt Tabellenverknüpfungen. Einige Berichte greifen direkt auf Basistabellen zu.}
+  \Finding{665}{392}{B}{Teal}{10 · Integritätsunabhängigkeit}{Fremdschlüssel verhindern ungültige Verweise. Trigger verhindern überlappende Halterperioden.}
+  \Finding{665}{494}{N}{Slate}{11 · Verteilungsunabhängigkeit}{Alle Tabellen liegen lokal. Eine Verteilung auf mehrere Standorte ist nicht umgesetzt.}
+  \Finding{665}{596}{N}{Slate}{12 · Unterwanderungsverbot}{Bei direktem Schreibzugriff lässt sich die Fremdschlüsselprüfung deaktivieren.}
+\end{SlideCanvas}
+\end{frame}
+
+% 24 · Fachliche Anforderungen an Datenbanken
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{Beurteilung der Datenbank}{Fachliche Anforderungen an Datenbanken}{\textbf{B} = belegt · \textbf{T} = teilweise belegt}
+  \Text{44}{79}{1170}{\Type{24}{29}\color{Muted}}{Was die fünf Geschäftsvorfälle belegen und welche Fragen offenbleiben.}
+  \Finding{44}{151}{T}{Rust}{Logische und physische Datenunabhängigkeit}{Sichten kapseln Verknüpfungen, Indizes lassen sich ändern. Bei Zugriff auf Basisspalten kann eine Migration nötig werden.}
+  \Finding{44}{286}{B}{Teal}{Datenintegrität}{Jeder Steuerfall braucht eine bestehende Halterperiode. Zwei Halterperioden desselben Fahrzeugs dürfen sich nicht überschneiden.}
+  \Finding{44}{421}{T}{Rust}{Geschwindigkeit}{Die Suche nach Fahrzeug und Datum nutzt einen Index. Der Durchsatz im landesweiten Betrieb ist ungeprüft.}
+  \Finding{44}{556}{B}{Teal}{Flexibilität}{Dieselben Daten liefern eine Einnahmenprognose sowie getrennte Fallzahlen für Nachforderungen und Erstattungen.}
+  \draw[Rule,line width=1\px] (640,143) -- (640,680);
+  \Finding{667}{151}{T}{Rust}{Datensicherheit}{Berichte greifen lesend zu. Der Neuaufbau wurde geprüft. Die Wiederherstellung aus einer Sicherung des laufenden Betriebs ist ungeprüft.}
+  \Finding{667}{286}{T}{Rust}{Datenschutz}{Fahrtrouten und GPS-Positionen werden nicht gespeichert. Die beispielhaften Benutzersichten setzen keine Zugriffsrechte durch.}
+  \Finding{667}{421}{B}{Teal}{Benutzerfreundlichkeit}{Die Portale zeigen den aktuellen Prozessschritt und die zu berichtigenden Eingabefelder.}
+\end{SlideCanvas}
+\end{frame}
+
+% 25 · Fünf Geschäftsvorfälle der Schlussabrechnung
+\begin{frame}[plain,label=abrechnungen]
+\begin{SlideCanvas}
+  \Header{Implementierung in SQLite}{Fünf Geschäftsvorfälle der Schlussabrechnung}
+  \Text{54}{188}{1172}{\LabelFont\color{Teal}}{Eine Zeile je Fall aus P2 · Abrechnungsjahr 2028/29}
+  \node[anchor=north west,font=\Type{19}{23}] at (54,230) {%
+    \begin{tabularx}{1172\px}{|L{82}|L{171}|N{211}|N{167}|N{145}|Z|H}
+      \rowcolor{Night}\TableHead{Halter} & \TableHead{Fahrzeug} & \TableHead{\mbox{Geprüfte Fahrleistung} (Meilen)} & \TableHead{Ursprüngliche Vorauszahlung} & \TableHead{Endgültige Steuer} & \TableHead{Abrechnungsergebnis} \EndRow{69}{28}
+      \rowcolor{TealWash}\textbf{Alice} & DEMO001 · BEV & 6\,000 & £300 & £180 & £120 erstattet \EndRow{55}{22}
+      \rowcolor{TealWash}\textbf{Ben} & DEMO001 · BEV & 6\,000 & £150 & £180 & £30 nachbezahlt \EndRow{55}{22}
+      \rowcolor{white}\textbf{Clara} & DEMO002 · BEV & 10\,000 & £300 & £300 & Kein Ausgleich erforderlich \EndRow{55}{22}
+      \rowcolor{Stripe}\textbf{Daniel} & DEMO003 · PHEV & 10\,000 & £120 & £150 & £30 nachbezahlt \EndRow{55}{22}
+      \rowcolor{white}\textbf{Emma} & DEMO004 · PHEV & 12\,000 & £150 & £180 & £30 Nachforderung offen \EndRow{55}{22}
+    \end{tabularx}};
+  \draw[Teal,line width=2\px] (51,300) -- (46,300) -- (46,411) -- (51,411);
+  \fill[TealWash] (54,609) rectangle (74,629);
+  \Text{90}{604}{1115}{\Type{23}{29}}{\textbf{Fünf Abrechnungen für vier Fahrzeuge.} Bei DEMO001 verwenden Alice und Ben denselben Übergabestand von 26\,000 Meilen.}
+\end{SlideCanvas}
+\end{frame}
+
+\QuestionDivider{SQL-Abfragen und Datenanalyse}
+
+% 27 · Erwartete Steuer nach Abrechnungsjahr und Fahrzeugtyp
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Teal}{Abfrage 1 · Einnahmen}{Erwartete Steuer nach Abrechnungsjahr und Fahrzeugtyp}{\href{run:../database/queries/expected_revenue.sql}{\texttt{expected\_revenue.sql}}}
+  \SQLReader{Revenue}{expected_revenue}{Je Halterperiode zählt die festgesetzte Steuer oder eine zulässige Schätzung. Fehlt für ein Segment ein brauchbarer Nachweis, wird für die betroffene Gruppe keine Gesamtsumme ausgewiesen.}
+\end{SlideCanvas}
+\end{frame}
+
+% 28 · Nachforderungen und Erstattungen nach Abrechnungsjahr
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \CompactHeader{Blue}{Abfrage 2 · Arbeitsaufwand}{Nachforderungen und Erstattungen nach Abrechnungsjahr}{\href{run:../database/queries/additional_tax.sql}{\texttt{additional\_tax.sql}}}
+  \SQLReader{Adjustments}{additional_tax}{Die Abfrage vergleicht die festgesetzte Steuer mit der ersten angenommenen Vorauszahlungsforderung. Nachforderungen und Erstattungen werden getrennt gezählt und summiert.}
+\end{SlideCanvas}
+\end{frame}
+
+% 29 · Abfrageergebnisse für die Planung
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Berichtswesen für die Behördenleitung}{Abfrageergebnisse für die Planung}
+  \Text{54}{178}{1172}{\Type{20}{24}\bfseries\color{Teal}}{Erwartete endgültige Steuer · Stand am 4. April 2029}
+  \node[anchor=north west,font=\Type{17.5}{20}] at (54,214) {%
+    \begin{tabularx}{1172\px}{|L{153}|Z|N{120}|N{145}|N{196}|N{205}|H}
+      \rowcolor{Teal}\TableHead{Abrechnungsjahr} & \TableHead{Fahrzeugtyp} & \TableHead{Fahrzeuge} & \TableHead{Meilen} & \TableHead{Erwartete Steuer} & \TableHead{Unvollständige Segmente} \EndRow{46}{18}
+      \rowcolor{white}2028/29 & BEV & 2 & 22\,000 & £660 & 0 \EndRow{44}{17}
+      \rowcolor{Stripe}2028/29 & PHEV & 2 & 22\,000 & £330 & 0 \EndRow{44}{17}
+    \end{tabularx}};
+  \Text{54}{382}{1172}{\Type{20}{24}\bfseries\color{Blue}}{Nachforderungen und Erstattungen brutto · Abrechnungsjahr 2028/29}
+  \node[anchor=north west,font=\Type{17.5}{20}] at (54,419) {%
+    \begin{tabularx}{1172\px}{|Z|N{142}|N{176}|N{133}|N{154}|N{112}|N{145}|H}
+      \rowcolor{Blue}\TableHead{Abrechnungsjahr} & \TableHead{Fälle mit Festsetzung} & \TableHead{Nachforderungsfälle} & \TableHead{Erstattungsfälle} &
+        \TableHead{Nachforderungen} & \TableHead{Erstattungen} & \TableHead{Fehlende Forderungen¹} \EndRow{61}{24}
+      \rowcolor{white}2028/29 & 5 & 3 & 1 & £90 & £120 & 0 \EndRow{46}{18}
+    \end{tabularx}};
+  \Text{54}{538}{1172}{\Type{16}{19}\color{Muted}}{¹ Ursprüngliche Vorauszahlungsforderungen}
+  \fill[Night] (54,563) rectangle (1226,661);
+  \node[anchor=west,font=\Type{22}{27},text=white] at (75,612) {%
+    {\Type{23}{27}\bfseries\color{Lime}\parbox[t]{270\px}{\raggedright
+      Fazit für die\\Behördenleitung}}%
+    \parbox[t]{860\px}{\raggedright
+      £990 Steuer sind festgesetzt. Vier Fälle verursachen Abrechnungen\\
+      über insgesamt £210 brutto. Nach Verrechnung ergibt sich eine Differenz von −£30.}};
+\end{SlideCanvas}
+\end{frame}
+
+\QuestionDivider{Unternehmensarchitektur: Risiken und Architekturprinzipien}
+
+% 31 · Vom Prototyp zur Soll-Architektur
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Unternehmensarchitektur}{Vom Prototyp zur Soll-Architektur}
+  \OperatingArchitecture
+  \EATakeaway{Zuerst die Datenverantwortung klären und die operative Verarbeitung prüfen. Bei steigender Last das Berichtswesen vom operativen Betrieb trennen.}
+\end{SlideCanvas}
+\end{frame}
+
+% 32 · Steuerfälle auch bei hoher Berichtslast bearbeiten
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Unternehmensarchitektur}{\Type{40}{47}Steuerfälle auch bei hoher Berichtslast bearbeiten}
+  \EARationale{Jährliche Deklarationsspitzen und aufwendige Berichte beanspruchen gleichzeitig die Datenbank.}{Berichtswesen und operative Verarbeitung trennen.}
+  \filldraw[fill=Stripe,draw=Rule,line width=1\px] (54,253) rectangle (1226,372);
+  \filldraw[fill=white,draw=Rule,line width=1\px] (54,436) rectangle (1226,610);
+  \draw[Rule,line width=1\px] (240,268) -- (240,357) (240,455) -- (240,591);
+  \node[anchor=west,align=left,font=\Type{24}{29}\bfseries] at (71,313) {Operative\\Verarbeitung};
+  \node[anchor=west,font=\Type{22}{26}\bfseries,text=Blue] at (71,523) {Berichtswesen};
+
+  \node[ea component,minimum width=223\px,minimum height=73\px] (owner) at (389,313)
+    {Halter reicht\\Selbstdeklaration ein};
+  \node[ea component,minimum width=294\px,minimum height=73\px] (posting) at (734,313)
+    {Behörde erfasst Festsetzung\\oder Zahlung};
+  \node[ea store,minimum width=244\px,minimum height=73\px] (operational) at (1078,313)
+    {Operative Datenbank};
+  \draw[ea flow] (owner.east) -- (posting.west);
+  \draw[ea flow] (posting.east) -- (operational.west);
+
+  \node[ea store,minimum width=223\px,minimum height=80\px] (snapshot) at (389,523)
+    {Datenabzug\\zum Stichtag};
+  \node[ea component,minimum width=326\px,minimum height=55\px,font=\Type{21}{25}\bfseries]
+    (revenue) at (733,480) {Erwartete Steuereinnahmen};
+  \node[ea component,minimum width=326\px,minimum height=55\px,font=\Type{21}{25}\bfseries]
+    (adjustment) at (733,566) {Nachforderungen und\\Erstattungen};
+  \node[ea component,draw=Blue,minimum width=250\px,minimum height=85\px] (report) at (1078,523)
+    {Bericht für die\\Behördenleitung\\[4\px]{\Type{18.5}{22}\mdseries Stand am 4. April 2029}};
+  \draw[ea flow] (operational.south) -- (1078,407) -- (389,407) -- (snapshot.north);
+  \node[ea label] at (734,390) {Daten zum Berichtsstichtag aktualisieren};
+  \draw[ea wire] (snapshot.east) -- (539,523) (539,480) -- (539,566);
+  \draw[ea flow] (539,480) -- (revenue.west);
+  \draw[ea flow] (539,566) -- (adjustment.west);
+  \draw[ea wire] (revenue.east) -- (924,480) -- (924,566) -- (adjustment.east);
+  \draw[ea flow] (924,523) -- (report.west);
+  \EATakeaway{Die Behörde kann Zahlungen weiterverarbeiten, während die Behördenleitung den Datenstand zum Stichtag auswertet.}
+\end{SlideCanvas}
+\end{frame}
+
+% 33 · Wer verantwortet welche Daten?
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Unternehmensarchitektur}{Wer verantwortet welche Daten?}
+  \EARationale{Treffen Zulassungsdaten und Prüfnachweise zu unterschiedlichen Zeiten ein, kann die Behörde die Abgabe dem falschen Halter belasten.}{Für jeden Sachverhalt eine verbindliche Datenquelle festlegen. Daten über standardisierte, versionierte Schnittstellen austauschen.}
+  \foreach \x/\organisation/\fact in {
+      54/{DVLA}/{Zugelassenes Fahrzeug und eingetragener Halter},
+      451/{Zugelassenes Prüfzentrum}/{Datierter, geprüfter Zählerstand},
+      848/{Steuerbehörde}/{Steuerfestsetzung und Abrechnungsentscheid}}{
+    \draw[Teal,line width=2\px] (\x,260) -- (\x+378,260);
+    \Text{\x}{274}{378}{\Type{25}{30}\bfseries}{\organisation}
+    \Text{\x}{315}{378}{\Type{21}{26}\color{Muted}}{\fact}}
+
+  \Text{54}{382}{880}{\Type{19}{23}\bfseries\color{Teal}}{DEMO001 · Zählerstand in Meilen}
+  \foreach \x/\miles/\reading in {156/{20\,000}/{Anfangsstand},
+      640/{26\,000}/{geprüfter Übergabestand},1124/{32\,000}/{Endstand}}{
+    \node[font=\Type{32}{37}\bfseries] at (\x,438) {\miles\ Meilen};
+    \node[font=\Type{21}{25},text=Muted] at (\x,473) {\reading};}
+  \draw[Ink,line width=3.2\px] (156,509) -- (1124,509);
+  \draw[Ink,line width=3.2\px] (156,500) -- (156,518) (1124,500) -- (1124,518);
+  \fill[Teal] (640,509) circle[radius=10.5\px];
+  \node[font=\Type{21}{25}\bfseries] at (640,540) {1. Januar 2029};
+  \filldraw[fill=TealWash,draw=Rule,line width=1\px] (156,564) rectangle (640,609);
+  \filldraw[fill=Stripe,draw=Rule,line width=1\px] (640,564) rectangle (1124,609);
+  \node[font=\Type{24}{29}\bfseries] at (398,586.5) {Alice · 6\,000 Meilen};
+  \node[font=\Type{24}{29}\bfseries] at (882,586.5) {Ben · 6\,000 Meilen};
+  \EATakeaway{Ein geprüfter Übergabestand beendet Alices Halterperiode und eröffnet Bens Halterperiode.}
+\end{SlideCanvas}
+\end{frame}
+
+% 34 · Zugriff auf Personen- und Finanzdaten begrenzen
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{Unternehmensarchitektur}{Zugriff auf Personen- und Finanzdaten begrenzen}
+  \EARationale{Mit der Zahl der Benutzer und Partnerorganisationen steigt das Risiko unberechtigter Zugriffe.}{Nur erforderliche Daten erheben. Jede Rolle erhält genau die Zugriffsrechte, die ihre Aufgabe erfordert.}
+  \Text{54}{254}{800}{\Type{28}{34}\bfseries}{Welche Informationen braucht die jeweilige Rolle?}
+  \node[anchor=east,text=Teal,font=\Type{19}{23}\bfseries] at (1226,269) {Vorgeschlagene Benutzersichten};
+  \RolePanel{54}{Prüfzentrum}{Nachweis der Ablesung}
+    {\RoleField{140}{Fahrzeug}{DEMO001}\RoleField{186}{Übergabedatum}{1. Januar 2029}}
+    {Geprüfter Zählerstand}{26\,000 Meilen}
+  \RolePanel{453}{Sachbearbeitung Steuern}{Alices Schlussabrechnung}
+    {\RoleField{140}{Geleistete Vorauszahlung}{£300}\RoleField{186}{Endgültige Steuer}{£180}}
+    {Erstattung an Alice}{£120}
+  \RolePanel{852}{Behördenleitung}{Übersicht 2028/29}
+    {\RoleField{128}{Fälle mit Festsetzung}{5}\RoleField{166}{Festgesetzte Steuer}{£990}%
+     \RoleField{204}{Nachforderungen}{£90}}
+    {Erstattungen insgesamt · 1 Fall}{£120}
+  \EATakeaway{Das Prüfzentrum sieht den Zählerstand, die Sachbearbeitung die einzelne Abrechnung und die Behördenleitung die verdichteten Zahlen.}
+\end{SlideCanvas}
+\end{frame}
+
+\QuestionDivider{Reflexion der eigenen Nutzung von KI-Werkzeugen}
+
+% 36 · Wie ich KI eingesetzt und was ich selbst gestaltet habe
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{KI-Nutzung und persönliche Reflexion}{\Type{38}{45}Wie ich KI eingesetzt und was ich selbst gestaltet habe}
+  \draw[Rule,line width=1\px] (640,177) -- (640,491);
+  \Text{54}{177}{554}{\Type{30}{36}\bfseries}{Wofür ich KI eingesetzt habe}
+  \Text{670}{177}{557}{\Type{30}{36}\bfseries}{Was ich selbst entschieden habe}
+  \foreach \x/\y/\statement in {
+    54/231/{Ich nutzte KI, um den Fall zu verstehen, das Thema zu recherchieren und Grundannahmen zu entwickeln. Die meisten ersten Annahmen stammten von der KI.},
+    54/329/{Die KI erstellte alle draw.io-Dateien. Dadurch sparte ich Zeit beim Zeichnen und Überarbeiten der detaillierten Diagramme.},
+    54/425/{KI half mir beim Aufbau und bei der Formulierung der Präsentation.},
+    670/231/{Ich sichtete die Vorlesungsfolien, wählte die Modelle aus und entschied, wie ich sie auf diesen Fall anwende.},
+    670/329/{Ich legte für jeden Geschäftsprozess fest, wo er beginnt, wo er endet und welche Funktionen dazugehören.},
+    670/425/{Bevor ich die KI zeichnen liess, hielt ich den vorgesehenen Ablauf schriftlich oder als grobe Skizze fest.}}{
+    \fill[Teal] (\x,\y+8) circle[radius=3.5\px];
+    \Text{\x+17}{\y}{535}{\Type{21}{25}\raggedright}{\statement}}
+  \Text{54}{516}{1160}{\Type{20}{24}\bfseries\color{Muted}}{Beispiel für meine Prozessabgrenzung}
+  \draw[Rule,line width=1\px] (54,549) -- (1226,549) (54,609) -- (1226,609);
+  \foreach \y/\code/\col/\description in {
+    586/P1/Teal/{Fahrleistung schätzen und Vorauszahlung einziehen.},
+    646/P2/Rust/{Endgültige Steuer anhand geprüfter Zählerstände festsetzen und die Differenz abrechnen.}}{
+    \node[anchor=base west,font=\Type{23}{28},text=Ink] at (54,\y)
+      {\makebox[66\px][l]{\bfseries\color{\col}\code}\description};}
+\end{SlideCanvas}
+\end{frame}
+
+% 37 · Welche Annahme ich nach dem Coachinggespräch geändert habe
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{KI-Nutzung und persönliche Reflexion}{\Type{35}{41}Welche Annahme ich nach dem Coachinggespräch geändert habe}
+  \Text{54}{180}{1168}{\Type{24}{30}}{Ursprünglich nahm ich einen einzigen Halter pro Steuerjahr an. Nach dem Coachinggespräch ordnete ich jedem Halter die Meilen seiner eigenen Halterperiode zu.}
+  \Text{54}{248}{1168}{\Type{20}{24}\bfseries\color{Teal}}{DEMO001 · Geprüfte Zählerstände}
+  \foreach \x/\miles/\reading in {
+    166/{20\,000}/{Alices Anfangsstand},
+    640/{26\,000}/{Geprüfte Übergabe von Alice an Ben},
+    1114/{32\,000}/{Bens Endstand}}{
+    \node[font=\Type{34}{40}\bfseries] at (\x,315) {\miles\ Meilen};
+    \node[font=\Type{21}{26},text=Muted] at (\x,353) {\reading};}
+  \draw[Ink,line width=3\px] (166,397) -- (1114,397);
+  \draw[Ink,line width=3\px] (166,387) -- (166,407) (1114,387) -- (1114,407);
+  \fill[Teal] (640,397) circle[radius=11\px];
+  \node[font=\Type{20}{24}\bfseries] at (640,426) {1. Januar 2029};
+  \foreach \x/\fillcol/\owner/\advanceAmount/\outcome in {
+    166/TealWash/Alice/{£300}/{£120 Erstattung},
+    640/Stripe/Ben/{£150}/{£30 Nachzahlung}}{
+    \filldraw[fill=\fillcol,draw=Rule,line width=1\px] (\x,461) rectangle (\x+474,519);
+    \node[font=\Type{26}{31}\bfseries] at (\x+237,490) {\owner\ · 6\,000 Meilen};
+    \node[font=\Type{21}{26}] at (\x+237,557) {\advanceAmount\ Vorauszahlung · £180 endgültige Steuer};
+    \node[font=\Type{29}{34}\bfseries] at (\x+237,611) {\outcome};}
+\end{SlideCanvas}
+\end{frame}
+
+% 38 · Wie ich die Abrechnungslogik geprüft habe
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \Header{KI-Nutzung und persönliche Reflexion}{Wie ich die Abrechnungslogik geprüft habe}
+  \Text{54}{176}{1163}{\Type{24}{30}}{Ich verglich die erzeugten Diagramme mit meiner Beschreibung oder Skizze. So prüfte ich, ob jede Funktion zum richtigen Prozess gehört und an der vorgesehenen Stelle steht.}
+  \Text{54}{282}{621}{\Type{21}{26}\bfseries\color{Rust}}{P2 · Abrechnungsentscheid}
+  \Text{810}{282}{417}{\Type{21}{26}\bfseries\color{Muted}}{Endgültige Steuer − erhaltene Vorauszahlung}
+  \ModelNode{FlowFunction}{54}{462}{263}{99}{21}{Endgültige Steuer mit\\erhaltener Vorauszahlung\\vergleichen}
+  \FlowArrow{317}{341}{462}
+  \ModelNode{FlowGate}{342}{462}{66}{66}{22}{XOR}
+  \draw[EpcFlow,line width=1.55\px] (408,462) -- (446,462) (446,360) -- (446,564);
+  \foreach \y/\event/\example in {
+    360/{Nachzahlung geschuldet}/{Ben: £180 − £150 = +£30},
+    462/{Kein Ausgleich erforderlich}/{Clara: £300 − £300 = £0},
+    564/{Überzahlung festgestellt}/{Alice: £180 − £300 = −£120}}{
+    \FlowArrow{446}{485}{\y}
+    \ModelNode{FlowEvent}{485}{\y}{298}{74}{23}{\event}
+    \node[anchor=west,font=\Type{26}{31}\bfseries] at (810,\y) {\example};}
+  \EATakeaway{Der Saldo gilt zum Zeitpunkt des Entscheids, also vor einer späteren Nachzahlung oder Erstattung.}
+\end{SlideCanvas}
+\end{frame}
+\section*{Schluss}
+
+% 39 · Vielen Dank
+\begin{frame}[plain]
+\begin{SlideCanvas}
+  \RoadBackdrop
+  \Text{53}{271}{554}{\Type{64}{74}\bfseries\color{white}}{Vielen Dank}
+  \fill[Lime] (54,369) rectangle (129,373);
+  \Text{53}{408}{553}{\Type{27}{33}\color{LightText}}{\inserttitle}
+  \Text{53}{653}{555}{\Type{19}{25}\color{LightText}}{\insertauthor\quad /\quad\insertinstitute}
+\end{SlideCanvas}
+\end{frame}
+
+\renewcommand{\appendixname}{Anhang}
+\hypersetup{pdfview=Fit}
+\appendix
+\section{Anhang: vollständige Beispieldaten}
+\input{appendix/mock-data}
+\end{document}

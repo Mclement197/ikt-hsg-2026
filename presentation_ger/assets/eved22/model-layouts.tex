@@ -1,0 +1,567 @@
+% Deutsche draw.io-Modelle; erzeugt mit make_model_layouts.py.
+\newcommand{\ChainOne}{%
+  \ModelNode{ChainStage}{16}{97}{249}{63}{22}{1 Selbstdeklaration\\erfassen}
+  \ModelNode{ChainStage}{266}{97}{249}{63}{22}{2 Selbstdeklaration\\prüfen}
+  \ModelNode{ChainStage}{516}{97}{249}{63}{19.00}{3 Vorauszahlung\\festsetzen und mitteilen}
+  \ModelNode{ChainStage}{766}{97}{249}{63}{22}{4 Zahlungseingänge\\abgleichen}
+  \ModelNode{ChainStage}{1016}{97}{249}{63}{21.50}{5 Zahlung bestätigen\\oder nachfassen}
+  \ChainGroup{1}{144}{55.80}
+  \ChainCondition{171.90}{17.00}{Jahresbeginn oder\\Halterwechsel}
+  \ModelNode{ChainTask}{221.00}{171.90}{346.33}{50.80}{21}{Fahrzeug und steuerpflichtige\\Periode bestimmen}
+  \ModelNode{ChainTask}{569.33}{171.90}{346.33}{50.80}{21}{Fahrleistung der Periode\\schätzen}
+  \ModelNode{ChainTask}{917.67}{171.90}{346.33}{50.80}{21}{Selbstdeklaration einreichen}
+  \ChainGroup{2}{199.80}{111.60}
+  \ChainCondition{227.70}{20}{Bei jeder\\Einreichung}
+  \ModelNode{ChainTask}{221.00}{227.70}{346.33}{50.80}{21}{Halter und Fahrzeugzulassung\\abgleichen}
+  \ModelNode{ChainTask}{569.33}{227.70}{346.33}{50.80}{21}{Daten, Fahrzeugtyp und\\Fahrleistung prüfen}
+  \ModelNode{ChainTask}{917.67}{227.70}{346.33}{50.80}{21}{Gültige Deklaration annehmen}
+  \ChainCondition{283.50}{20}{Bei Prüffehler}
+  \ModelNode{ChainTask}{221.00}{283.50}{346.33}{50.80}{21}{Fehlerhafte Angaben bestimmen}
+  \ModelNode{ChainTask}{569.33}{283.50}{346.33}{50.80}{21}{Halter zur Berichtigung und\\erneuten Einreichung auffordern}
+  \ModelNode{ChainTask}{917.67}{283.50}{346.33}{50.80}{21}{Prüfung wiederholen}
+  \ChainGroup{3}{311.40}{167.40}
+  \ChainCondition{339.30}{20}{Angenommene\\Schätzung}
+  \ModelNode{ChainTask}{221.00}{339.30}{346.33}{50.80}{21}{Steuersatz je Meile anwenden}
+  \ModelNode{ChainTask}{569.33}{339.30}{346.33}{50.80}{21}{Deklaration und Forderung\\erfassen}
+  \ModelNode{ChainTask}{917.67}{339.30}{346.33}{50.80}{21}{Zahlungspflicht feststellen}
+  \ChainCondition{395.10}{20}{Positive\\Forderung}
+  \ModelNode{ChainTask}{221.00}{395.10}{520.50}{50.80}{21}{Zahlung mit Fallreferenz anfordern}
+  \ModelNode{ChainTask}{743.50}{395.10}{520.50}{50.80}{21}{Mit dem Zahlungsabgleich fortfahren}
+  \ChainCondition{450.90}{20}{Nullbetrag}
+  \ModelNode{ChainTask}{221.00}{450.90}{520.50}{50.80}{21}{Nullbetrag bestätigen}
+  \ModelNode{ChainTask}{743.50}{450.90}{520.50}{50.80}{21}{Ohne Zahlungsbuchung abschliessen}
+  \ChainGroup{4}{478.80}{55.80}
+  \ChainCondition{506.70}{20}{Positive\\Forderung}
+  \ModelNode{ChainTask}{221.00}{506.70}{346.33}{50.80}{21}{Bankbestätigung prüfen}
+  \ModelNode{ChainTask}{569.33}{506.70}{346.33}{50.80}{21}{Fall zuordnen und\\Doppelbuchung ausschliessen}
+  \ModelNode{ChainTask}{917.67}{506.70}{346.33}{50.80}{21}{Bestätigte Eingänge buchen und\\mit Forderung vergleichen}
+  \ChainGroup{5}{534.60}{167.40}
+  \ChainCondition{562.50}{20}{Vollständig\\gedeckt}
+  \ModelNode{ChainTask}{221.00}{562.50}{520.50}{50.80}{21}{Eingegangenen Betrag bestätigen}
+  \ModelNode{ChainTask}{743.50}{562.50}{520.50}{50.80}{21}{Vorauszahlungsprozess abschliessen}
+  \ChainCondition{618.30}{20}{Teilweise\\gedeckt}
+  \ModelNode{ChainTask}{221.00}{618.30}{520.50}{50.80}{21}{Restbetrag mitteilen}
+  \ModelNode{ChainTask}{743.50}{618.30}{520.50}{50.80}{21}{Offenen Betrag zur Nachbearbeitung erfassen}
+  \ChainCondition{674.10}{20}{Kein Eingang\\bestätigt}
+  \ModelNode{ChainTask}{221.00}{674.10}{520.50}{50.80}{21}{Halter um Zahlung oder Beleg bitten}
+  \ModelNode{ChainTask}{743.50}{674.10}{520.50}{50.80}{21}{Vorauszahlung zur Nachbearbeitung offenhalten}
+}
+\newcommand{\ChainTwo}{%
+  \ModelNode{ChainStage}{16}{97}{249}{63}{22}{1 Anfangs- und\\Endstand ermitteln}
+  \ModelNode{ChainStage}{266}{97}{249}{63}{22}{2 Nachweise prüfen}
+  \ModelNode{ChainStage}{516}{97}{249}{63}{22}{3 Endgültige Steuer\\festsetzen}
+  \ModelNode{ChainStage}{766}{97}{249}{63}{19.00}{4 Nachfordern,\\bestätigen oder\\erstatten}
+  \ModelNode{ChainStage}{1016}{97}{249}{63}{21.00}{5 Saldo abgleichen\\und Fall abschliessen}
+  \ChainGroup{1}{144}{128.77}
+  \ChainCondition{165.46}{20}{Jahresgrenze}
+  \ModelNode{ChainTask}{221.00}{165.46}{520.50}{37.92}{18.50}{Fahrzeug und Abrechnungsperiode bestimmen}
+  \ModelNode{ChainTask}{743.50}{165.46}{520.50}{37.92}{16.50}{MOT-Endstand erfassen oder fehlenden Nachweis dokumentieren}
+  \ChainCondition{208.38}{20}{Halterwechsel}
+  \ModelNode{ChainTask}{221.00}{208.38}{346.33}{37.92}{16.50}{Verkäufer, Käufer, Zulassung, Datum und\\Zählerstand prüfen}
+  \ModelNode{ChainTask}{569.33}{208.38}{346.33}{37.92}{16.50}{Beide Halterperioden am selben\\Zählerstand abgrenzen}
+  \ModelNode{ChainTask}{917.67}{208.38}{346.33}{37.92}{16.00}{Abrechnung des Verkäufers und Deklaration\\des Käufers unabhängig starten}
+  \ChainCondition{251.31}{17.50}{Widersprüchliche\\Übergabedaten}
+  \ModelNode{ChainTask}{221.00}{251.31}{520.50}{37.92}{18.50}{Berichtigung oder manuelle Prüfung anfordern}
+  \ModelNode{ChainTask}{743.50}{251.31}{520.50}{37.92}{18.50}{Halterwechsel bis zur Klärung zurückstellen}
+  \ChainGroup{2}{272.77}{128.77}
+  \ChainCondition{294.23}{17.50}{Prüfung der\\Zählerstände}
+  \ModelNode{ChainTask}{221.00}{294.23}{346.33}{37.92}{16.50}{Fahrzeug und genaue Stichtage\\abgleichen}
+  \ModelNode{ChainTask}{569.33}{294.23}{346.33}{37.92}{16.50}{Beide Stände und ihre Reihenfolge prüfen}
+  \ModelNode{ChainTask}{917.67}{294.23}{346.33}{37.92}{18.50}{Gültiges Wertepaar annehmen}
+  \ChainCondition{337.15}{17.50}{Strittiger\\Nachweis}
+  \ModelNode{ChainTask}{221.00}{337.15}{346.33}{37.92}{18.50}{Prüfzentrum um Klärung bitten}
+  \ModelNode{ChainTask}{569.33}{337.15}{346.33}{37.92}{18.00}{Ursprungsbeleg prüfen und berichtigen}
+  \ModelNode{ChainTask}{917.67}{337.15}{346.33}{37.92}{18.50}{Wertepaar erneut prüfen}
+  \ChainCondition{380.08}{17.50}{Fehlender\\Nachweis}
+  \ModelNode{ChainTask}{221.00}{380.08}{520.50}{37.92}{18.50}{Aussetzung dokumentieren}
+  \ModelNode{ChainTask}{743.50}{380.08}{520.50}{37.92}{18.50}{Fall bis zum Nachweis offenhalten}
+  \ChainGroup{3}{401.54}{42.92}
+  \ChainCondition{423.00}{17.50}{Geprüfte\\Zählerstände}
+  \ModelNode{ChainTask}{221.00}{423.00}{259.25}{37.92}{16.50}{Anfangsstand vom Endstand\\abziehen}
+  \ModelNode{ChainTask}{482.25}{423.00}{259.25}{37.92}{16.50}{Satz anwenden und einmal\\runden}
+  \ModelNode{ChainTask}{743.50}{423.00}{259.25}{37.92}{18.50}{Steuerbescheid ausstellen}
+  \ModelNode{ChainTask}{1004.75}{423.00}{259.25}{37.92}{16.50}{Mit erhaltener Vorauszahlung\\vergleichen}
+  \ChainGroup{4}{444.46}{128.77}
+  \ChainCondition{465.92}{17.50}{Nachzahlung\\geschuldet}
+  \ModelNode{ChainTask}{221.00}{465.92}{346.33}{37.92}{18.50}{Nachforderung ausstellen}
+  \ModelNode{ChainTask}{569.33}{465.92}{346.33}{37.92}{18.50}{Zahlungsbestätigung prüfen}
+  \ModelNode{ChainTask}{917.67}{465.92}{346.33}{37.92}{16.50}{Eingang buchen oder offenen Betrag\\erfassen}
+  \ChainCondition{508.85}{17.50}{Bereits\\ausgeglichen}
+  \ModelNode{ChainTask}{221.00}{508.85}{520.50}{37.92}{18.50}{Nullsaldo bestätigen}
+  \ModelNode{ChainTask}{743.50}{508.85}{520.50}{37.92}{18.50}{Mit Schlussabgleich fortfahren}
+  \ChainCondition{551.77}{17.50}{Erstattung\\geschuldet}
+  \ModelNode{ChainTask}{221.00}{551.77}{346.33}{37.92}{18.50}{Erstattung freigeben}
+  \ModelNode{ChainTask}{569.33}{551.77}{346.33}{37.92}{18.50}{Überweisen und Bestätigung prüfen}
+  \ModelNode{ChainTask}{917.67}{551.77}{346.33}{37.92}{16.50}{Bestätigte Erstattung buchen oder offene\\Überweisung erfassen}
+  \ChainGroup{5}{573.23}{128.77}
+  \ChainCondition{594.69}{17.50}{Nach der\\Buchung}
+  \ModelNode{ChainTask}{221.00}{594.69}{520.50}{37.92}{16.50}{Voraus- und Nachzahlungen summieren und Erstattungen\\abziehen}
+  \ModelNode{ChainTask}{743.50}{594.69}{520.50}{37.92}{18.50}{Nettozahlungen mit festgesetzter Steuer vergleichen}
+  \ChainCondition{637.62}{20}{Restbetrag null}
+  \ModelNode{ChainTask}{221.00}{637.62}{520.50}{37.92}{18.50}{Abrechnung abschliessen}
+  \ModelNode{ChainTask}{743.50}{637.62}{520.50}{37.92}{18.50}{Schlussabrechnung an den steuerpflichtigen Halter senden}
+  \ChainCondition{680.54}{20}{Offener Saldo}
+  \ModelNode{ChainTask}{221.00}{680.54}{520.50}{37.92}{18.50}{Fehlbetrag oder Überzahlung bestimmen}
+  \ModelNode{ChainTask}{743.50}{680.54}{520.50}{37.92}{18.50}{Nachbearbeitung erfassen und Fall offenhalten}
+}
+\newcommand{\ChainThree}{%
+  \ModelNode{ChainStage}{16}{97}{249}{63}{22}{1 Grundgesamtheit\\festlegen}
+  \ModelNode{ChainStage}{266}{97}{249}{63}{19.50}{2 Abdeckung prüfen\\und Lücken schliessen}
+  \ModelNode{ChainStage}{516}{97}{249}{63}{19.00}{3 Beide\\Planungsanalysen\\durchführen}
+  \ModelNode{ChainStage}{766}{97}{249}{63}{22}{4 Bericht erstellen\\und genehmigen}
+  \ModelNode{ChainStage}{1016}{97}{249}{63}{19.00}{5 Bericht\\veröffentlichen und\\planen}
+  \ChainGroup{1}{144}{62.00}
+  \ChainCondition{175.00}{20}{Bei jedem\\Bericht}
+  \ModelNode{ChainTask}{221.00}{175.00}{346.33}{57.00}{21}{Abrechnungsjahr April bis März\\und Stichtag wählen}
+  \ModelNode{ChainTask}{569.33}{175.00}{346.33}{57.00}{21}{Halterperioden mit dem\\Steuerjahr schneiden}
+  \ModelNode{ChainTask}{917.67}{175.00}{346.33}{57.00}{21}{Perioden mit Fahrzeug und\\Fallnachweisen auslesen}
+  \ChainGroup{2}{206.00}{124.00}
+  \ChainCondition{237.00}{20}{Prüfung der\\Abdeckung}
+  \ModelNode{ChainTask}{221.00}{237.00}{346.33}{57.00}{21}{Jede Periode auf verwendbare\\Nachweise prüfen}
+  \ModelNode{ChainTask}{569.33}{237.00}{346.33}{57.00}{21}{Unvollständige Perioden je\\Fahrzeugtyp zählen}
+  \ModelNode{ChainTask}{917.67}{237.00}{346.33}{57.00}{21}{Vollständige Berichtsdaten\\annehmen}
+  \ChainCondition{299.00}{17.50}{Fehlende oder\\unbrauchbare\\Daten}
+  \ModelNode{ChainTask}{221.00}{299.00}{346.33}{57.00}{21}{Betroffene Meilen, Steuer und\\Gesamtsumme zurückhalten}
+  \ModelNode{ChainTask}{569.33}{299.00}{346.33}{57.00}{21}{Fehler erfassen und Quelle\\berichtigen}
+  \ModelNode{ChainTask}{917.67}{299.00}{346.33}{57.00}{21}{Daten neu auslesen und prüfen}
+  \ChainGroup{3}{330.00}{124.00}
+  \ChainCondition{361.00}{20}{Parallel A ·\\Einnahmen}
+  \ModelNode{ChainTask}{221.00}{361.00}{346.33}{57.00}{21}{Je Periode Festsetzung oder\\zulässige Schätzung wählen}
+  \ModelNode{ChainTask}{569.33}{361.00}{346.33}{57.00}{21}{Meilen und erwartete Steuer nach\\Jahr und Typ gruppieren}
+  \ModelNode{ChainTask}{917.67}{361.00}{346.33}{57.00}{20.00}{Verschiedene Fahrzeuge und\\unvollständige Perioden ausweisen}
+  \ChainCondition{423.00}{20}{Parallel B ·\\Arbeitsaufwand}
+  \ModelNode{ChainTask}{221.00}{423.00}{346.33}{57.00}{18.50}{Festgesetzte Steuer mit erster\\Vorauszahlungsforderung vergleichen}
+  \ModelNode{ChainTask}{569.33}{423.00}{346.33}{57.00}{21}{Nachforderungs- und\\Erstattungsfälle trennen}
+  \ModelNode{ChainTask}{917.67}{423.00}{346.33}{57.00}{21}{Fälle zählen und Bruttobeträge je\\Gruppe summieren}
+  \ChainGroup{4}{454.00}{186.00}
+  \ChainCondition{485.00}{20}{Reguläre\\Prüfung}
+  \ModelNode{ChainTask}{221.00}{485.00}{346.33}{57.00}{21}{Ergebnisse, Abdeckung und\\Stichtag zusammenführen}
+  \ModelNode{ChainTask}{569.33}{485.00}{346.33}{57.00}{21}{Entwurf der Behördenleitung\\vorlegen}
+  \ModelNode{ChainTask}{917.67}{485.00}{346.33}{57.00}{21}{Vollständige und konsistente\\Zahlen genehmigen}
+  \ChainCondition{547.00}{20}{Redaktionelle\\Änderung}
+  \ModelNode{ChainTask}{221.00}{547.00}{520.50}{57.00}{21}{Erläuterung oder Darstellung überarbeiten}
+  \ModelNode{ChainTask}{743.50}{547.00}{520.50}{57.00}{21}{Entwurf erneut zur Prüfung vorlegen}
+  \ChainCondition{609.00}{19.50}{Quelldatenfehler}
+  \ModelNode{ChainTask}{221.00}{609.00}{346.33}{57.00}{21}{Freigabe aussetzen und\\Quelldaten berichtigen}
+  \ModelNode{ChainTask}{569.33}{609.00}{346.33}{57.00}{21}{Datenabzug, Prüfung und beide\\Analysen wiederholen}
+  \ModelNode{ChainTask}{917.67}{609.00}{346.33}{57.00}{21}{Berichtigten Bericht erneut\\einreichen}
+  \ChainGroup{5}{640.00}{62.00}
+  \ChainCondition{671.00}{20}{Nach\\Genehmigung}
+  \ModelNode{ChainTask}{221.00}{671.00}{346.33}{57.00}{21}{Genehmigten Bericht mit Stichtag\\veröffentlichen}
+  \ModelNode{ChainTask}{569.33}{671.00}{346.33}{57.00}{21}{Einnahmen je Fahrzeugtyp\\planen}
+  \ModelNode{ChainTask}{917.67}{671.00}{346.33}{57.00}{21}{Personal für die Abrechnung\\planen und Entscheide festhalten}
+}
+\newcommand{\ProjectedER}{%
+  \EntityLink{EROwnership}{(242,455.25) -- (269,455.25) -- (269,313.25) -- (242,313.25)}
+  \EntityLink{EROwnership}{(242,109.25) -- (284,109.25) -- (284,146.25) -- (307,146.25)}
+  \EntityLink{EROwnership}{(242,276.25) -- (277,276.25) -- (277,127.75) -- (307,127.75)}
+  \EntityLink{ERTax}{(242,455.25) -- (262,455.25) -- (262,357) -- (581,357) -- (581,292.75) -- (649,292.75)}
+  \EntityLink{ERTax}{(649,109.25) -- (609,109.25) -- (609,311.25) -- (649,311.25)}
+  \EntityLink{EREvidence}{(242,276.25) -- (248,276.25) -- (248,211) -- (940,211) -- (940,244.75) -- (973,244.75)}
+  \EntityLink{EREvidence}{(1228,109.25) -- (1266,109.25) -- (1266,263.25) -- (1228,263.25)}
+  \EntityLink{ERTax}{(545,109.25) -- (555,109.25) -- (555,292.75) -- (545,292.75)}
+  \EntityLink{ERTax}{(649,109.25) -- (568,109.25) -- (568,311.25) -- (545,311.25)}
+  \EntityLink{ERTax}{(545,274.25) -- (626,274.25) -- (626,468.75) -- (649,468.75)}
+  \EntityLink{ERTax}{(898,274.25) -- (910,274.25) -- (910,561.25) -- (898,561.25)}
+  \EntityLink{ERTax}{(545,274.25) -- (595,274.25) -- (595,675) -- (956,675) -- (956,490.75) -- (973,490.75)}
+  \EntityLink{ERTax}{(898,274.25) -- (924,274.25) -- (924,564.75) -- (973,564.75)}
+  \EntityLink{ERTax}{(1228,226.25) -- (1240,226.25) -- (1240,527.75) -- (1228,527.75)}
+  \EntityLink{ERTax}{(1228,226.25) -- (1253,226.25) -- (1253,546.25) -- (1228,546.25)}
+  \EntityLink{ERCash}{(242,109.25) -- (255,109.25) -- (255,435.75) -- (307,435.75)}
+  \EntityLink{ERCash}{(307,417.25) -- (292,417.25) -- (292,624.75) -- (307,624.75)}
+  \EntityLink{ERCash}{(307,274.25) -- (299,274.25) -- (299,643.25) -- (307,643.25)}
+  \EntityHead{18}{72}{224}{EROwnership}{vehicle\_owners}
+  \EntityField{18}{100.00}{224}{white}{PK}{16.50}{owner\_id}
+  \EntityField{18}{118.50}{224}{Stripe}{}{16.50}{full\_name}
+  \EntityField{18}{137.00}{224}{white}{}{16.50}{postal\_address}
+  \EntityBorder{18}{72}{224}{83.50}
+  \EntityHead{18}{239}{224}{EROwnership}{vehicles}
+  \EntityField{18}{267.00}{224}{white}{PK}{16.50}{vehicle\_id}
+  \EntityField{18}{285.50}{224}{Stripe}{UQ}{16.50}{registration\_number}
+  \EntityField{18}{304.00}{224}{white}{FK}{16.50}{vehicle\_type\_id}
+  \EntityBorder{18}{239}{224}{83.50}
+  \EntityHead{18}{418}{224}{EROwnership}{vehicle\_types}
+  \EntityField{18}{446.00}{224}{white}{PK}{16.50}{vehicle\_type\_id}
+  \EntityField{18}{464.50}{224}{Stripe}{UQ}{16.50}{code}
+  \EntityField{18}{483.00}{224}{white}{}{16.50}{description}
+  \EntityBorder{18}{418}{224}{83.50}
+  \EntityHead{307}{72}{238}{EROwnership}{ownership\_periods}
+  \EntityField{307}{100.00}{238}{white}{PK}{16.50}{ownership\_id}
+  \EntityField{307}{118.50}{238}{Stripe}{FK}{16.50}{vehicle\_id}
+  \EntityField{307}{137.00}{238}{white}{FK}{16.50}{owner\_id}
+  \EntityField{307}{155.50}{238}{Stripe}{}{16.50}{valid\_from\_at}
+  \EntityField{307}{174.00}{238}{white}{}{16.50}{valid\_to\_at ?}
+  \EntityBorder{307}{72}{238}{120.50}
+  \EntityHead{307}{237}{238}{ERTax}{tax\_cases}
+  \EntityField{307}{265.00}{238}{white}{PK}{16.50}{case\_id}
+  \EntityField{307}{283.50}{238}{Stripe}{FK}{16.50}{ownership\_id}
+  \EntityField{307}{302.00}{238}{white}{FK}{16.50}{tax\_year\_id}
+  \EntityField{307}{320.50}{238}{Stripe}{}{16.50}{created\_at}
+  \EntityBorder{307}{237}{238}{102.00}
+  \EntityHead{307}{380}{238}{ERCash}{payments}
+  \EntityField{307}{408.00}{238}{white}{PK}{16.50}{payment\_id}
+  \EntityField{307}{426.50}{238}{Stripe}{FK}{16.50}{owner\_id}
+  \EntityField{307}{445.00}{238}{white}{}{16.50}{direction}
+  \EntityField{307}{463.50}{238}{Stripe}{}{16.50}{amount\_pence}
+  \EntityField{307}{482.00}{238}{white}{}{16.50}{paid\_at}
+  \EntityField{307}{500.50}{238}{Stripe}{}{16.50}{source\_system}
+  \EntityField{307}{519.00}{238}{white}{}{16.50}{external\_reference}
+  \EntityBorder{307}{380}{238}{157.50}
+  \EntityHead{307}{569}{238}{ERCash}{payment\_allocations}
+  \EntityField{307}{597.00}{238}{white}{PK}{16.50}{allocation\_id}
+  \EntityField{307}{615.50}{238}{Stripe}{FK}{16.50}{payment\_id}
+  \EntityField{307}{634.00}{238}{white}{FK}{16.50}{case\_id}
+  \EntityField{307}{652.50}{238}{Stripe}{}{16.50}{allocated\_pence}
+  \EntityField{307}{671.00}{238}{white}{UQ}{16.50}{allocation\_reference}
+  \EntityBorder{307}{569}{238}{120.50}
+  \EntityHead{649}{72}{249}{ERTax}{tax\_years}
+  \EntityField{649}{100.00}{249}{white}{PK}{16.50}{tax\_year\_id}
+  \EntityField{649}{118.50}{249}{Stripe}{UQ}{16.50}{label}
+  \EntityField{649}{137.00}{249}{white}{}{16.50}{starts\_at}
+  \EntityField{649}{155.50}{249}{Stripe}{}{16.50}{ends\_at}
+  \EntityBorder{649}{72}{249}{102.00}
+  \EntityHead{649}{237}{249}{ERTax}{tax\_rates}
+  \EntityField{649}{265.00}{249}{white}{PK}{16.50}{tax\_rate\_id}
+  \EntityField{649}{283.50}{249}{Stripe}{FK}{16.50}{vehicle\_type\_id}
+  \EntityField{649}{302.00}{249}{white}{FK}{16.50}{tax\_year\_id}
+  \EntityField{649}{320.50}{249}{Stripe}{}{16.50}{half\_pence\_per\_mile}
+  \EntityBorder{649}{237}{249}{102.00}
+  \EntityHead{649}{413}{249}{ERTax}{declarations}
+  \EntityField{649}{441.00}{249}{white}{PK}{16.50}{declaration\_id}
+  \EntityField{649}{459.50}{249}{Stripe}{FK}{16.50}{case\_id}
+  \EntityField{649}{478.00}{249}{white}{}{16.50}{revision\_no}
+  \EntityField{649}{496.50}{249}{Stripe}{}{16.50}{coverage\_start\_at}
+  \EntityField{649}{515.00}{249}{white}{}{16.50}{coverage\_end\_at}
+  \EntityField{649}{533.50}{249}{Stripe}{}{16.50}{estimated\_miles}
+  \EntityField{649}{552.00}{249}{white}{FK}{16.50}{tax\_rate\_id}
+  \EntityField{649}{570.50}{249}{Stripe}{}{16.50}{advance\_due\_pence}
+  \EntityField{649}{589.00}{249}{white}{}{16.50}{submitted\_at}
+  \EntityField{649}{607.50}{249}{Stripe}{}{16.50}{status}
+  \EntityField{649}{626.00}{249}{white}{FK*}{15.96}{supersedes\_declaration\_id ?}
+  \EntityBorder{649}{413}{249}{231.50}
+  \EntityHead{973}{72}{255}{EREvidence}{mot\_centres}
+  \EntityField{973}{100.00}{255}{white}{PK}{16.50}{mot\_centre\_id}
+  \EntityField{973}{118.50}{255}{Stripe}{UQ}{16.50}{centre\_ref}
+  \EntityField{973}{137.00}{255}{white}{}{16.50}{name}
+  \EntityField{973}{155.50}{255}{Stripe}{}{16.50}{postal\_address}
+  \EntityBorder{973}{72}{255}{102.00}
+  \EntityHead{973}{189}{255}{EREvidence}{odometer\_readings}
+  \EntityField{973}{217.00}{255}{white}{PK}{16.50}{reading\_id}
+  \EntityField{973}{235.50}{255}{Stripe}{FK}{16.50}{vehicle\_id}
+  \EntityField{973}{254.00}{255}{white}{FK}{16.50}{mot\_centre\_id ?}
+  \EntityField{973}{272.50}{255}{Stripe}{}{16.50}{observed\_at}
+  \EntityField{973}{291.00}{255}{white}{}{16.50}{odometer\_miles}
+  \EntityField{973}{309.50}{255}{Stripe}{}{16.50}{reading\_kind}
+  \EntityField{973}{328.00}{255}{white}{}{16.50}{verification\_status}
+  \EntityField{973}{346.50}{255}{Stripe}{}{16.50}{evidence\_ref}
+  \EntityField{973}{365.00}{255}{white}{}{16.50}{recorded\_at}
+  \EntityField{973}{383.50}{255}{Stripe}{}{16.50}{verified\_at ?}
+  \EntityField{973}{402.00}{255}{white}{FK*}{16.50}{supersedes\_reading\_id ?}
+  \EntityBorder{973}{189}{255}{231.50}
+  \EntityHead{973}{435}{255}{ERTax}{tax\_assessments}
+  \EntityField{973}{463.00}{255}{white}{PK}{16.50}{assessment\_id}
+  \EntityField{973}{481.50}{255}{Stripe}{FK}{16.50}{case\_id}
+  \EntityField{973}{500.00}{255}{white}{}{16.50}{revision\_no}
+  \EntityField{973}{518.50}{255}{Stripe}{FK}{16.50}{opening\_reading\_id}
+  \EntityField{973}{537.00}{255}{white}{FK}{16.50}{closing\_reading\_id}
+  \EntityField{973}{555.50}{255}{Stripe}{FK}{16.50}{tax\_rate\_id}
+  \EntityField{973}{574.00}{255}{white}{}{16.50}{period\_start\_at}
+  \EntityField{973}{592.50}{255}{Stripe}{}{16.50}{period\_end\_at}
+  \EntityField{973}{611.00}{255}{white}{}{16.50}{final\_tax\_pence}
+  \EntityField{973}{629.50}{255}{Stripe}{}{16.50}{assessed\_at}
+  \EntityField{973}{648.00}{255}{white}{}{16.50}{status}
+  \EntityField{973}{666.50}{255}{Stripe}{FK*}{15.88}{supersedes\_assessment\_id ?}
+  \EntityBorder{973}{435}{255}{250.00}
+  \EntityPort{EROwnership}{242}{455.25}
+  \EntityPort{EROwnership}{242}{313.25}
+  \EntityPort{EROwnership}{242}{109.25}
+  \EntityPort{EROwnership}{307}{146.25}
+  \EntityPort{EROwnership}{242}{276.25}
+  \EntityPort{EROwnership}{307}{127.75}
+  \EntityPort{ERTax}{242}{455.25}
+  \EntityPort{ERTax}{649}{292.75}
+  \EntityPort{ERTax}{649}{109.25}
+  \EntityPort{ERTax}{649}{311.25}
+  \EntityPort{EREvidence}{242}{276.25}
+  \EntityPort{EREvidence}{973}{244.75}
+  \EntityPort{EREvidence}{1228}{109.25}
+  \EntityPort{EREvidence}{1228}{263.25}
+  \EntityPort{ERTax}{545}{109.25}
+  \EntityPort{ERTax}{545}{292.75}
+  \EntityPort{ERTax}{649}{109.25}
+  \EntityPort{ERTax}{545}{311.25}
+  \EntityPort{ERTax}{545}{274.25}
+  \EntityPort{ERTax}{649}{468.75}
+  \EntityPort{ERTax}{898}{274.25}
+  \EntityPort{ERTax}{898}{561.25}
+  \EntityPort{ERTax}{545}{274.25}
+  \EntityPort{ERTax}{973}{490.75}
+  \EntityPort{ERTax}{898}{274.25}
+  \EntityPort{ERTax}{973}{564.75}
+  \EntityPort{ERTax}{1228}{226.25}
+  \EntityPort{ERTax}{1228}{527.75}
+  \EntityPort{ERTax}{1228}{226.25}
+  \EntityPort{ERTax}{1228}{546.25}
+  \EntityPort{ERCash}{242}{109.25}
+  \EntityPort{ERCash}{307}{435.75}
+  \EntityPort{ERCash}{307}{417.25}
+  \EntityPort{ERCash}{307}{624.75}
+  \EntityPort{ERCash}{307}{274.25}
+  \EntityPort{ERCash}{307}{643.25}
+}
+\newcommand{\EntityRegions}{%
+  \EntityZoom{vehicle-owners}{18}{72}{224}{83.50}
+  \EntityZoom{vehicles}{18}{239}{224}{83.50}
+  \EntityZoom{vehicle-types}{18}{418}{224}{83.50}
+  \EntityZoom{ownership-periods}{307}{72}{238}{120.50}
+  \EntityZoom{tax-cases}{307}{237}{238}{102.00}
+  \EntityZoom{payments}{307}{380}{238}{157.50}
+  \EntityZoom{payment-allocations}{307}{569}{238}{120.50}
+  \EntityZoom{tax-years}{649}{72}{249}{102.00}
+  \EntityZoom{tax-rates}{649}{237}{249}{102.00}
+  \EntityZoom{declarations}{649}{413}{249}{231.50}
+  \EntityZoom{mot-centres}{973}{72}{255}{102.00}
+  \EntityZoom{odometer-readings}{973}{189}{255}{231.50}
+  \EntityZoom{tax-assessments}{973}{435}{255}{250.00}
+}
+\newcommand{\AnsiDrawing}{%
+  \EntityLink{AnsiBlue}{(242,317.25) -- (269,317.25) -- (269,250.25) -- (242,250.25)}
+  \EntityLink{AnsiBlue}{(242,109.25) -- (284,109.25) -- (284,142.25) -- (307,142.25)}
+  \EntityLink{AnsiBlue}{(242,213.25) -- (277,213.25) -- (277,123.75) -- (307,123.75)}
+  \EntityLink{AnsiBlue}{(242,317.25) -- (262,317.25) -- (262,357) -- (581,357) -- (581,292.75) -- (649,292.75)}
+  \EntityLink{AnsiBlue}{(649,109.25) -- (609,109.25) -- (609,311.25) -- (649,311.25)}
+  \EntityLink{AnsiBlue}{(242,213.25) -- (248,213.25) -- (248,211) -- (940,211) -- (940,236.75) -- (973,236.75)}
+  \EntityLink{AnsiBlue}{(1228,109.25) -- (1266,109.25) -- (1266,255.25) -- (1228,255.25)}
+  \EntityLink{AnsiBlue}{(545,105.25) -- (555,105.25) -- (555,286.75) -- (545,286.75)}
+  \EntityLink{AnsiBlue}{(649,109.25) -- (568,109.25) -- (568,305.25) -- (545,305.25)}
+  \EntityLink{AnsiBlue}{(545,268.25) -- (626,268.25) -- (626,468.75) -- (649,468.75)}
+  \EntityLink{AnsiBlue}{(898,274.25) -- (910,274.25) -- (910,561.25) -- (898,561.25)}
+  \EntityLink{AnsiBlue}{(545,268.25) -- (595,268.25) -- (595,675) -- (956,675) -- (956,494.75) -- (973,494.75)}
+  \EntityLink{AnsiBlue}{(898,274.25) -- (924,274.25) -- (924,568.75) -- (973,568.75)}
+  \EntityLink{AnsiBlue}{(1228,218.25) -- (1240,218.25) -- (1240,531.75) -- (1228,531.75)}
+  \EntityLink{AnsiBlue}{(1228,218.25) -- (1253,218.25) -- (1253,550.25) -- (1228,550.25)}
+  \EntityLink{AnsiBlue}{(242,109.25) -- (255,109.25) -- (255,435.75) -- (307,435.75)}
+  \EntityLink{AnsiBlue}{(307,417.25) -- (292,417.25) -- (292,624.75) -- (307,624.75)}
+  \EntityLink{AnsiBlue}{(307,268.25) -- (299,268.25) -- (299,643.25) -- (307,643.25)}
+  \EntityHead{18}{72}{224}{AnsiBlue}{vehicle\_owners}
+  \EntityField{18}{100.00}{224}{white}{PK}{16.50}{owner\_id}
+  \EntityField{18}{118.50}{224}{Stripe}{}{16.50}{full\_name}
+  \ViewBadge{223}{127.75}{O}
+  \EntityField{18}{137.00}{224}{white}{}{16.50}{postal\_address}
+  \ViewBadge{223}{146.25}{O}
+  \EntityBorder{18}{72}{224}{83.50}
+  \EntityHead{18}{176}{224}{AnsiBlue}{vehicles}
+  \EntityField{18}{204.00}{224}{white}{PK}{16.50}{vehicle\_id}
+  \EntityField{18}{222.50}{224}{Stripe}{UQ}{16.08}{registration\_number}
+  \ViewBadge{223}{231.75}{O M}
+  \EntityField{18}{241.00}{224}{white}{FK}{16.50}{vehicle\_type\_id}
+  \EntityBorder{18}{176}{224}{83.50}
+  \EntityHead{18}{280}{224}{AnsiBlue}{vehicle\_types}
+  \EntityField{18}{308.00}{224}{white}{PK}{16.50}{vehicle\_type\_id}
+  \EntityField{18}{326.50}{224}{Stripe}{UQ}{16.50}{code}
+  \ViewBadge{223}{335.75}{O}
+  \EntityField{18}{345.00}{224}{white}{}{16.50}{description}
+  \EntityBorder{18}{280}{224}{83.50}
+  \EntityHead{307}{68}{238}{AnsiBlue}{ownership\_periods}
+  \EntityField{307}{96.00}{238}{white}{PK}{16.50}{ownership\_id}
+  \EntityField{307}{114.50}{238}{Stripe}{FK}{16.50}{vehicle\_id}
+  \EntityField{307}{133.00}{238}{white}{FK}{16.50}{owner\_id}
+  \EntityField{307}{151.50}{238}{Stripe}{}{16.50}{valid\_from\_at}
+  \ViewBadge{526}{160.75}{O}
+  \EntityField{307}{170.00}{238}{white}{}{16.50}{valid\_to\_at ?}
+  \ViewBadge{526}{179.25}{O}
+  \EntityNote{307}{188.50}{238}{10.32}{Keine überlappenden Halterperioden je Fahrzeug}
+  \EntityBorder{307}{68}{238}{138.50}
+  \EntityHead{307}{231}{238}{AnsiBlue}{tax\_cases}
+  \EntityField{307}{259.00}{238}{white}{PK}{16.50}{case\_id}
+  \EntityField{307}{277.50}{238}{Stripe}{FK}{16.50}{ownership\_id}
+  \EntityField{307}{296.00}{238}{white}{FK}{16.50}{tax\_year\_id}
+  \EntityField{307}{314.50}{238}{Stripe}{}{16.50}{created\_at}
+  \EntityNote{307}{333.00}{238}{13.50}{UQ: Halterperiode + Steuerjahr}
+  \EntityBorder{307}{231}{238}{120.00}
+  \EntityHead{307}{380}{238}{AnsiBlue}{payments}
+  \EntityField{307}{408.00}{238}{white}{PK}{16.50}{payment\_id}
+  \EntityField{307}{426.50}{238}{Stripe}{FK}{16.50}{owner\_id}
+  \EntityField{307}{445.00}{238}{white}{}{16.50}{direction}
+  \ViewBadge{526}{454.25}{O}
+  \EntityField{307}{463.50}{238}{Stripe}{}{16.50}{amount\_pence}
+  \ViewBadge{526}{472.75}{O}
+  \EntityField{307}{482.00}{238}{white}{}{16.50}{paid\_at}
+  \ViewBadge{526}{491.25}{O}
+  \EntityField{307}{500.50}{238}{Stripe}{}{16.50}{source\_system}
+  \EntityField{307}{519.00}{238}{white}{}{16.50}{external\_reference}
+  \EntityNote{307}{537.50}{238}{13.50}{UQ: Quelle + externe Referenz}
+  \EntityBorder{307}{380}{238}{175.50}
+  \EntityHead{307}{569}{238}{AnsiBlue}{payment\_allocations}
+  \EntityField{307}{597.00}{238}{white}{PK}{16.50}{allocation\_id}
+  \EntityField{307}{615.50}{238}{Stripe}{FK}{16.50}{payment\_id}
+  \EntityField{307}{634.00}{238}{white}{FK}{16.50}{case\_id}
+  \EntityField{307}{652.50}{238}{Stripe}{}{16.50}{allocated\_pence}
+  \EntityField{307}{671.00}{238}{white}{UQ}{16.50}{allocation\_reference}
+  \EntityNote{307}{689.50}{238}{10.37}{Wiederholte Paare aus Zahlung und Fall zulässig}
+  \EntityBorder{307}{569}{238}{138.50}
+  \EntityHead{649}{72}{249}{AnsiBlue}{tax\_years}
+  \EntityField{649}{100.00}{249}{white}{PK}{16.50}{tax\_year\_id}
+  \EntityField{649}{118.50}{249}{Stripe}{UQ}{16.50}{label}
+  \ViewBadge{879}{127.75}{O}
+  \EntityField{649}{137.00}{249}{white}{}{16.50}{starts\_at}
+  \EntityField{649}{155.50}{249}{Stripe}{}{16.50}{ends\_at}
+  \EntityBorder{649}{72}{249}{102.00}
+  \EntityHead{649}{237}{249}{AnsiBlue}{tax\_rates}
+  \EntityField{649}{265.00}{249}{white}{PK}{16.50}{tax\_rate\_id}
+  \EntityField{649}{283.50}{249}{Stripe}{FK}{16.50}{vehicle\_type\_id}
+  \EntityField{649}{302.00}{249}{white}{FK}{16.50}{tax\_year\_id}
+  \EntityField{649}{320.50}{249}{Stripe}{}{16.50}{half\_pence\_per\_mile}
+  \ViewBadge{879}{329.75}{O}
+  \EntityNote{649}{339.00}{249}{13.50}{UQ: Fahrzeugtyp + Steuerjahr}
+  \EntityBorder{649}{237}{249}{120.00}
+  \EntityHead{649}{413}{249}{AnsiBlue}{declarations}
+  \EntityField{649}{441.00}{249}{white}{PK}{16.50}{declaration\_id}
+  \EntityField{649}{459.50}{249}{Stripe}{FK}{16.50}{case\_id}
+  \EntityField{649}{478.00}{249}{white}{}{16.50}{revision\_no}
+  \EntityField{649}{496.50}{249}{Stripe}{}{16.50}{coverage\_start\_at}
+  \ViewBadge{879}{505.75}{O}
+  \EntityField{649}{515.00}{249}{white}{}{16.50}{coverage\_end\_at}
+  \ViewBadge{879}{524.25}{O}
+  \EntityField{649}{533.50}{249}{Stripe}{}{16.50}{estimated\_miles}
+  \ViewBadge{879}{542.75}{O}
+  \EntityField{649}{552.00}{249}{white}{FK}{16.50}{tax\_rate\_id}
+  \EntityField{649}{570.50}{249}{Stripe}{}{16.50}{advance\_due\_pence}
+  \ViewBadge{879}{579.75}{O}
+  \EntityField{649}{589.00}{249}{white}{}{16.50}{submitted\_at}
+  \ViewBadge{879}{598.25}{O}
+  \EntityField{649}{607.50}{249}{Stripe}{}{16.50}{status}
+  \ViewBadge{879}{616.75}{O}
+  \EntityField{649}{626.00}{249}{white}{FK*}{15.96}{supersedes\_declaration\_id ?}
+  \EntityNote{649}{644.50}{249}{10.93}{Höchstens eine aktuelle angenommene Fassung}
+  \EntityBorder{649}{413}{249}{249.50}
+  \EntityHead{973}{72}{255}{AnsiBlue}{mot\_centres}
+  \EntityField{973}{100.00}{255}{white}{PK}{16.50}{mot\_centre\_id}
+  \EntityField{973}{118.50}{255}{Stripe}{UQ}{16.50}{centre\_ref}
+  \ViewBadge{1209}{127.75}{M}
+  \EntityField{973}{137.00}{255}{white}{}{16.50}{name}
+  \ViewBadge{1209}{146.25}{M}
+  \EntityField{973}{155.50}{255}{Stripe}{}{16.50}{postal\_address}
+  \EntityBorder{973}{72}{255}{102.00}
+  \EntityHead{973}{181}{255}{AnsiBlue}{odometer\_readings}
+  \EntityField{973}{209.00}{255}{white}{PK}{16.50}{reading\_id}
+  \EntityField{973}{227.50}{255}{Stripe}{FK}{16.50}{vehicle\_id}
+  \EntityField{973}{246.00}{255}{white}{FK}{16.50}{mot\_centre\_id ?}
+  \EntityField{973}{264.50}{255}{Stripe}{}{16.50}{observed\_at}
+  \ViewBadge{1209}{273.75}{O M}
+  \EntityField{973}{283.00}{255}{white}{}{16.50}{odometer\_miles}
+  \ViewBadge{1209}{292.25}{O M}
+  \EntityField{973}{301.50}{255}{Stripe}{}{16.50}{reading\_kind}
+  \ViewBadge{1209}{310.75}{M}
+  \EntityField{973}{320.00}{255}{white}{}{16.50}{verification\_status}
+  \ViewBadge{1209}{329.25}{M}
+  \EntityField{973}{338.50}{255}{Stripe}{}{16.50}{evidence\_ref}
+  \ViewBadge{1209}{347.75}{M}
+  \EntityField{973}{357.00}{255}{white}{}{16.50}{recorded\_at}
+  \EntityField{973}{375.50}{255}{Stripe}{}{16.50}{verified\_at ?}
+  \EntityField{973}{394.00}{255}{white}{FK*}{16.50}{supersedes\_reading\_id ?}
+  \EntityNote{973}{412.50}{255}{11.30}{Angenommener Nachweis erfordert Prüfzentrum}
+  \EntityBorder{973}{181}{255}{249.50}
+  \EntityHead{973}{439}{255}{AnsiBlue}{tax\_assessments}
+  \EntityField{973}{467.00}{255}{white}{PK}{16.50}{assessment\_id}
+  \EntityField{973}{485.50}{255}{Stripe}{FK}{16.50}{case\_id}
+  \EntityField{973}{504.00}{255}{white}{}{16.50}{revision\_no}
+  \EntityField{973}{522.50}{255}{Stripe}{FK}{16.50}{opening\_reading\_id}
+  \EntityField{973}{541.00}{255}{white}{FK}{16.50}{closing\_reading\_id}
+  \EntityField{973}{559.50}{255}{Stripe}{FK}{16.50}{tax\_rate\_id}
+  \EntityField{973}{578.00}{255}{white}{}{16.50}{period\_start\_at}
+  \ViewBadge{1209}{587.25}{O}
+  \EntityField{973}{596.50}{255}{Stripe}{}{16.50}{period\_end\_at}
+  \ViewBadge{1209}{605.75}{O}
+  \EntityField{973}{615.00}{255}{white}{}{16.50}{final\_tax\_pence}
+  \ViewBadge{1209}{624.25}{O}
+  \EntityField{973}{633.50}{255}{Stripe}{}{16.50}{assessed\_at}
+  \ViewBadge{1209}{642.75}{O}
+  \EntityField{973}{652.00}{255}{white}{}{16.50}{status}
+  \ViewBadge{1209}{661.25}{O}
+  \EntityField{973}{670.50}{255}{Stripe}{FK*}{15.88}{supersedes\_assessment\_id ?}
+  \EntityNote{973}{689.00}{255}{13.49}{Höchstens eine aktuelle erteilte Fassung}
+  \EntityBorder{973}{439}{255}{268.00}
+  \EntityPort{AnsiBlue}{242}{317.25}
+  \EntityPort{AnsiBlue}{242}{250.25}
+  \EntityPort{AnsiBlue}{242}{109.25}
+  \EntityPort{AnsiBlue}{307}{142.25}
+  \EntityPort{AnsiBlue}{242}{213.25}
+  \EntityPort{AnsiBlue}{307}{123.75}
+  \EntityPort{AnsiBlue}{242}{317.25}
+  \EntityPort{AnsiBlue}{649}{292.75}
+  \EntityPort{AnsiBlue}{649}{109.25}
+  \EntityPort{AnsiBlue}{649}{311.25}
+  \EntityPort{AnsiBlue}{242}{213.25}
+  \EntityPort{AnsiBlue}{973}{236.75}
+  \EntityPort{AnsiBlue}{1228}{109.25}
+  \EntityPort{AnsiBlue}{1228}{255.25}
+  \EntityPort{AnsiBlue}{545}{105.25}
+  \EntityPort{AnsiBlue}{545}{286.75}
+  \EntityPort{AnsiBlue}{649}{109.25}
+  \EntityPort{AnsiBlue}{545}{305.25}
+  \EntityPort{AnsiBlue}{545}{268.25}
+  \EntityPort{AnsiBlue}{649}{468.75}
+  \EntityPort{AnsiBlue}{898}{274.25}
+  \EntityPort{AnsiBlue}{898}{561.25}
+  \EntityPort{AnsiBlue}{545}{268.25}
+  \EntityPort{AnsiBlue}{973}{494.75}
+  \EntityPort{AnsiBlue}{898}{274.25}
+  \EntityPort{AnsiBlue}{973}{568.75}
+  \EntityPort{AnsiBlue}{1228}{218.25}
+  \EntityPort{AnsiBlue}{1228}{531.75}
+  \ReadingLinkLabel{1240}{375.00}{Anfang}
+  \EntityPort{AnsiBlue}{1228}{218.25}
+  \EntityPort{AnsiBlue}{1228}{550.25}
+  \ReadingLinkLabel{1253}{384.25}{Ende}
+  \EntityPort{AnsiBlue}{242}{109.25}
+  \EntityPort{AnsiBlue}{307}{435.75}
+  \EntityPort{AnsiBlue}{307}{417.25}
+  \EntityPort{AnsiBlue}{307}{624.75}
+  \EntityPort{AnsiBlue}{307}{268.25}
+  \EntityPort{AnsiBlue}{307}{643.25}
+  \LinkEnd{west}{245}{315.25}{1}
+  \LinkEnd{west}{245}{248.25}{0..N}
+  \LinkEnd{west}{245}{107.25}{1}
+  \LinkEnd{east}{304}{140.25}{0..N}
+  \LinkEnd{west}{245}{211.25}{1}
+  \LinkEnd{east}{304}{121.75}{0..N}
+  \LinkEnd{east}{646}{290.75}{0..N}
+  \LinkEnd{east}{646}{107.25}{1}
+  \LinkEnd{east}{646}{309.25}{0..N}
+  \LinkEnd{east}{970}{234.75}{0..N}
+  \LinkEnd{west}{1231}{107.25}{0..1*}
+  \LinkEnd{west}{1231}{253.25}{0..N}
+  \LinkEnd{west}{548}{103.25}{1}
+  \LinkEnd{west}{548}{284.75}{0..N}
+  \LinkEnd{west}{548}{303.25}{0..N}
+  \LinkEnd{west}{548}{266.25}{1}
+  \LinkEnd{east}{646}{466.75}{0..N}
+  \LinkEnd{west}{901}{272.25}{1}
+  \LinkEnd{west}{901}{559.25}{0..N}
+  \LinkEnd{east}{970}{492.75}{0..N}
+  \LinkEnd{east}{970}{566.75}{0..N}
+  \LinkEnd{west}{1231}{216.25}{1}
+  \LinkEnd{west}{1231}{529.75}{0..N}
+  \LinkEnd{west}{1231}{548.25}{0..N}
+  \LinkEnd{east}{304}{433.75}{0..N}
+  \LinkEnd{east}{304}{415.25}{1}
+  \LinkEnd{east}{304}{622.75}{0..N}
+  \LinkEnd{east}{304}{266.25}{1}
+  \LinkEnd{east}{304}{641.25}{0..N}
+}
+\newcommand{\AnsiRegions}{%
+  \EntityZoom{vehicle-owners}{18}{72}{224}{83.50}
+  \EntityZoom{vehicles}{18}{176}{224}{83.50}
+  \EntityZoom{vehicle-types}{18}{280}{224}{83.50}
+  \EntityZoom{ownership-periods}{307}{68}{238}{138.50}
+  \EntityZoom{tax-cases}{307}{231}{238}{120.00}
+  \EntityZoom{payments}{307}{380}{238}{175.50}
+  \EntityZoom{payment-allocations}{307}{569}{238}{138.50}
+  \EntityZoom{tax-years}{649}{72}{249}{102.00}
+  \EntityZoom{tax-rates}{649}{237}{249}{120.00}
+  \EntityZoom{declarations}{649}{413}{249}{249.50}
+  \EntityZoom{mot-centres}{973}{72}{255}{102.00}
+  \EntityZoom{odometer-readings}{973}{181}{255}{249.50}
+  \EntityZoom{tax-assessments}{973}{439}{255}{268.00}
+}
