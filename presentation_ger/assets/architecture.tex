@@ -1,0 +1,77 @@
+% Shared styles for the four enterprise architecture frames on the 1280 × 720 canvas.
+\tikzset{
+  ea component/.style={draw=Rule,fill=white,line width=1.6\px,rounded corners=7\px,
+    inner xsep=8\px,inner ysep=4\px,align=center,font=\Type{23}{27}\bfseries},
+  ea store/.style={ea component,draw=Teal,fill=TealWash},
+  ea wire/.style={draw=Slate,line width=2.2\px,line join=round},
+  ea flow/.style={ea wire,arrows={-{Stealth[length=3.55pt,width=3.2pt]}}},
+  ea label/.style={align=center,text=Muted,font=\Type{20}{23}\bfseries}
+}
+
+\newcommand{\EARationale}[2]{%
+  \Text{54}{160}{190}{\Type{21}{24}\bfseries\color{Rust}}{Risiko}
+  \Text{255}{160}{971}{\Type{20}{23}}{#1}
+  \Text{54}{207}{190}{\Type{21}{24}\bfseries\color{Teal}}{Architekturprinzip}
+  \Text{255}{207}{971}{\Type{20}{23}}{#2}}
+\newcommand{\EATakeaway}[1]{%
+  \draw[Rule,line width=1\px] (54,635) -- (1226,635);
+  \node[anchor=west,text width=1150\px,align=left,minimum height=29\px,
+    font=\Type{21}{25}\bfseries] (takeaway) at (75,668) {#1};
+  \fill[Teal] (54,0 |- takeaway.north) rectangle (59,0 |- takeaway.south);}
+
+\newcommand{\OperatingArchitecture}{%
+  \filldraw[fill=Stripe,draw=Rule,line width=1\px] (54,174) rectangle (332,600);
+  \filldraw[fill=white,draw=Rule,line width=1\px] (350,174) rectangle (1226,600);
+  \Text{73}{184}{250}{\Type{23}{26}\bfseries}{Ist-Architektur:\\heutiger Prototyp}
+  \Text{371}{189}{828}{\Type{26}{31}\bfseries\color{Teal}}{Soll-Architektur für den Betrieb}
+  % The dashed arrow crosses the design boundary; it does not carry records.
+  \draw[ea flow,dash pattern=on 7\px off 5\px] (189,321) -- (189,264) -- (403,264);
+  \node[ea label,font=\Type{18}{22}\bfseries] at (280,247) {Vorgesehener Übergang};
+
+  \filldraw[draw=Slate,fill=white,line width=2\px]
+    (84,337) -- (84,401) .. controls (84,424) and (294,424) .. (294,401)
+    -- (294,337) -- cycle;
+  \filldraw[draw=Slate,fill=Stripe,line width=2\px]
+    (189,337) ellipse[x radius=105\px,y radius=15\px];
+  \node[font=\Type{20}{24}\bfseries] at (189,381) {SQLite · 13 Tabellen};
+  \node[align=center,font=\Type{23}{29}] at (189,473) {Python-Skripte und\\zwei SQL-Abfragen};
+
+  \node[ea component,minimum width=220\px,minimum height=54\px] (owners) at (480,322) {Fahrzeughalter};
+  \node[ea component,minimum width=220\px,minimum height=54\px] (dvla) at (480,403) {DVLA};
+  \node[ea component,minimum width=220\px,minimum height=68\px] (centres) at (480,492)
+    {Zugelassene\\Prüfzentren};
+  \node[ea component,draw=Slate,minimum width=182\px,minimum height=76\px]
+    (authority) at (806,403) {Steuerbehörde};
+  \node[ea store,minimum width=224\px,minimum height=76\px] (records) at (1095,403)
+    {Geprüfte\\operative Daten};
+  \node[ea component,draw=Blue,minimum width=224\px,minimum height=85\px] (snapshot) at (1095,535)
+    {Datenstand für die\\{\Type{20}{24}\mdseries Behördenleitung}};
+  \draw[ea wire] (owners.east) -- (603,322) -- (603,492) -- (centres.east);
+  \draw[ea flow] (dvla.east) -- (authority.west);
+  \node[ea label,font=\Type{18}{21}\bfseries] at (674,335) {Versionierte\\Schnittstellen};
+  \draw[ea flow] (authority.east) -- (records.west);
+  \node[ea label] at (940,382) {schreibt};
+  \draw[ea flow] (records.south) -- (snapshot.north);
+  \node[ea label,anchor=east] at (1079,467) {Abzug zum Stichtag};}
+
+% Portal excerpts use the same dark role bar and highlighted metric for all roles.
+\newcommand{\RoleField}[3]{%
+  \node[anchor=west,text=Muted,font=\Type{18}{22}] at (20,#1) {#2};
+  \node[anchor=east,font=\Type{22}{26}\bfseries] at (354,#1) {#3};}
+\newcommand{\RolePanel}[6]{% x, role, view, fields, highlighted label and value
+  \begin{scope}[shift={(#1,300)}]
+    \filldraw[fill=white,draw=Rule,line width=1.2\px,rounded corners=7\px]
+      (0,0) rectangle (374,313);
+    \fill[Night,rounded corners=7\px] (0,0) rectangle (374,48);
+    \fill[Night] (0,34) rectangle (374,48);
+    \node[fill=Lime,rounded corners=4\px,inner xsep=6\px,inner ysep=3\px,
+      font=\Type{16}{19}\bfseries] at (46,24) {eVED};
+    \node[anchor=west,text=white,font=\Type{22}{26}\bfseries] at (84,24) {#2};
+    \Text{20}{64}{336}{\Type{24}{28}\bfseries}{#3}
+    \draw[Grid,line width=1\px] (20,105) -- (354,105);
+    #4
+    \fill[TealWash,rounded corners=4\px] (14,227) rectangle (360,300);
+    \fill[Teal] (14,227) rectangle (18,300);
+    \Text{29}{235}{317}{\Type{19}{22}\bfseries\color{Teal}}{#5}
+    \Text{29}{260}{317}{\Type{30}{34}\bfseries}{#6}
+  \end{scope}}

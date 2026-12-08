@@ -1,0 +1,152 @@
+% In-page vector zoom destinations and the two SQL list boxes.
+\newlength{\ReaderStroke}
+\setlength{\ReaderStroke}{\px}
+\newcommand{\ReaderHeading}[1]{%
+  \Text{22}{19}{1060}{\Type{36}{42}\bfseries}{#1}
+  \draw[Rule,line width=1.2\ReaderStroke] (22,69) -- (1078,69);}
+
+\ExplSyntaxOn
+\ior_new:N \g_reader_sql_ior
+\tl_new:N \l_reader_options_tl
+\tl_new:N \l_reader_appearance_tl
+\str_new:N \l_reader_hex_str
+\int_new:N \l_reader_row_int
+\cs_new:Npn \ReaderBP #1 { \dim_to_decimal_in_bp:n { #1\px } }
+\newcommand{\ReadLine}[1]{
+  \str_set_convert:Nnnn \l_reader_hex_str {#1} {} {utf16be/hex}
+  \tl_put_right:Nx \l_reader_options_tl { <FEFF\l_reader_hex_str> }
+  \int_incr:N \l_reader_row_int
+  \int_compare:nNnT {\l_reader_row_int} < {\wheelRows+1} {
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {’} {'}
+    \tl_replace_all:Nnn \l_tmpa_tl {–} {-}
+    \exp_args:NNV \str_set_convert:Nnnn \l_reader_hex_str \l_tmpa_tl {} {iso88591/hex}
+    \tl_put_right:Nx \l_reader_appearance_tl { <\l_reader_hex_str>~Tj~T*~ }
+  }
+}
+\newcommand{\ReadSQLText}{
+  \ior_open:Nn \g_reader_sql_ior {../database/queries/\SQLFile.sql}
+  \ior_str_map_inline:Nn \g_reader_sql_ior {\ReadLine{##1}}
+  \ior_close:N \g_reader_sql_ior
+}
+\cs_new_protected:Npn \PrepareWheelText #1 {
+  \tl_clear:N \l_reader_options_tl
+  \tl_clear:N \l_reader_appearance_tl
+  \int_zero:N \l_reader_row_int
+  #1
+  \edef\wheelOptions{\l_reader_options_tl}
+  \edef\wheelAppearance{\l_reader_appearance_tl}
+}
+\newcommand{\CountSQLLines}[1]{
+  \ior_open:Nn \g_reader_sql_ior {../database/queries/#1.sql}
+  \int_zero:N \l_tmpa_int
+  \ior_str_map_inline:Nn \g_reader_sql_ior { \int_incr:N \l_tmpa_int }
+  \ior_close:N \g_reader_sql_ior
+  \edef\SQLLines{\int_use:N \l_tmpa_int}
+}
+\ExplSyntaxOff
+\AtBeginDocument{%
+  \special{pdf:obj @readSans << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>}%
+  \special{pdf:obj @readMono << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>}%
+  \special{pdf:obj @readFields []}%
+  \special{pdf:put @catalog << /AcroForm << /Fields @readFields
+    /DR << /Font << /Sans @readSans /Mono @readMono >> >> /DA (/Sans 8 Tf 0 g) >> >>}}
+% A PDF list box is genuinely scrollable in place, with immutable source rows.
+% Supply its initial appearance too, so printing and non-form readers have text.
+\newcommand{\WheelBox}[8]{% key, x, y, width, height, font, size (grid units), contents
+  \pgfmathsetmacro{\wheelLeading}{1.24*#7}%
+  \pgfmathsetmacro{\wheelBaseline}{#5-#7-5}%
+  \pgfmathtruncatemacro{\wheelRows}{floor((#5-6)/\wheelLeading)}%
+  \PrepareWheelText{#8}%
+  \special{pdf:stream @readAP#1 (q 1 1 1 rg 0 0 \ReaderBP{#4} \ReaderBP{#5} re f
+    0.09 0.18 0.19 rg BT /#6 \ReaderBP{#7} Tf \ReaderBP{\wheelLeading} TL
+    \ReaderBP{7} \ReaderBP{\wheelBaseline} Td \wheelAppearance ET Q)
+    << /Type /XObject /Subtype /Form /BBox [0 0 \ReaderBP{#4} \ReaderBP{#5}]
+       /Resources << /Font << /Sans @readSans /Mono @readMono >> >> >>}%
+  \node[anchor=base west] at (#2,#3) {\special{pdf:ann @readField#1
+    width \the\dimexpr#4\px\relax\space height 0pt depth \the\dimexpr#5\px\relax\space << /Subtype /Widget /FT /Ch
+    /T (scroll-#1) /TU (\csname Tip#1\endcsname: mit dem Mausrad oder den Pfeiltasten scrollen.) /F 4 /Ff 0
+    /Opt [\wheelOptions] /TI 0 /DA (/#6 \ReaderBP{#7} Tf 0.09 0.18 0.19 rg)
+    /MK << /BG [1 1 1] >> /BS << /W 0 >> /AP << /N @readAP#1 >> >>}};%
+  \special{pdf:put @readFields @readField#1}}
+\newcommand{\ZoomDestination}[5]{% name, left, top, right, bottom in slide units
+  \pgfmathsetmacro{\zoomLeft}{#2}\pgfmathsetmacro{\zoomTop}{720-(#3)}%
+  \pgfmathsetmacro{\zoomRight}{#4}\pgfmathsetmacro{\zoomBottom}{720-(#5)}%
+  \special{pdf:dest (#1) [@thispage /FitR \ReaderBP{\zoomLeft} \ReaderBP{\zoomBottom}
+    \ReaderBP{\zoomRight} \ReaderBP{\zoomTop}]}}
+\newcommand{\LinkArea}[2]{\XeTeXLinkBox{\phantom{\rule{#1\px}{#2\px}}}}
+\newcommand{\EntityZoom}[5]{% table, x, y, width, height on this slide
+  \ZoomDestination{\entityPrefix-#1}{#2-8}{#3-8}{#2+#4+8}{#3+#5+8}%
+  \node[anchor=north west] at (#2,#3) {\hyperlink{\entityPrefix-#1}{\LinkArea{#4}{#5}}};}
+\newcommand{\DeclareDiagram}[7]{% key, x, y, width, height, vector PDF, reading windows
+  \expandafter\def\csname diagram-#1\endcsname{%
+    \def\diagramKey{#1}%
+    \ZoomDestination{diagram-#1-full}{#2}{#3}{#2+#4}{#3+#5}
+    \node[anchor=north west] at (#2,#3) {\hyperlink{diagram-#1-full}{%
+       \includegraphics[width=#4\px]{models/#6}}};
+     #7}}
+\newcommand{\DiagramWindow}[5]{%
+  \ZoomDestination{diagram-\diagramKey-#1}{#2}{#3}{#4}{#5}
+  \pgfmathsetmacro{\windowW}{#4-#2}\pgfmathsetmacro{\windowH}{#5-#3}
+  \node[anchor=north west] at (#2,#3) {\hyperlink{diagram-\diagramKey-#1}{\LinkArea{\windowW}{\windowH}}};}
+\newcommand{\ProcessSlide}[5]{% colour, section, title, process ID, draw.io source
+  \setlength{\XeTeXLinkMargin}{0pt}%
+  \colorlet{Accent}{#1}
+  \node[anchor=base west,font=\Type{15}{18}\bfseries,text=Accent] at (18,18) {#2};
+  \node[anchor=base west,font=\Type{25}{29}\bfseries,text=Ink] at (18,45) {#3};
+  \CompactControls{%
+    \ModelButton{/S /GoTo /D (diagram-#4-process-1)}{Diagramm durchblättern}\hspace{8\px}%
+    \SourcePage{#5}{#4-revised-process}{#4-extended-epc-de.pdf}{1}}
+  \csname diagram-#4-process\endcsname}
+\newcommand{\Reader}[3]{% key, number of sections, reading instruction
+  \edef\readerParts{#2}%
+  \setlength{\XeTeXLinkMargin}{0pt}%
+  \Text{34}{64}{1210}{\Type{20}{23}\color{Muted}}{#3}
+  \filldraw[fill=white,draw=Rule,line width=1.2\px,rounded corners=6\px]
+    (32,121) rectangle (966,580);
+  % This is a second drawing, not a raster thumbnail or a link to another file.
+  \Text{990}{122}{266}{\Type{22}{27}\bfseries}{Gesamtansicht}
+  \pgfmathsetmacro{\stripScale}{min(253/1100,361/(500*\readerParts))}
+  \pgfmathsetmacro{\stripWidth}{1100*\stripScale}
+  \pgfmathsetmacro{\stripHeight}{500*\stripScale}
+  \pgfmathsetmacro{\stripX}{1118-\stripWidth/2}
+  \foreach \partno in {1,...,\readerParts}{%
+    \pgfmathsetmacro{\stripY}{166+(\partno-1)*\stripHeight}
+    \begin{scope}[shift={(\stripX,\stripY)},scale=\stripScale,transform shape]
+      \setlength{\ReaderStroke}{\stripScale\px}
+      \filldraw[fill=white,draw=Rule,line width=1.4\ReaderStroke] (0,0) rectangle (1100,500);
+      \SQLPart{\partno}
+    \end{scope}
+    \ZoomDestination{read-#1-\partno}{\stripX-1}{\stripY}{\stripX+\stripWidth+1}{\stripY+\stripHeight}
+    \node[anchor=north west] at (\stripX,\stripY)
+      {\hyperlink{read-#1-\partno}{\LinkArea{\stripWidth}{\stripHeight}}};}
+  \node[anchor=north west,font=\Type{22}{27}\bfseries,text=Accent] at (990,546)
+    {\hyperlink{read-#1-1}{\underline{Vergrössern und scrollen}}};
+  \Text{55}{147}{894}{\Type{25}{30}\bfseries}{Vollständige SQL-Abfrage · \SQLLines\ Zeilen}
+  \WheelBox{#1}{50}{191}{904}{370}{Mono}{25}{\ReadSQLText}
+  \Text{34}{615}{922}{\Type{23}{28}\bfseries}{Im SQL-Feld scrollen oder einen Abschnitt zum Vergrössern wählen.}
+  \Text{34}{659}{922}{\Type{20}{25}\color{Muted}}{Für die Navigation mit der Tastatur eine Zeile anklicken. Nach dem Vergrössern „Ganze Seite“ wählen.}
+  \Text{990}{589}{263}{\Type{20}{25}\bfseries}{SQL-Abschnitte}
+  \foreach \partno in {1,...,\readerParts}{%
+    \pgfmathsetmacro{\buttonX}{990+mod(\partno-1,4)*63}
+    \pgfmathsetmacro{\buttonY}{618+floor((\partno-1)/4)*45}
+    \filldraw[fill=white,draw=Accent,line width=1.3\px,rounded corners=5\px]
+      (\buttonX,\buttonY) rectangle (\buttonX+52,\buttonY+37);
+    \node[text=Accent,font=\Type{23}{26}\bfseries] at (\buttonX+26,\buttonY+18.5) {\partno};
+    \node[anchor=north west] at (\buttonX,\buttonY) {\hyperlink{read-#1-\partno}{\LinkArea{52}{37}}};}}
+
+\newcommand{\SQLPart}[1]{%
+  \pgfmathtruncatemacro{\firstSQL}{(#1-1)*12+1}%
+  \pgfmathtruncatemacro{\lastSQL}{min(#1*12,\SQLLines)}%
+  \ReaderHeading{Zeilen \firstSQL\ bis \lastSQL}
+  \node[anchor=north west] at (22,94) {\begin{minipage}{1056\px}
+    \VerbatimInput[firstline=\firstSQL,lastline=\lastSQL,fontsize=\Type{29}{32},
+      listparameters={\topsep=0pt\partopsep=0pt},formatcom={\color{Ink}\lineskiplimit=-100pt\relax}]
+      {../database/queries/\SQLFile.sql}
+    \end{minipage}};}
+\newcommand{\TipRevenue}{Einnahmen}
+\newcommand{\TipAdjustments}{Nachforderungen und Erstattungen}
+\newcommand{\SQLReader}[3]{%
+  \def\SQLFile{#2}\CountSQLLines{#2}%
+  \pgfmathtruncatemacro{\SQLSections}{ceil(\SQLLines/12)}%
+  \Reader{#1}{\SQLSections}{#3}}
