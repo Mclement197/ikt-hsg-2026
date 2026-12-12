@@ -20,37 +20,39 @@
   \fill[Teal] (54,0 |- takeaway.north) rectangle (59,0 |- takeaway.south);}
 
 \newcommand{\OperatingArchitecture}{%
-  \filldraw[fill=Stripe,draw=Rule,line width=1\px] (54,174) rectangle (332,600);
-  \filldraw[fill=white,draw=Rule,line width=1\px] (350,174) rectangle (1226,600);
-  \Text{73}{184}{250}{\Type{23}{26}\bfseries}{Ist-Architektur:\\heutiger Prototyp}
-  \Text{371}{189}{828}{\Type{26}{31}\bfseries\color{Teal}}{Soll-Architektur für den Betrieb}
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt,draw=Rule,line width=1\px,
+    fill=Stripe,minimum width=240\px,minimum height=426\px] (prototype) at (54,174) {};
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt,draw=Rule,line width=1\px,
+    fill=white,minimum width=784\px,minimum height=426\px] (target) at (442,174) {};
+  \Text{73}{184}{210}{\Type{23}{26}\bfseries}{Ist-Architektur:\\heutiger Prototyp}
+  \Text{462}{189}{744}{\Type{26}{31}\bfseries\color{Teal}}{Soll-Architektur für den Betrieb}
   % The dashed arrow crosses the design boundary; it does not carry records.
-  \draw[ea flow,dash pattern=on 7\px off 5\px] (189,321) -- (189,264) -- (403,264);
-  \node[ea label,font=\Type{18}{22}\bfseries] at (280,247) {Vorgesehener Übergang};
+  \draw[ea flow,dash pattern=on 7\px off 5\px] (prototype.east) -- (target.west)
+    node[midway,above=5\px,ea label,font=\Type{18}{22}\bfseries] {Vorgesehener\\Übergang};
 
   \filldraw[draw=Slate,fill=white,line width=2\px]
-    (84,337) -- (84,401) .. controls (84,424) and (294,424) .. (294,401)
-    -- (294,337) -- cycle;
+    (69,337) -- (69,401) .. controls (69,424) and (279,424) .. (279,401)
+    -- (279,337) -- cycle;
   \filldraw[draw=Slate,fill=Stripe,line width=2\px]
-    (189,337) ellipse[x radius=105\px,y radius=15\px];
-  \node[font=\Type{20}{24}\bfseries] at (189,381) {SQLite · 13 Tabellen};
-  \node[align=center,font=\Type{23}{29}] at (189,473) {Python-Skripte und\\zwei SQL-Abfragen};
+    (174,337) ellipse[x radius=105\px,y radius=15\px];
+  \node[font=\Type{20}{24}\bfseries] at (174,381) {SQLite · 13 Tabellen};
+  \node[align=center,font=\Type{23}{29}] at (174,473) {Python-Skripte und\\zwei SQL-Abfragen};
 
-  \node[ea component,minimum width=220\px,minimum height=54\px] (owners) at (480,322) {Fahrzeughalter};
-  \node[ea component,minimum width=220\px,minimum height=54\px] (dvla) at (480,403) {DVLA};
-  \node[ea component,minimum width=220\px,minimum height=68\px] (centres) at (480,492)
+  \node[ea component,minimum width=174\px,minimum height=54\px] (owners) at (549,322) {Fahrzeughalter};
+  \node[ea component,minimum width=174\px,minimum height=54\px] (dvla) at (549,403) {DVLA};
+  \node[ea component,minimum width=174\px,minimum height=68\px] (centres) at (549,492)
     {Zugelassene\\Prüfzentren};
   \node[ea component,draw=Slate,minimum width=182\px,minimum height=76\px]
-    (authority) at (806,403) {Steuerbehörde};
+    (authority) at (796,403) {Steuerbehörde};
   \node[ea store,minimum width=224\px,minimum height=76\px] (records) at (1095,403)
     {Geprüfte\\operative Daten};
   \node[ea component,draw=Blue,minimum width=224\px,minimum height=85\px] (snapshot) at (1095,535)
     {Datenstand für die\\{\Type{20}{24}\mdseries Behördenleitung}};
-  \draw[ea wire] (owners.east) -- (603,322) -- (603,492) -- (centres.east);
+  \draw[ea wire] (owners.east) -- (650,322) -- (650,492) -- (centres.east);
   \draw[ea flow] (dvla.east) -- (authority.west);
-  \node[ea label,font=\Type{18}{21}\bfseries] at (674,335) {Versionierte\\Schnittstellen};
+  \node[ea label,font=\Type{18}{21}\bfseries] at (718,335) {Versionierte\\Schnittstellen};
   \draw[ea flow] (authority.east) -- (records.west);
-  \node[ea label] at (940,382) {schreibt};
+  \node[ea label] at (935,382) {schreibt};
   \draw[ea flow] (records.south) -- (snapshot.north);
   \node[ea label,anchor=east] at (1079,467) {Abzug zum Stichtag};}
 
